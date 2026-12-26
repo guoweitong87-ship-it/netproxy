@@ -269,6 +269,14 @@ final class I18n {
                 "9. A notification fires if the guard stops, and it is restarted automatically when root is available; see the last good state in More → State cache when the API is unreadable. Tap Install/update components after upgrading so the scripts refresh (version shown in More → Script version).");
         EN.put("10. AI 管家可以说「记住……」存偏好、说「23 点关代理」设定时；「一键回滚配置」会先把当前配置存为 .cur 再用 .bak 覆盖并重启 NetProxy。",
                 "10. Ask the butler to remember preferences or schedule actions like \"turn proxy off at 23:00\"; one-tap rollback saves the current files as .cur, restores .bak and restarts NetProxy.");
+        EN.put("保存并启用", "Save & enable");
+        EN.put("保存并停用", "Save & disable");
+        EN.put("保存并检查", "Save & check");
+        EN.put("加入直连", "Add to direct");
+        EN.put("移出直连", "Remove from direct");
+        EN.put("条件自动切换规则", "Condition rules");
+        EN.put("规则已保存并启用；守护每 30 秒检查一次", "Rules saved and enabled; the daemon checks every 30 s");
+        EN.put("规则已保存并停用", "Rules saved and disabled");
         EN.put("更多功能", "More");
         EN.put("自动化 · 配置与备份 · 系统", "Automation · Config & backup · System");
         EN.put("条件自动切换 · 分应用直连 · 延迟历史 · 导入导出 · 回滚与对比 · 更新检查",

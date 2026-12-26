@@ -569,16 +569,7 @@
             android:padding="18dp"
             android:layout_marginTop="14dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="使用提示" style="@style/CardTitle" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="1. 首次使用先点「安装 / 更新后台组件」；临时 root 重启后需要重新授权。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="2. 关闭「自动识别游戏」后只认游戏列表；列表可输入包名，也可点「选择」从已安装应用添加。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="3. 关闭「自动选择最快节点」后，Speed 节点在 NetProxy 里手选；Auto 仍由 URLTest 自动选。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="4. 快捷设置里可添加「代理开关」「游戏模式」磁贴；桌面长按可添加鲸鱼代理小组件。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="5. 关闭「保存运行日志」后守护不再写日志；日志页可把异常转发给 AI 管家，管家自修复默认开启；AI 对话与状态摘要会发给模型接口。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="6. 「一键最优配置」先做安全配置修复，再把 Proxy 设为 Auto、Speed 设为最快节点并拉起守护；「配置修复」只做配置检查修复。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="7. 配置修复写入前先备份 .bak；DNS、IPv6、分流规则只报告状态，不重置。日志页新增「应用记录」，可查看配置修复与最优配置动作。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="8. 「更多功能」里有条件自动切换（WiFi/蜂窝、夜间时段、低电量）、分应用直连、节点延迟历史、游戏列表导出导入、一键回滚与配置对比、检查更新；规则保存后守护每 30 秒检查一次。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="9. 守护掉线会发通知并尝试自动拉起；状态读不到时到「更多功能 → 状态缓存」看上次成功状态与时间。装了新包要点一次「安装 / 更新后台组件」，后台脚本才会换新（脚本版本显示在「更多功能 → 脚本版本」）。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="10. AI 管家可以说「记住……」存偏好、说「23 点关代理」设定时；「一键回滚配置」会先把当前配置存为 .cur 再用 .bak 覆盖并重启 NetProxy。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
+            <LinearLayout android:id="@+id/tipsBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="4dp" />
         </LinearLayout>
 
         <TextView

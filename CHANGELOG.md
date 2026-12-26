@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.3 — tips & dialog UI
+- 使用提示改为带编号圆角徽章的列表（10 条，深浅底 + 青色数字），不再是纯文字堆叠；英文同改。
+- 新增 FeiyuDialog：统一深海底色圆角卡片弹窗（标题圆点、正文、主/次按钮），替换 MainActivity、MoreActivity、LogActivity、ChatActivity 的默认 AlertDialog 提示、确认与输入框。
+- 确认框按钮：危险/普通操作统一走同一套样式；英文按钮与标题补齐。
+
 ## 7.2 — tips updated for 7.x features
 - 使用提示新增第 8–10 条：更多功能里的条件切换/分应用直连/延迟历史/导入导出/回滚对比/更新检查，守护通知与状态缓存，AI 记忆与定时、回滚流程。
 - 英文文案同步补齐。

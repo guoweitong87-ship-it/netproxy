@@ -408,21 +408,17 @@ public class ChatActivity extends Activity {
         repair.setChecked(Prefs.aiSelfRepair(this));
         box.addView(repair);
 
-        AlertDialog sd = new AlertDialog.Builder(this)
-                .setTitle("模型设置")
-                .setView(box)
-                .setPositiveButton("保存", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface dialog, int which) {
-                        ai.save(base.getText().toString(), model.getText().toString(), key.getText().toString());
-                        Prefs.setAiLogs(ChatActivity.this, logs.isChecked());
-                        Prefs.setAiSelfRepair(ChatActivity.this, repair.isChecked());
-                        refreshModelLabel();
-                        Toast.makeText(ChatActivity.this, "已保存", Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton("取消", null)
-                .show();
-        I18n.localizeDialog(this, sd);
+        ScrollView sv = new ScrollView(this);
+        sv.addView(box);
+        FeiyuDialog.withBody(this, "模型设置", null, sv, "保存", new DialogInterface.OnClickListener() {
+            @Override public void onClick(DialogInterface dialog, int which) {
+                ai.save(base.getText().toString(), model.getText().toString(), key.getText().toString());
+                Prefs.setAiLogs(ChatActivity.this, logs.isChecked());
+                Prefs.setAiSelfRepair(ChatActivity.this, repair.isChecked());
+                refreshModelLabel();
+                Toast.makeText(ChatActivity.this, "已保存", Toast.LENGTH_SHORT).show();
+            }
+        }, null, null, "取消");
     }
 
     private TextView label(String text) {

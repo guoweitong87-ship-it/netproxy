@@ -159,23 +159,18 @@ public class LogActivity extends Activity {
         });
         findViewById(R.id.btnLogClear).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                AlertDialog dl = new AlertDialog.Builder(LogActivity.this)
-                        .setTitle("清空日志")
-                        .setMessage("清空当前来源的日志文件？此操作不可恢复。")
-                        .setPositiveButton("清空", new DialogInterface.OnClickListener() {
-                            @Override public void onClick(DialogInterface dialog, int which) {
-                                new Thread(new Runnable() {
-                                    @Override public void run() {
-                                        runRoot(": > " + file);
-                                        runOnUiThread(new Runnable() {
-                                            @Override public void run() { refresh(); Toast.makeText(LogActivity.this, "已清空", Toast.LENGTH_SHORT).show(); }
-                                        });
-                                    }
-                                }).start();
+                FeiyuDialog.confirm(LogActivity.this, "清空日志", "清空当前来源的日志文件？此操作不可恢复。", "清空", new Runnable() {
+                    @Override public void run() {
+                        new Thread(new Runnable() {
+                            @Override public void run() {
+                                runRoot(": > " + file);
+                                runOnUiThread(new Runnable() {
+                                    @Override public void run() { refresh(); Toast.makeText(LogActivity.this, "已清空", Toast.LENGTH_SHORT).show(); }
+                                });
                             }
-                        })
-                        .setNegativeButton("取消", null)
-                        .show();
+                        }).start();
+                    }
+                });
             }
         });
 

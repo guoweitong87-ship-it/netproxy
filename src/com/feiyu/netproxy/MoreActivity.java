@@ -115,28 +115,11 @@ public class MoreActivity extends Activity {
     }
 
     private void showInfo(final String title, final String msg) {
-        try {
-            ScrollView sv = new ScrollView(this);
-            TextView tv = new TextView(this);
-            tv.setText(msg);
-            tv.setTextColor(Color.parseColor("#F3F8FD"));
-            tv.setTextSize(13);
-            int pad = dp(18);
-            tv.setPadding(pad, dp(14), pad, dp(6));
-            sv.addView(tv);
-            new AlertDialog.Builder(this).setTitle(title).setView(sv)
-                    .setPositiveButton("好", null).show();
-        } catch (Exception e) {
-            showResult(title + "：" + msg);
-        }
+        FeiyuDialog.info(this, title, msg);
     }
 
     private void confirm(String title, String message, final Runnable onOk) {
-        new AlertDialog.Builder(this).setTitle(title).setMessage(message)
-                .setPositiveButton("确认", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int w) { onOk.run(); }
-                })
-                .setNegativeButton("取消", null).show();
+        FeiyuDialog.confirm(this, title, message, "确认", onOk);
     }
 
     private int dp(int v) {
@@ -197,24 +180,23 @@ public class MoreActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(10);
         box.addView(et, lp);
-        new AlertDialog.Builder(this).setTitle("条件自动切换规则").setView(box)
-                .setPositiveButton("保存并启用", new DialogInterface.OnClickListener() {
+        FeiyuDialog.withBody(this, "条件自动切换规则", null, box,
+                "保存并启用", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) {
                         final String text = et.getText().toString();
                         run("保存规则", new Callable<String>() {
                             @Override public String call() { Extras.saveRules(MoreActivity.this, text.replace("enabled=0", "enabled=1")); return "规则已保存并启用；守护每 30 秒检查一次"; }
                         });
                     }
-                })
-                .setNeutralButton("保存并停用", new DialogInterface.OnClickListener() {
+                },
+                "保存并停用", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) {
                         final String text = et.getText().toString().replace("enabled=1", "enabled=0");
                         run("保存规则", new Callable<String>() {
                             @Override public String call() { Extras.saveRules(MoreActivity.this, text); return "规则已保存并停用"; }
                         });
                     }
-                })
-                .setNegativeButton("取消", null).show();
+                }, "取消");
     }
 
     private void editDirectApp() {
@@ -233,8 +215,8 @@ public class MoreActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(10);
         box.addView(et, lp);
-        new AlertDialog.Builder(this).setTitle("分应用直连").setView(box)
-                .setPositiveButton("加入直连", new DialogInterface.OnClickListener() {
+        FeiyuDialog.withBody(this, "分应用直连", null, box,
+                "加入直连", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) {
                         final String pkg = et.getText().toString().trim();
                         if (pkg.isEmpty()) { showResult("先填包名"); return; }
@@ -242,8 +224,8 @@ public class MoreActivity extends Activity {
                             @Override public String call() { return Extras.editDirectApps(MoreActivity.this, new String[] { pkg }, true); }
                         });
                     }
-                })
-                .setNeutralButton("移出直连", new DialogInterface.OnClickListener() {
+                },
+                "移出直连", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) {
                         final String pkg = et.getText().toString().trim();
                         if (pkg.isEmpty()) { showResult("先填包名"); return; }
@@ -251,8 +233,7 @@ public class MoreActivity extends Activity {
                             @Override public String call() { return Extras.editDirectApps(MoreActivity.this, new String[] { pkg }, false); }
                         });
                     }
-                })
-                .setNegativeButton("取消", null).show();
+                }, "取消");
     }
 
     private void checkUpdateDialog() {
@@ -270,8 +251,8 @@ public class MoreActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(10);
         box.addView(et, lp);
-        new AlertDialog.Builder(this).setTitle("检查更新").setView(box)
-                .setPositiveButton("保存并检查", new DialogInterface.OnClickListener() {
+        FeiyuDialog.withBody(this, "检查更新", null, box,
+                "保存并检查", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) {
                         final String repo = et.getText().toString().trim();
                         Extras.p(MoreActivity.this).edit().putString("updateRepo", repo).commit();
@@ -279,7 +260,6 @@ public class MoreActivity extends Activity {
                             @Override public String call() { return Extras.checkUpdate(MoreActivity.this); }
                         });
                     }
-                })
-                .setNegativeButton("取消", null).show();
+                }, null, null, "取消");
     }
 }

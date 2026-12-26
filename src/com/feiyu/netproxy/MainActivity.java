@@ -238,6 +238,7 @@ public class MainActivity extends Activity {
         floatAnim.setStartDelay(300);
         floatAnim.setRepeatCount(ObjectAnimator.INFINITE);
         floatAnim.start();
+        buildTips();
         checkRootOnStart();
         try {
             String v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
@@ -256,6 +257,59 @@ public class MainActivity extends Activity {
     @Override protected void onPause() {
         super.onPause();
         refreshHandler.removeCallbacks(refreshTick);
+    }
+
+    private void buildTips() {
+        LinearLayout box = (LinearLayout) findViewById(R.id.tipsBox);
+        if (box == null) return;
+        String[] tips = new String[] {
+            "1. 首次使用先点「安装 / 更新后台组件」；临时 root 重启后需要重新授权。",
+            "2. 关闭「自动识别游戏」后只认游戏列表；列表可输入包名，也可点「选择」从已安装应用添加。",
+            "3. 关闭「自动选择最快节点」后，Speed 节点在 NetProxy 里手选；Auto 仍由 URLTest 自动选。",
+            "4. 快捷设置里可添加「代理开关」「游戏模式」磁贴；桌面长按可添加鲸鱼代理小组件。",
+            "5. 关闭「保存运行日志」后守护不再写日志；日志页可把异常转发给 AI 管家，管家自修复默认开启；AI 对话与状态摘要会发给模型接口。",
+            "6. 「一键最优配置」先做安全配置修复，再把 Proxy 设为 Auto、Speed 设为最快节点并拉起守护；「配置修复」只做配置检查修复。",
+            "7. 配置修复写入前先备份 .bak；DNS、IPv6、分流规则只报告状态，不重置。日志页新增「应用记录」，可查看配置修复与最优配置动作。",
+            "8. 「更多功能」里有条件自动切换（WiFi/蜂窝、夜间时段、低电量）、分应用直连、节点延迟历史、游戏列表导出导入、一键回滚与配置对比、检查更新；规则保存后守护每 30 秒检查一次。",
+            "9. 守护掉线会发通知并尝试自动拉起；状态读不到时到「更多功能 → 状态缓存」看上次成功状态与时间。装了新包要点一次「安装 / 更新后台组件」，后台脚本才会换新（脚本版本显示在「更多功能 → 脚本版本」）。",
+            "10. AI 管家可以说「记住……」存偏好、说「23 点关代理」设定时；「一键回滚配置」会先把当前配置存为 .cur 再用 .bak 覆盖并重启 NetProxy。"
+        };
+        int accent = col(R.color.accent);
+        for (int i = 0; i < tips.length; i++) {
+            String t = I18n.tr(this, tips[i]);
+            String body = t;
+            int dot = t.indexOf(". ");
+            if (dot > 0 && dot <= 3) body = t.substring(dot + 2);
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            rlp.topMargin = dp(10);
+            row.setLayoutParams(rlp);
+            TextView badge = new TextView(this);
+            badge.setText(String.valueOf(i + 1));
+            badge.setTextSize(11);
+            badge.setTextColor(accent);
+            badge.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+            badge.setGravity(Gravity.CENTER);
+            GradientDrawable g = new GradientDrawable();
+            g.setShape(GradientDrawable.OVAL);
+            g.setColor(Color.parseColor("#0C2534"));
+            g.setStroke(dp(1), Color.parseColor("#2A6E86"));
+            badge.setBackground(g);
+            row.addView(badge, new LinearLayout.LayoutParams(dp(26), dp(26)));
+            TextView tv = new TextView(this);
+            tv.setText(body);
+            tv.setTextSize(12);
+            tv.setTextColor(col(R.color.muted));
+            tv.setLineSpacing(dp(3), 1f);
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0,
+                    LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            tlp.leftMargin = dp(10);
+            row.addView(tv, tlp);
+            box.addView(row);
+        }
+        I18n.localize(this);
     }
 
     private void pickApp() {
@@ -298,18 +352,15 @@ public class MainActivity extends Activity {
     }
 
     private void showCredits() {
-        new AlertDialog.Builder(this)
-                .setTitle("鲸鱼娘 · 溟月")
-                .setMessage("社区二创形象，非 DeepSeek 官方。\n\n" +
+        FeiyuDialog.info(this, "鲸鱼娘 · 溟月",
+                "社区二创形象，非 DeepSeek 官方。\n\n" +
                         "原型设计：上善无形 / 上善\n" +
                         "DeepSeek 拟人化二次设计：ZipZipPipe\n" +
                         "衍生制作与整理：bloodarea\n\n" +
                         "许可：CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）\n" +
                         "图片：女仆鲸鱼娘立绘（萌娘百科 DeepSeek娘条目）\n" +
                         "图集：github.com/Iphsiibl/deepseek-whale-girl-gallery\n\n" +
-                        "本应用非商业使用；如需商用请替换形象素材。")
-                .setPositiveButton("知道了", null)
-                .show();
+                        "本应用非商业使用；如需商用请替换形象素材。");
     }
 
     private int col(int id) {
@@ -331,15 +382,7 @@ public class MainActivity extends Activity {
     }
 
     private void confirm(String title, String message, final Runnable onOk) {
-        AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle(title)
-                .setMessage(message)
-                .setNegativeButton("取消", null)
-                .setPositiveButton("确认", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface dialog, int which) { onOk.run(); }
-                })
-                .show();
-        I18n.localizeDialog(this, dlg);
+        FeiyuDialog.confirm(this, title, message, "确认", onOk);
     }
 
     private void showLanguageDialog() {
@@ -654,14 +697,9 @@ public class MainActivity extends Activity {
     }
 
     private void showRootDialog() {
-        new AlertDialog.Builder(this)
-                .setTitle("需要 root 权限")
-                .setMessage("鲸鱼代理需要 root 权限来读取本机 NetProxy 配置、切换代理、管理游戏守护。\n\n点「请求授权」后，请在 root 管理器弹出的窗口中选「允许」。若用的是临时 root，请先取得临时 root。")
-                .setPositiveButton("请求授权", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface dialog, int which) { requestRootPermission(); }
-                })
-                .setNegativeButton("稍后", null)
-                .show();
+        FeiyuDialog.showRoot(this, "需要 root 权限",
+                "鲸鱼代理需要 root 权限来读取本机 NetProxy 配置、切换代理、管理游戏守护。\n\n点「请求授权」后，请在 root 管理器弹出的窗口中选「允许」。若用的是临时 root，请先取得临时 root。",
+                new Runnable() { @Override public void run() { requestRootPermission(); } });
     }
 
     private void requestRootPermission() {
@@ -676,14 +714,9 @@ public class MainActivity extends Activity {
                             Toast.makeText(MainActivity.this, "root 已授权", Toast.LENGTH_SHORT).show();
                             refreshStatus();
                         } else {
-                            new AlertDialog.Builder(MainActivity.this)
-                                    .setTitle("root 未授权")
-                                    .setMessage("请在 root 管理器中允许本应用；临时 root 需要先取得权限。然后重试。")
-                                    .setPositiveButton("重试", new DialogInterface.OnClickListener() {
-                                        @Override public void onClick(DialogInterface dialog, int which) { requestRootPermission(); }
-                                    })
-                                    .setNegativeButton("关闭", null)
-                                    .show();
+                            FeiyuDialog.retry(MainActivity.this, "root 未授权",
+                                    "请在 root 管理器中允许本应用；临时 root 需要先取得权限。然后重试。",
+                                    new Runnable() { @Override public void run() { requestRootPermission(); } });
                         }
                     }
                 });
