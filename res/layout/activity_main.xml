@@ -420,6 +420,17 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/txtVersions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="软件 v — · 后台组件 — · 内核 —"
+            android:textColor="@color/muted"
+            android:textSize="10sp"
+            android:fontFamily="monospace" />
+
+        <TextView
             android:id="@+id/txtCredit"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -59,6 +59,7 @@ public class MainActivity extends Activity {
     private ChatPage chatPage;
     private LogPage logPage;
     private TextView txtKernelNotice;
+    private TextView txtVersions;
     private TextView pillStatus, txtUpdated, txtService, txtExit, txtDaemon, txtPaused,
             txtForeground, txtGameState, txtGameCount, txtOutput, txtMood, txtCredit, txtGameHint, txtRoot, txtLang;
     private Switch switchLog;
@@ -245,6 +246,7 @@ public class MainActivity extends Activity {
             }
         });
         txtKernelNotice = findViewById(R.id.txtKernelNotice);
+        txtVersions = findViewById(R.id.txtVersions);
         txtKernelNotice.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { pager.setCurrentPage(1, true); }
         });
@@ -676,6 +678,17 @@ public class MainActivity extends Activity {
         });
     }
 
+    private void updateVersions() {
+        if (txtVersions == null) return;
+        String app = "";
+        try { app = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) {}
+        String sc = Extras.scriptVersion(this);
+        String kn = Extras.kernelCurrent(this);
+        txtVersions.setText(I18n.t(this, "软件") + " v" + (app.isEmpty() ? "—" : app)
+                + "  ·  " + I18n.t(this, "后台组件") + " " + (sc.isEmpty() ? "—" : "v" + sc)
+                + "  ·  " + I18n.t(this, "内核") + " " + (kn.isEmpty() ? "—" : kn));
+    }
+
     private void showNotices() {
         if (txtKernelNotice == null) return;
         String n = Extras.kernelNotice(this);
@@ -692,6 +705,7 @@ public class MainActivity extends Activity {
             txtKernelNotice.setVisibility(View.VISIBLE);
             txtKernelNotice.setText(sb.toString());
         }
+        updateVersions();
     }
 
     private void showCredits() {
@@ -809,6 +823,7 @@ public class MainActivity extends Activity {
         }
         try { Extras.notifyScriptIfNeeded(this); } catch (Exception ignored) {}
         showNotices();
+        updateVersions();
         // 状态缓存：成功读到服务状态就存
         if (!state.isEmpty() || !proxy.isEmpty()) {
             if (I18n.isEnglish(this)) {

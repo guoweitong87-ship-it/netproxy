@@ -106,8 +106,13 @@ final class MorePage {
         });
         findViewById(R.id.rowVersion).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
+                String ver = "";
+                try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) {}
+                String sv = Extras.scriptVersion(host);
                 String mem = Extras.aiMemory(host);
-                showInfo("AI 记忆", mem.isEmpty() ? "（空）" : mem);
+                showInfo("AI 记忆",
+                        "App v" + ver + "\n后台脚本 v" + (sv.isEmpty() ? "未知（点安装/更新后台组件）" : sv)
+                                + "\n\nAI 记忆：" + (mem.isEmpty() ? "（空）" : mem));
             }
         });
         findViewById(R.id.rowChangelog).setOnClickListener(new View.OnClickListener() {
