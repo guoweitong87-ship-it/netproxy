@@ -69,16 +69,16 @@
         <FrameLayout
             android:id="@+id/heroCard"
             android:layout_width="match_parent"
-            android:layout_height="300dp"
-            android:layout_marginTop="14dp"
+            android:layout_height="284dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_hero"
             android:clickable="true"
             android:focusable="true">
 
             <ImageView
                 android:id="@+id/whaleGirl"
-                android:layout_width="158dp"
-                android:layout_height="300dp"
+                android:layout_width="150dp"
+                android:layout_height="284dp"
                 android:layout_gravity="end|bottom"
                 android:paddingTop="6dp"
                 android:paddingBottom="4dp"
@@ -195,30 +195,30 @@
             android:orientation="vertical"
             android:background="@drawable/bg_card"
             android:elevation="2dp"
-            android:padding="18dp"
+            android:padding="16dp"
             android:layout_marginTop="18dp">
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="运行状态" style="@style/CardTitle" />
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/bg_row" android:padding="12dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/bg_tile" android:padding="12dp">
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="代理服务" style="@style/RowLabel" />
                     <TextView android:id="@+id/txtService" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text" android:textSize="14sp" android:fontFamily="sans-serif-medium" />
                 </LinearLayout>
                 <Space android:layout_width="8dp" android:layout_height="1dp" />
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/bg_row" android:padding="12dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/bg_tile" android:padding="12dp">
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="出口节点" style="@style/RowLabel" />
                     <TextView android:id="@+id/txtExit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text" android:textSize="14sp" android:fontFamily="sans-serif-medium" android:maxLines="1" android:ellipsize="end" />
                 </LinearLayout>
             </LinearLayout>
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/bg_row" android:padding="12dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/bg_tile" android:padding="12dp">
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="游戏守护" style="@style/RowLabel" />
                     <TextView android:id="@+id/txtDaemon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text" android:textSize="14sp" android:fontFamily="sans-serif-medium" />
                 </LinearLayout>
                 <Space android:layout_width="8dp" android:layout_height="1dp" />
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/bg_row" android:padding="12dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/bg_tile" android:padding="12dp">
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="暂停状态" style="@style/RowLabel" />
                     <TextView android:id="@+id/txtPaused" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text" android:textSize="14sp" android:fontFamily="sans-serif-medium" />
                 </LinearLayout>
@@ -237,8 +237,8 @@
             android:orientation="vertical"
             android:background="@drawable/bg_card"
             android:elevation="2dp"
-            android:padding="18dp"
-            android:layout_marginTop="14dp">
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="游戏模式" style="@style/CardTitle" />
@@ -249,7 +249,7 @@
 
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="自动识别游戏，进入后锁低延迟；大流量下载切最快节点，下载完自动切回。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="2dp" />
 
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="14dp" android:background="@color/stroke" />
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="12dp" android:background="@color/stroke" />
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="12dp">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
@@ -270,7 +270,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
                 android:orientation="horizontal">
                 <Button
                     android:id="@+id/btnProxyOff"
@@ -315,8 +315,8 @@
             android:orientation="vertical"
             android:background="@drawable/bg_card"
             android:elevation="2dp"
-            android:padding="18dp"
-            android:layout_marginTop="14dp">
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="游戏列表" style="@style/CardTitle" />
@@ -358,8 +358,8 @@
             android:orientation="vertical"
             android:background="@drawable/bg_card"
             android:elevation="2dp"
-            android:padding="18dp"
-            android:layout_marginTop="14dp">
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="后台组件" style="@style/CardTitle" />
@@ -398,8 +398,8 @@
             android:orientation="vertical"
             android:background="@drawable/bg_card"
             android:elevation="2dp"
-            android:padding="18dp"
-            android:layout_marginTop="14dp">
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="更多功能" style="@style/CardTitle" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="条件自动切换 · 分应用直连 · 延迟历史 · 导入导出 · 回滚与对比 · 更新检查 · 开发者" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="2dp" />
             <Button android:id="@+id/btnMore" style="@style/BtnSecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="进入更多功能" />
@@ -412,8 +412,8 @@
             android:orientation="vertical"
             android:background="@drawable/bg_card"
             android:elevation="2dp"
-            android:padding="18dp"
-            android:layout_marginTop="14dp">
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="最近输出" style="@style/CardTitle" />
             <TextView android:id="@+id/txtOutput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="等待操作" android:textColor="@color/muted" android:textSize="11sp" android:fontFamily="monospace" android:lineSpacingExtra="2dp" />
@@ -427,8 +427,8 @@
             android:orientation="vertical"
             android:background="@drawable/bg_card"
             android:elevation="2dp"
-            android:padding="18dp"
-            android:layout_marginTop="14dp">
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="使用提示" style="@style/CardTitle" />
             <LinearLayout android:id="@+id/tipsBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="4dp" />
         </LinearLayout>

@@ -2,13 +2,13 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
   <item>
     <shape android:shape="rectangle">
-      <gradient android:angle="270" android:startColor="#0D1D2E" android:endColor="#08121E" />
+      <gradient android:angle="270" android:startColor="#0D1E30" android:endColor="#081320" />
     </shape>
   </item>
   <item android:gravity="bottom">
     <shape android:shape="rectangle">
       <size android:height="1dp" />
-      <solid android:color="#1C334A" />
+      <solid android:color="#1A2E43" />
     </shape>
   </item>
 </layer-list>

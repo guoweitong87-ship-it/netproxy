@@ -146,18 +146,18 @@ final class FeiyuDialog {
         View dot = new View(a);
         GradientDrawable dotBg = new GradientDrawable();
         dotBg.setShape(GradientDrawable.OVAL);
-        dotBg.setColor(color("#76EEFF"));
+        dotBg.setColor(color("#6FE8FF"));
         dot.setBackground(dotBg);
         LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams(dp(a, 8), dp(a, 8));
         dotLp.rightMargin = dp(a, 8);
         titleRow.addView(dot, dotLp);
-        titleRow.addView(label(a, title, 17, "#F3F8FD", true));
+        titleRow.addView(label(a, title, 17, "#EFF6FC", true));
         root.addView(titleRow);
 
         LinearLayout content = new LinearLayout(a);
         content.setOrientation(LinearLayout.VERTICAL);
         if (message != null && !message.isEmpty()) {
-            TextView msg = label(a, message, 13, "#B9CBDB", false);
+            TextView msg = label(a, message, 13, "#9FB4C8", false);
             msg.setPadding(0, dp(a, 10), 0, 0);
             content.addView(msg);
         }

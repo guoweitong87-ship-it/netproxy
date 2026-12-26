@@ -53,7 +53,7 @@
             android:layout_marginTop="4dp"
             android:text="更多功能"
             android:textColor="@color/text"
-            android:textSize="26sp"
+            android:textSize="24sp"
             android:fontFamily="sans-serif-medium"
             android:letterSpacing="0.02" />
         <TextView
@@ -71,7 +71,7 @@
             android:orientation="vertical"
             android:background="@drawable/bg_card"
             android:elevation="2dp"
-            android:padding="18dp"
+            android:padding="16dp"
             android:layout_marginTop="16dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="自动化" style="@style/CardTitle" />
 
@@ -113,8 +113,8 @@
             android:orientation="vertical"
             android:background="@drawable/bg_card"
             android:elevation="2dp"
-            android:padding="18dp"
-            android:layout_marginTop="14dp">
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="配置与备份" style="@style/CardTitle" />
 
             <LinearLayout android:id="@+id/rowRollback" style="@style/RowBox">
@@ -150,8 +150,8 @@
             android:orientation="vertical"
             android:background="@drawable/bg_card"
             android:elevation="2dp"
-            android:padding="18dp"
-            android:layout_marginTop="14dp">
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="系统" style="@style/CardTitle" />
 
             <LinearLayout android:id="@+id/rowCache" style="@style/RowBox">
@@ -188,8 +188,8 @@
             android:orientation="vertical"
             android:background="@drawable/bg_card"
             android:elevation="2dp"
-            android:padding="18dp"
-            android:layout_marginTop="14dp">
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="开发者" style="@style/CardTitle" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="默认关闭。开启后可手动改配置与规则，改前自动备份 .bak。" style="@style/RowHint" />
 
@@ -228,7 +228,7 @@
             android:id="@+id/txtMoreResult"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_row"
             android:padding="14dp"
             android:visibility="gone"
