@@ -569,7 +569,7 @@ public class MainActivity extends Activity {
                         "许可：CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）\n" +
                         "图片：女仆鲸鱼娘立绘（萌娘百科 DeepSeek娘条目）\n" +
                         "图集：github.com/Iphsiibl/deepseek-whale-girl-gallery\n\n" +
-                        "本应用非商业使用；如需商用请替换形象素材。");
+                        "本应用禁止商用；一切要钱卖软件的都是骗子。");
     }
 
     private int col(int id) {

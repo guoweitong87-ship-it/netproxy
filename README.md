@@ -4,7 +4,7 @@
 
 给已 Root 的 Android 手机用的 NetProxy 控制台。把代理开关、游戏模式、节点选择、后台守护和鲸鱼娘 AI 管家放进一个 App 里。
 
-> 这是个人非商业项目；鲸鱼娘立绘采用 CC BY-NC-SA 4.0，详见文末署名与许可。
+> 本应用禁止商用；一切要钱卖软件的都是骗子。鲸鱼娘立绘采用 CC BY-NC-SA 4.0，详见文末署名与许可。
 
 ## 功能
 
@@ -138,7 +138,7 @@ CHANGELOG.md               版本记录
 ## 署名与许可
 
 - 鲸鱼娘形象「溟月」：原型 上善无形 / 上善；DeepSeek 拟人化二次设计 ZipZipPipe；社区图集整理 `Iphsiibl/deepseek-whale-girl-gallery`、`TreapGoGo/deepseek-whale-girl`、`bloodarea/dsh-pets`。
-- 图片许可：**CC BY-NC-SA 4.0**。本 App 非商业使用；不得将形象用于商业用途。完整文本见 `assets/WHALE_GIRL_LICENSE.md`，署名见 `assets/WHALE_GIRL_ATTRIBUTION.md`。
+- 图片许可：**CC BY-NC-SA 4.0**。本 App 禁止商用；一切要钱卖软件的都是骗子。不得将形象用于商业用途。完整文本见 `assets/WHALE_GIRL_LICENSE.md`，署名见 `assets/WHALE_GIRL_ATTRIBUTION.md`。
 - 代码许可：MIT，见 `LICENSE`。第三方素材仍按其各自许可使用。
 
 ## English

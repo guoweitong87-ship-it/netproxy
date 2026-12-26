@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.2.1 — 禁止商用文案
+- 署名弹窗末句改为「本应用禁止商用；一切要钱卖软件的都是骗子。」，英文同步；README 同步。
+
 ## 2.2.0 — 彻底脱离 DSH-Go 目录
 - 导出的设置与游戏列表改写到 /sdcard/Download/FeiyuNetProxy/（netproxy-settings.json、game-list.txt）；导入优先读新目录，缺文件时兼容旧 DSH-Go 目录。
 - 代理暂停标志改写到 /sdcard/Download/FeiyuNetProxy/proxy-paused；读取与清理兼容旧路径后移除。

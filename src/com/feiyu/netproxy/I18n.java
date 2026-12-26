@@ -516,8 +516,8 @@ final class I18n {
         EN.put("API 没有返回内容", "API returned nothing");
         EN.put("（空）", "(empty)");
         EN.put("（无）", "(none)");
-        EN.put("社区二创形象，非 DeepSeek 官方。\n\n原型设计：上善无形 / 上善\nDeepSeek 拟人化二次设计：ZipZipPipe\n衍生制作与整理：bloodarea\n\n许可：CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）\n图片：女仆鲸鱼娘立绘（萌娘百科 DeepSeek娘条目）\n图集：github.com/Iphsiibl/deepseek-whale-girl-gallery\n\n本应用非商业使用；如需商用请替换形象素材。",
-                "Community fan art, not official DeepSeek.\n\nOriginal concept: 上善无形 / 上善\nAnthropomorphic redesign: ZipZipPipe\nDerivative production: bloodarea\n\nLicense: CC BY-NC-SA 4.0\nImage: maid whale girl illustration\nGallery: github.com/Iphsiibl/deepseek-whale-girl-gallery\n\nNon-commercial use only; replace the artwork before any commercial use.");
+        EN.put("社区二创形象，非 DeepSeek 官方。\n\n原型设计：上善无形 / 上善\nDeepSeek 拟人化二次设计：ZipZipPipe\n衍生制作与整理：bloodarea\n\n许可：CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）\n图片：女仆鲸鱼娘立绘（萌娘百科 DeepSeek娘条目）\n图集：github.com/Iphsiibl/deepseek-whale-girl-gallery\n\n本应用禁止商用；一切要钱卖软件的都是骗子。",
+                "Community fan art, not official DeepSeek.\n\nOriginal concept: 上善无形 / 上善\nAnthropomorphic redesign: ZipZipPipe\nDerivative production: bloodarea\n\nLicense: CC BY-NC-SA 4.0\nImage: maid whale girl illustration\nGallery: github.com/Iphsiibl/deepseek-whale-girl-gallery\n\nThis app is not for commercial use; anyone who charges money for this software is a scammer.");
         EN.put("保存并启用", "Save & enable");
         EN.put("保存并停用", "Save & disable");
         EN.put("保存并检查", "Save & check");
