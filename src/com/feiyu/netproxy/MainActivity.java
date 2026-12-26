@@ -314,7 +314,7 @@ public class MainActivity extends Activity {
         if (Perms.firstRunDone(this)) return;
         Perms.markFirstRunDone(this);
         final TextView body = new TextView(this);
-        body.setText(Perms.status(this));
+        body.setText(I18n.tr(this, Perms.status(this)));
         body.setTextColor(col(R.color.text));
         body.setTextSize(13);
         body.setLineSpacing(dp(3), 1f);
@@ -610,7 +610,7 @@ public class MainActivity extends Activity {
     private void refreshStatus() {
         if (refreshing) { pendingRefresh = true; return; }
         refreshing = true;
-        txtUpdated.setText("正在读取状态…");
+        txtUpdated.setText(I18n.t(MainActivity.this, "正在读取状态…"));
         exec.execute(new Runnable() {
             @Override public void run() {
                 final String out = execRoot(STATUS_CMD);
@@ -731,7 +731,7 @@ public class MainActivity extends Activity {
         txtPaused.setTextColor(isPaused ? col(R.color.warn) : col(R.color.text));
 
         if (fg.isEmpty()) txtForeground.setText("—");
-        else if (fg.size() == 1 && "com.feiyu.netproxy".equals(fg.get(0))) txtForeground.setText("本应用");
+        else if (fg.size() == 1 && "com.feiyu.netproxy".equals(fg.get(0))) txtForeground.setText(I18n.t(MainActivity.this, "本应用"));
         else txtForeground.setText(join(fg, " · "));
 
         txtGameState.setText(active ? "已开启 · 节点已固定" : (isPaused ? "代理已手动暂停" : "已关闭 · 跟随 Auto"));
@@ -786,7 +786,7 @@ public class MainActivity extends Activity {
         txtGameCount.setText(games.size() + " 个");
         if (games.isEmpty()) {
             TextView empty = new TextView(this);
-            empty.setText("还没有游戏，在下方输入包名添加");
+            empty.setText(I18n.t(MainActivity.this, "还没有游戏，在下方输入包名添加"));
             empty.setTextColor(col(R.color.muted));
             empty.setTextSize(12);
             empty.setPadding(dp(4), dp(10), dp(4), dp(6));
@@ -824,7 +824,7 @@ public class MainActivity extends Activity {
             row.addView(names);
 
             TextView remove = new TextView(this);
-            remove.setText("移除");
+            remove.setText(I18n.t(MainActivity.this, "移除"));
             remove.setTextColor(col(R.color.danger));
             remove.setTextSize(12);
             remove.setPadding(dp(12), dp(6), dp(4), dp(6));
@@ -912,7 +912,7 @@ public class MainActivity extends Activity {
     }
 
     private void requestRootPermission() {
-        txtOutput.setText("正在请求 root 授权…");
+        txtOutput.setText(I18n.t(MainActivity.this, "正在请求 root 授权…"));
         exec.execute(new Runnable() {
             @Override public void run() {
                 final boolean ok = isRootGranted(execRoot("id"));
@@ -935,7 +935,7 @@ public class MainActivity extends Activity {
 
     private void setLoggingOption(final boolean on) {
         Prefs.setLogging(this, on);
-        txtOutput.setText("执行中…");
+        txtOutput.setText(I18n.t(MainActivity.this, "执行中…"));
         exec.execute(new Runnable() {
             @Override public void run() {
                 final String msg = core.setLogging(on);
@@ -952,7 +952,7 @@ public class MainActivity extends Activity {
 
     private void setAutoOption(final boolean detect, final boolean on) {
         if (detect) Prefs.setAutoDetect(this, on); else Prefs.setAutoNode(this, on);
-        txtOutput.setText("执行中…");
+        txtOutput.setText(I18n.t(MainActivity.this, "执行中…"));
         exec.execute(new Runnable() {
             @Override public void run() {
                 final String msg = detect ? core.setAutoDetect(on) : core.setAutoNode(on);
@@ -968,7 +968,7 @@ public class MainActivity extends Activity {
     }
 
     private void runOptimal() {
-        txtOutput.setText("正在应用最优配置…");
+        txtOutput.setText(I18n.t(MainActivity.this, "正在应用最优配置…"));
         exec.execute(new Runnable() {
             @Override public void run() {
                 String out;
@@ -987,7 +987,7 @@ public class MainActivity extends Activity {
     }
 
     private void runSelfRepair() {
-        txtOutput.setText("正在自修复…");
+        txtOutput.setText(I18n.t(MainActivity.this, "正在自修复…"));
         exec.execute(new Runnable() {
             @Override public void run() {
                 String out;
@@ -1006,7 +1006,7 @@ public class MainActivity extends Activity {
     }
 
     private void runConfigRepair() {
-        txtOutput.setText("正在配置修复…");
+        txtOutput.setText(I18n.t(MainActivity.this, "正在配置修复…"));
         exec.execute(new Runnable() {
             @Override public void run() {
                 String out;
@@ -1025,7 +1025,7 @@ public class MainActivity extends Activity {
     }
 
     private void switchGameMode(final boolean on) {
-        txtOutput.setText("执行中…");
+        txtOutput.setText(I18n.t(MainActivity.this, "执行中…"));
         exec.execute(new Runnable() {
             @Override public void run() {
                 String out;
@@ -1047,7 +1047,7 @@ public class MainActivity extends Activity {
     }
 
     private void switchProxyEnabled(final boolean on) {
-        txtOutput.setText("执行中…");
+        txtOutput.setText(I18n.t(MainActivity.this, "执行中…"));
         exec.execute(new Runnable() {
             @Override public void run() {
                 String out;
@@ -1069,13 +1069,13 @@ public class MainActivity extends Activity {
     }
 
     private void runAction(final String cmd) {
-        txtOutput.setText("执行中…");
+        txtOutput.setText(I18n.t(MainActivity.this, "执行中…"));
         exec.execute(new Runnable() {
             @Override public void run() {
                 final String out = execRoot(cmd);
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
-                        txtOutput.setText(out.isEmpty() ? "完成" : out);
+                        txtOutput.setText(out.isEmpty() ? I18n.t(MainActivity.this, "完成") : I18n.tr(MainActivity.this, out));
                         I18n.localize(MainActivity.this);
                         refreshStatus();
                     }
@@ -1085,7 +1085,7 @@ public class MainActivity extends Activity {
     }
 
     private void installComponents() {
-        txtOutput.setText("正在复制组件…");
+        txtOutput.setText(I18n.t(MainActivity.this, "正在复制组件…"));
         exec.execute(new Runnable() {
             @Override public void run() {
                 String copyResult;
@@ -1100,7 +1100,7 @@ public class MainActivity extends Activity {
                 final String out = execRoot(cmd);
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
-                        txtOutput.setText(out.isEmpty() ? "安装完成" : out);
+                        txtOutput.setText(out.isEmpty() ? I18n.t(MainActivity.this, "安装完成") : I18n.tr(MainActivity.this, out));
                         I18n.localize(MainActivity.this);
                         refreshStatus();
                     }

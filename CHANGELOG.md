@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2 — comprehensive English pass
+- 补齐结果、状态、权限、错误提示的英文词条（服务/出口/游戏模式/暂停/自修复、配置修复、全面优化、节点切换回执、导出导入等）与 tr() 前缀规则。
+- 主界面 setText 的中文提示统一经 I18n.t；权限状态文本经 I18n.tr 逐行翻译；操作输出经 I18n.tr。
+
 ## 2.0.1 — 节点面板扩展
 - 节点面板支持「刷新」重新读延迟；点节点可选「设为 Speed 节点」或「设为 Proxy 节点」，标题显示当前 Speed 与 Proxy 选择。
 - 补英文：设为 Speed/Proxy 节点、切换 Speed/Proxy、刷新。

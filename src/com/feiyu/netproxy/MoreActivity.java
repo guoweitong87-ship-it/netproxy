@@ -354,7 +354,7 @@ public class MoreActivity extends Activity {
 
     private void showPermsDialog() {
         final TextView body = new TextView(this);
-        body.setText(Perms.status(this));
+        body.setText(I18n.tr(this, Perms.status(this)));
         body.setTextColor(android.graphics.Color.parseColor("#F3F8FD"));
         body.setTextSize(13);
         body.setLineSpacing(dp(3), 1f);
@@ -457,7 +457,7 @@ public class MoreActivity extends Activity {
         int pad = dp(18);
         box.setPadding(pad, dp(6), pad, dp(4));
         TextView hint = new TextView(this);
-        hint.setText("enabled=1 开启；动作 proxy_on / proxy_off / game_on / game_off / 留空");
+        hint.setText(I18n.t(MoreActivity.this, "enabled=1 开启；动作 proxy_on / proxy_off / game_on / game_off / 留空"));
         hint.setTextColor(Color.parseColor("#8BA1B7"));
         hint.setTextSize(12);
         box.addView(hint);
@@ -531,7 +531,7 @@ public class MoreActivity extends Activity {
         int pad = dp(18);
         box.setPadding(pad, dp(6), pad, dp(4));
         TextView hint = new TextView(this);
-        hint.setText("填 GitHub 仓库 owner/repo，从 Releases 取最新版本号");
+        hint.setText(I18n.t(MoreActivity.this, "填 GitHub 仓库 owner/repo，从 Releases 取最新版本号"));
         hint.setTextColor(Color.parseColor("#8BA1B7"));
         hint.setTextSize(12);
         box.addView(hint);
