@@ -67,7 +67,7 @@
         <FrameLayout
             android:id="@+id/heroCard"
             android:layout_width="match_parent"
-            android:layout_height="356dp"
+            android:layout_height="316dp"
             android:layout_marginTop="14dp"
             android:background="@drawable/bg_hero"
             android:clickable="true"
@@ -75,8 +75,8 @@
 
             <ImageView
                 android:id="@+id/whaleGirl"
-                android:layout_width="196dp"
-                android:layout_height="356dp"
+                android:layout_width="170dp"
+                android:layout_height="316dp"
                 android:layout_gravity="end|bottom"
                 android:paddingTop="6dp"
                 android:paddingBottom="4dp"
@@ -96,7 +96,7 @@
                 android:orientation="vertical"
                 android:paddingLeft="20dp"
                 android:paddingTop="22dp"
-                android:paddingRight="14dp"
+                android:paddingRight="132dp"
                 android:paddingBottom="18dp">
 
                 <TextView
@@ -111,12 +111,14 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="6dp"
                     android:text="鲸鱼代理"
                     android:textColor="@color/text"
-                    android:textSize="34sp"
+                    android:textSize="30sp"
                     android:fontFamily="sans-serif-light"
-                    android:letterSpacing="0.04"
+                    android:letterSpacing="0.02"
+                    android:lineSpacingExtra="2dp"
+                    android:maxLines="2"
                     android:shadowColor="#E6050A13"
                     android:shadowDx="0"
                     android:shadowDy="2"

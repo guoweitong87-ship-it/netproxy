@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.9 — remaining dialogs & hero polish
+- 语言选择、选择应用/选择游戏、日志页一键自修复确认改用 FeiyuDialog 深海卡片样式，不再出现系统灰色弹窗。
+- 首页主视觉：立绘缩到 170dp、文字区右侧留白，英文标题不再压到人物；标题 30sp 允许两行。
+
 ## 7.8 — model picker
 - 管家设置里新增「选择模型」：按当前接口地址与 API Key 从 /models 拉取模型列表（按名排序）点选即可填入，失败时给常用模型兜底；上方手动输入框保留。
 - AiManager 增加 fetchModels(baseUrl, apiKey)。

@@ -134,11 +134,9 @@ public class LogActivity extends Activity {
         });
         findViewById(R.id.btnLogRepair).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                AlertDialog dr = new AlertDialog.Builder(LogActivity.this)
-                        .setTitle("一键自修复")
-                        .setMessage("会清除代理暂停标志、重启 NetProxy 并拉起守护，继续吗？")
-                        .setPositiveButton("修复", new DialogInterface.OnClickListener() {
-                            @Override public void onClick(DialogInterface dialog, int which) {
+                FeiyuDialog.confirm(LogActivity.this, "一键自修复",
+                        "会清除代理暂停标志、重启 NetProxy 并拉起守护，继续吗？", "修复", new Runnable() {
+                            @Override public void run() {
                                 new Thread(new Runnable() {
                                     @Override public void run() {
                                         String out;
@@ -151,10 +149,7 @@ public class LogActivity extends Activity {
                                     }
                                 }).start();
                             }
-                        })
-                        .setNegativeButton("取消", null)
-                        .show();
-                I18n.localizeDialog(LogActivity.this, dr);
+                        });
             }
         });
         findViewById(R.id.btnLogClear).setOnClickListener(new View.OnClickListener() {

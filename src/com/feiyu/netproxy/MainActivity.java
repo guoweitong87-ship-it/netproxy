@@ -23,6 +23,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -328,20 +329,35 @@ public class MainActivity extends Activity {
                 }
             });
             if (show.isEmpty()) { toast("没有可选应用"); return; }
-            final String[] labels = new String[show.size()];
+            ScrollView sv = new ScrollView(this);
+            LinearLayout listBox = new LinearLayout(this);
+            listBox.setOrientation(LinearLayout.VERTICAL);
+            sv.addView(listBox);
+            final android.app.Dialog dlg = FeiyuDialog.withBody(this,
+                    gamesApps.isEmpty() ? "选择应用" : "选择游戏", null, sv, "取消",
+                    new DialogInterface.OnClickListener() {
+                        @Override public void onClick(DialogInterface d, int w) { }
+                    }, null, null, null);
             for (int i = 0; i < show.size(); i++) {
-                ApplicationInfo ai = show.get(i);
-                labels[i] = ai.loadLabel(pm).toString() + "\n" + ai.packageName;
+                final ApplicationInfo ai = show.get(i);
+                TextView row = new TextView(this);
+                row.setText(ai.loadLabel(pm).toString() + "\n" + ai.packageName);
+                row.setTextColor(col(R.color.text));
+                row.setTextSize(13);
+                row.setLineSpacing(dp(2), 1f);
+                row.setBackgroundResource(R.drawable.bg_row);
+                row.setPadding(dp(12), dp(10), dp(12), dp(10));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                lp.topMargin = dp(6);
+                row.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        addGamePackage(ai.packageName);
+                        dlg.dismiss();
+                    }
+                });
+                listBox.addView(row, lp);
             }
-            new AlertDialog.Builder(this)
-                    .setTitle(gamesApps.isEmpty() ? "选择应用" : "选择游戏")
-                    .setItems(labels, new DialogInterface.OnClickListener() {
-                        @Override public void onClick(DialogInterface dialog, int which) {
-                            addGamePackage(show.get(which).packageName);
-                        }
-                    })
-                    .setNegativeButton("取消", null)
-                    .show();
         } catch (Exception e) {
             toast("读取应用列表失败：" + e.getMessage());
         }
@@ -383,19 +399,34 @@ public class MainActivity extends Activity {
 
     private void showLanguageDialog() {
         final String[] names = new String[] { "简体中文", "English" };
-        int checked = I18n.isEnglish(this) ? 1 : 0;
-        AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle("语言 / Language")
-                .setSingleChoiceItems(names, checked, new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface dialog, int which) {
-                        I18n.setLanguage(MainActivity.this, which == 0 ? "zh" : "en");
-                        dialog.dismiss();
-                        recreate();
-                    }
-                })
-                .setNegativeButton("取消", null)
-                .show();
-        I18n.localizeDialog(this, dlg);
+        boolean en = I18n.isEnglish(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        final android.app.Dialog dlg = FeiyuDialog.withBody(this, "语言 / Language", null, box, "取消",
+                new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) { }
+                }, null, null, null);
+        for (int i = 0; i < names.length; i++) {
+            final int which = i;
+            TextView row = new TextView(this);
+            boolean sel = (i == 1) == en;
+            row.setText((sel ? "●  " : "○  ") + names[i]);
+            row.setTextColor(col(sel ? R.color.accent : R.color.text));
+            row.setTextSize(15);
+            row.setBackgroundResource(R.drawable.bg_row);
+            row.setPadding(dp(14), dp(12), dp(14), dp(12));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = dp(8);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    I18n.setLanguage(MainActivity.this, which == 0 ? "zh" : "en");
+                    dlg.dismiss();
+                    recreate();
+                }
+            });
+            box.addView(row, lp);
+        }
     }
 
     private void refreshStatus() {
