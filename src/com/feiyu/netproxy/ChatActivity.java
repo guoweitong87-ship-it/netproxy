@@ -1,0 +1,277 @@
+package com.feiyu.netproxy;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.text.InputType;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/** Whale-girl butler: natural-language control over the native NetProxy core. */
+public class ChatActivity extends Activity {
+    private LinearLayout chatList;
+    private ScrollView scroll;
+    private EditText input;
+    private Button send;
+    private TextView modelLabel;
+    private AiManager ai;
+    private NetProxyCore core;
+    private final JSONArray history = new JSONArray();
+    private boolean sending = false;
+
+    private static final class Reply {
+        String text;
+        String action;
+        Reply(String text, String action) { this.text = text; this.action = action; }
+    }
+
+    @Override protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_chat);
+        ai = new AiManager(this);
+        core = new NetProxyCore();
+        chatList = (LinearLayout) findViewById(R.id.chatList);
+        scroll = (ScrollView) findViewById(R.id.chatScroll);
+        input = (EditText) findViewById(R.id.chatInput);
+        send = (Button) findViewById(R.id.chatSend);
+        modelLabel = (TextView) findViewById(R.id.chatModel);
+
+        findViewById(R.id.chatBack).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { finish(); }
+        });
+        findViewById(R.id.chatSettings).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showSettings(); }
+        });
+        send.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                String text = input.getText().toString().trim();
+                if (text.isEmpty()) return;
+                input.setText("");
+                sendText(text);
+            }
+        });
+        findViewById(R.id.chipStatus).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { sendText("现在网络状态怎么样？"); }
+        });
+        findViewById(R.id.chipGame).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { sendText("帮我打开游戏模式"); }
+        });
+        findViewById(R.id.chipProxy).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { sendText("把代理关掉"); }
+        });
+        refreshModelLabel();
+        addBubble("鲸鱼娘在线。点右上角「设置」接入模型后，就能直接使唤我。", false);
+    }
+
+    private int col(int id) {
+        return getResources().getColor(id, getTheme());
+    }
+
+    private int dp(int v) {
+        return (int) (v * getResources().getDisplayMetrics().density + 0.5f);
+    }
+
+    private void refreshModelLabel() {
+        if (ai.getApiKey().isEmpty()) modelLabel.setText("模型未配置 · 点右上角设置");
+        else modelLabel.setText(ai.getModel() + " · 已配置");
+    }
+
+    private TextView bubble(String text, boolean user) {
+        TextView tv = new TextView(this);
+        tv.setText(text);
+        tv.setTextSize(14);
+        tv.setLineSpacing(dp(2), 1f);
+        tv.setPadding(dp(12), dp(10), dp(12), dp(10));
+        tv.setBackgroundResource(user ? R.drawable.bg_button_primary : R.drawable.bg_card);
+        tv.setTextColor(col(user ? R.color.buttonText : R.color.text));
+        tv.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.82));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.gravity = user ? Gravity.END : Gravity.START;
+        lp.setMargins(0, dp(4), 0, dp(4));
+        tv.setLayoutParams(lp);
+        return tv;
+    }
+
+    private void addBubble(String text, boolean user) {
+        chatList.addView(bubble(text, user));
+        scroll.post(new Runnable() {
+            @Override public void run() { scroll.fullScroll(View.FOCUS_DOWN); }
+        });
+    }
+
+    private void sendText(final String text) {
+        if (sending) return;
+        if (ai.getApiKey().isEmpty()) {
+            addBubble("先点右上角「设置」，填模型和 API Key。", false);
+            showSettings();
+            return;
+        }
+        addBubble(text, true);
+        try {
+            JSONObject um = new JSONObject();
+            um.put("role", "user");
+            um.put("content", text);
+            history.put(um);
+            while (history.length() > 12) history.remove(0);
+        } catch (Exception ignored) {}
+        final JSONArray hist = new JSONArray();
+        for (int i = 0; i < history.length(); i++) hist.put(history.opt(i));
+
+        sending = true;
+        send.setEnabled(false);
+        final TextView thinking = bubble("……", false);
+        chatList.addView(thinking);
+        scroll.post(new Runnable() { @Override public void run() { scroll.fullScroll(View.FOCUS_DOWN); } });
+
+        new Thread(new Runnable() {
+            @Override public void run() {
+                String replyText;
+                String action = "none";
+                String result = "";
+                try {
+                    JSONArray messages = new JSONArray();
+                    JSONObject sys = new JSONObject();
+                    sys.put("role", "system");
+                    sys.put("content", systemPrompt());
+                    messages.put(sys);
+                    for (int i = 0; i < hist.length(); i++) messages.put(hist.get(i));
+                    Reply parsed = parse(ai.chat(messages));
+                    replyText = parsed.text;
+                    action = parsed.action;
+                    result = execute(action);
+                } catch (Exception e) {
+                    replyText = "出了点问题：" + e.getMessage();
+                }
+                final String finalReply = replyText;
+                final String finalResult = result;
+                final String finalAction = action;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        chatList.removeView(thinking);
+                        addBubble(finalReply, false);
+                        if (!finalResult.isEmpty()) addBubble("已执行：" + finalResult, false);
+                        try {
+                            JSONObject am = new JSONObject();
+                            am.put("role", "assistant");
+                            am.put("content", finalReply + (finalResult.isEmpty() ? "" : "（" + finalResult + "）") + (finalAction.equals("none") ? "" : ""));
+                            history.put(am);
+                            while (history.length() > 12) history.remove(0);
+                        } catch (Exception ignored) {}
+                        sending = false;
+                        send.setEnabled(true);
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private String systemPrompt() {
+        NetProxyCore.State s = core.readState();
+        String service = s.serviceState.isEmpty() ? "未知" : s.serviceState;
+        return "你是鲸鱼娘·溟月，鲸鱼代理 App 的管家。性格冷淡、话少、有点害羞，不卖萌，用中文，回答不超过40字。\n"
+                + "当前网络状态：服务=" + service + "；暂停=" + (s.paused ? "是" : "否")
+                + "；出口节点=" + (s.proxy.isEmpty() ? "未知" : s.proxy)
+                + "；游戏模式=" + (s.gameModeActive ? "开" : "关")
+                + "；自动游戏=" + (s.gameAuto ? "开" : "关") + "。\n"
+                + "若用户明确要求控制并需要执行，只输出一个 JSON 对象，不要解释、不要代码块："
+                + "{\"reply\":\"要对用户说的话\",\"action\":\"none|proxy_on|proxy_off|game_on|game_off\"}。\n"
+                + "只有用户明确要求时才动作，不确定就 none。";
+    }
+
+    private Reply parse(String raw) {
+        String text = raw.trim();
+        String action = "none";
+        int start = text.indexOf('{');
+        int end = text.lastIndexOf('}');
+        if (start >= 0 && end > start) {
+            try {
+                JSONObject o = new JSONObject(text.substring(start, end + 1));
+                String r = o.optString("reply", "");
+                if (!r.isEmpty()) text = r;
+                action = o.optString("action", "none");
+            } catch (Exception ignored) {}
+        }
+        if (text.isEmpty()) text = "……";
+        return new Reply(text, action);
+    }
+
+    private String execute(String action) {
+        try {
+            if ("proxy_on".equals(action)) return core.setProxyEnabled(true);
+            if ("proxy_off".equals(action)) return core.setProxyEnabled(false);
+            if ("game_on".equals(action)) return core.setGameMode(true);
+            if ("game_off".equals(action)) return core.setGameMode(false);
+        } catch (Exception e) {
+            return "操作失败：" + e.getMessage();
+        }
+        return "";
+    }
+
+    private void showSettings() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = dp(18);
+        box.setPadding(pad, dp(8), pad, dp(4));
+
+        EditText base = new EditText(this);
+        base.setHint("API Base URL");
+        base.setText(ai.getBaseUrl());
+        base.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        base.setTextColor(col(R.color.text));
+        base.setHintTextColor(col(R.color.muted));
+        box.addView(label("接口地址（OpenAI 兼容）"));
+        box.addView(base);
+
+        EditText model = new EditText(this);
+        model.setHint("model");
+        model.setText(ai.getModel());
+        model.setTextColor(col(R.color.text));
+        model.setHintTextColor(col(R.color.muted));
+        box.addView(label("模型"));
+        box.addView(model);
+
+        EditText key = new EditText(this);
+        key.setHint("API Key");
+        key.setText(ai.getApiKey());
+        key.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        key.setTextColor(col(R.color.text));
+        key.setHintTextColor(col(R.color.muted));
+        box.addView(label("API Key（只存本机）"));
+        box.addView(key);
+
+        new AlertDialog.Builder(this)
+                .setTitle("模型设置")
+                .setView(box)
+                .setPositiveButton("保存", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        ai.save(base.getText().toString(), model.getText().toString(), key.getText().toString());
+                        refreshModelLabel();
+                        Toast.makeText(ChatActivity.this, "已保存", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private TextView label(String text) {
+        TextView tv = new TextView(this);
+        tv.setText(text);
+        tv.setTextColor(col(R.color.muted));
+        tv.setTextSize(11);
+        tv.setPadding(0, dp(8), 0, dp(2));
+        return tv;
+    }
+}

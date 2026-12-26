@@ -1,0 +1,42 @@
+# Changelog
+
+## 4.5 — GitHub readiness / compatibility
+- Detect KernelSU/SukiSU, APatch, Magisk and system su paths; add their busybox/PATH locations to root scripts.
+- Read the NetProxy API port from `netproxy.json` in the native core.
+- Fall back to legacy shell control scripts if native NetProxy API calls fail.
+- Broaden foreground-app detection across Android versions and OEM dumpsys formats.
+- Add README, MIT code license, changelog, build script, `.gitignore`; remove unrelated asset scripts.
+- None of this rotates or writes the user's NetProxy API key.
+
+## 4.4 — root authorization
+- Add root status row and root request button; startup check; in-app explanation dialog; retry.
+
+## 4.3 — auto switches
+- Add independent toggles for automatic game detection and automatic fastest-node selection.
+- Persist settings under `/data/adb/game-auto.auto-detect` and `/data/adb/game-auto.auto-node`.
+
+## 4.2 — visual overhaul
+- New deep-sea gradient, full-width hero, glass cards, new typography, button gradients, entrance/pulse animations.
+
+## 4.1 — auto network
+- Automatically pick the fastest Speed node from measured `url_test_delay`; refresh periodically and on download.
+- Game auto download/latency switching; Auto URLTest for low latency; guard self-healing.
+
+## 4.0 — AI butler
+- Whale-girl chat screen; reads status; executes proxy and game-mode actions through native core.
+- OpenAI-compatible endpoint, model and key stored locally.
+
+## 3.x — system integration
+- Quick Settings tiles for proxy and game mode; home widget; foreground auto refresh; hero float animation.
+
+## 2.x — native control
+- Native NetProxy API control core direct from the app; local cleartext HTTP allowance; no shell round-trips for status/toggles.
+
+## 1.11 — picker and reliability
+- Installed-app picker; root command timeout; resume refresh; version label.
+
+## 1.10 — new icon
+- Pure geometric whale-tail logo icon.
+
+## 1.x — early versions
+- Standalone APK; install/update backend components; proxy and game controls; manual game list; whale-girl hero; root scripts.

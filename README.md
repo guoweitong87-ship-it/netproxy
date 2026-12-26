@@ -1,0 +1,107 @@
+# 鲸鱼代理 · FeiyuNetProxy
+
+给已 Root 的 Android 手机用的 NetProxy 控制台。把代理开关、游戏模式、节点选择、后台守护和鲸鱼娘 AI 管家放进一个 App 里。
+
+> 这是个人非商业项目；鲸鱼娘立绘采用 CC BY-NC-SA 4.0，详见文末署名与许可。
+
+## 功能
+
+- **原生控制核心**：直接调用本机 NetProxy `/api/v1`，读取服务状态、Proxy/Auto/Speed 策略组，执行开启/关闭代理、切换触发 Selector、游戏模式。
+- **自动游戏模式**：按系统 `CATEGORY_GAME` 自动识别游戏；进入游戏固定低延迟节点，大流量下载时切到实测最快的 Speed 节点，下载结束切回 Auto。可关掉「自动识别游戏」，只认手动游戏列表。
+- **自动选节点**：从 Auto 组的 `url_test_delay` 中挑最快节点切到 Speed；空闲时每 5 分钟校对一次，下载触发时也校对。可关掉「自动选择最快节点」，改由你在 NetProxy 里手选。
+- **手动游戏列表**：输入包名添加，或从已安装应用里选择；列表中的包名始终优先。支持移除。
+- **代理服务**：关闭代理时写暂停标志，后台守护不会自动拉起；重新开启时清除。
+- **后台守护**：`netproxy-guard.sh` 检测服务并自愈重启，`game-auto.sh` 负责前台识别与自动游戏模式；不依赖 DSH Go。
+- **系统入口**：桌面小组件、快捷设置磁贴「代理开关」「游戏模式」。
+- **root 授权窗口**：启动时检测 root，未授权会弹出说明并触发 `su`，由已安装的 root 管理器弹出授权；后台组件卡内也有「请求 root 授权」。
+- **鲸鱼娘 AI 管家**：对话读取当前状态，并可执行开/关代理、开/关游戏模式。支持 DeepSeek 与任意 OpenAI 兼容接口；模型需返回 `{ "reply": "...", "action": "none|proxy_on|proxy_off|game_on|game_off" }`。
+- **界面**：深海蓝渐变、鲸尾徽标、全宽主视觉、动态台词、自动刷新与基础动效。
+
+## 环境要求
+
+- Android 6.0+（`minSdkVersion 23`，`targetSdkVersion 30`）。设计目标 Android 6–15；不同厂商 ROM 的前台识别和后台限制仍需真机验证。
+- 已 Root：Magisk、KernelSU / SukiSU、APatch 等 root 管理器均可尝试；App 会探测 `/data/adb/ksu/bin/su`、`/data/adb/ap/bin/su`、`/data/adb/magisk/su`、`/system/bin/su` 等路径。
+- 已安装并运行 NetProxy。App 通过 root 读取 `/data/adb/netproxy/config/netproxy.json` 的 `api.secret` 及 `api.listen` 端口；不会修改或轮换你的密钥。默认端口 9090，`api.listen` 存在时会读取实际端口。
+- 后台守护脚本按默认端口 9090（NetProxy API）和 9092（Clash API）编写；若你改过端口，需要自行改脚本里的地址。
+- 临时 root 可用，但重启后 root 不在时守护不会运行；需要重新取得 root 后再安装/启动后台组件。
+- AI 管家可选，需要一个 OpenAI 兼容接口的 Key；不配置 AI 也能完整使用网络功能。
+
+## 适配说明
+
+| 项目 | 处理 |
+| --- | --- |
+| root 管理器 | App 探测 KernelSU、APatch、Magisk、系统 su 多路径；安装与环境脚本补充 `/data/adb/ap/bin`、`/data/adb/magisk` 等 PATH 与 busybox 探测。 |
+| NetProxy API | 原生核心读取 `netproxy.json` 的 `api.secret` 与 `api.listen` 端口；不再写死 9090。遇到旧版接口或原生调用失败时，代理/游戏模式操作会回退到 `proxy-switch.sh` / `game-mode.sh`。 |
+| 前台应用识别 | 同时尝试 `topResumedActivity`、`mResumedActivity`、`ResumedActivity`、`mFocusedApp`，失败时回退 `dumpsys activity top` 和 `dumpsys window`，覆盖不同 Android 版本/厂商输出格式。 |
+| Android 版本 | `minSdk 23`；UI、root 授权、Widget、QS Tile 均按 API 兼容处理。Android 12+ 的 PendingIntent 已使用 `FLAG_IMMUTABLE`。 |
+| 快捷入口 | QS Tile 服务需要 Android 7.0+；低版本系统会忽略。桌面小组件按 RemoteViews 兼容布局实现。 |
+| 屏幕 | 主页 ScrollView、dp 单位，手机竖屏优先；横屏/平板未单独设计，但可滚动使用。 |
+| 签名 | 正常签名与 oldkey 签名双包；1.0 或 oldkey 用户装 `-oldkey` 包。 |
+
+**未验证项**：不同厂商 ROM 的后台保活、临时 root、所有 NetProxy 版本的 API schema，均未逐机测试。遇到问题请附「最近输出」、Android 版本和 root 管理器型号。
+
+## 安全与密钥
+
+- APK 不内置 NetProxy 密钥，也不内置 AI Key。
+- NetProxy 管理密钥由 App 以 root 读取本机 `netproxy.json` 后放在内存中；不写日志、不发送给 AI 接口、不写入 App 私有存储。
+- AI Key 保存于 App 私有 `SharedPreferences("ai")`，仅本 App 可读（root 仍可读）。若把 APK 发给别人，对方必须填自己的 Key；不要把你自己的 Key 分给其他人，也不要写进 APK。
+- App 设置了 `usesCleartextTraffic=true` 以访问 `127.0.0.1` 的本机 API；AI 接口请使用 HTTPS。
+- 本 App 不会改 NetProxy 的配置、端口或密钥。多个客户端同时改 Proxy/Speed 属于共享状态竞争，后写覆盖先写；需要严格并发控制时，请关闭「自动选择最快节点」或约定唯一控制者。
+
+## 构建
+
+需要：JDK 8+（当前用 17）、Android SDK platform 23 与 platform 35 的 `android.jar`、`aapt`、`zipalign`、`apksigner`、`d8.jar`。
+
+仓库提供 `build.sh`。示例：
+
+```bash
+export ANDROID_JAR="$HOME/android/platforms/android-35/android.jar"
+export PLATFORM23_JAR="$HOME/android/platforms/android-23/android.jar"
+export BUILD_TOOLS="$HOME/android/build-tools/35.0.0"
+export AAPT=aapt                 # 若使用 aapt2，请自行调整参数
+export KEYSTORE=debug.keystore
+export KEYSTORE_PASS=android
+export KEY_ALIAS=androiddebugkey
+export KEY_PASS=android
+./build.sh
+```
+
+旧签名兼容包：
+
+```bash
+OLD_KEYSTORE=feiyu-debug.keystore OLD_KEY_ALIAS=androiddebugkey ./build.sh
+```
+
+没有 keystore 时可用 `keytool -genkey -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"` 生成。
+
+构建产物输出到 `build/`，再按需要复制到手机。请不要提交 keystore、API Key 或私人配置。
+
+## 使用
+
+1. 安装 APK。若手机里已装 1.0 / oldkey 签名的版本，请用 `-oldkey` 包。
+2. 打开 App，按提示在 root 管理器中允许授权。
+3. 确保 NetProxy 已运行、管理 API 开启。
+4. 点「安装 / 更新后台组件」，把守护脚本与 `adbtool.jar` 复制到 `/data/adb` 并启动。
+5. 在主页看状态；游戏列表可手动添加；快捷设置里可添加「代理开关」「游戏模式」磁贴；桌面可添加「鲸鱼代理」小组件。
+6. AI 管家：点主页的「鲸鱼娘 · AI 管家」→ 右上角「设置」→ 填接口地址、模型、API Key。
+
+## 项目结构
+
+```
+src/com/feiyu/netproxy/    App 源码（MainActivity、NetProxyCore、AiManager、ChatActivity、Tile/Widget 等）
+assets/                    安装器、守护脚本、adbtool.jar、鲸鱼娘署名与许可
+res/                       布局、颜色、样式、图标、主视觉
+AndroidManifest.xml        清单（minSdk 23 / targetSdk 30）
+build.sh                   无 Gradle 的构建脚本
+CHANGELOG.md               版本记录
+```
+
+## 署名与许可
+
+- 鲸鱼娘形象「溟月」：原型 上善无形 / 上善；DeepSeek 拟人化二次设计 ZipZipPipe；社区图集整理 `Iphsiibl/deepseek-whale-girl-gallery`、`TreapGoGo/deepseek-whale-girl`、`bloodarea/dsh-pets`。
+- 图片许可：**CC BY-NC-SA 4.0**。本 App 非商业使用；不得将形象用于商业用途。完整文本见 `assets/WHALE_GIRL_LICENSE.md`，署名见 `assets/WHALE_GIRL_ATTRIBUTION.md`。
+- 代码许可：MIT，见 `LICENSE`。第三方素材仍按其各自许可使用。
+
+## English
+
+FeiyuNetProxy is a local NetProxy control panel for rooted Android devices: native NetProxy API control, automatic game detection, automatic fastest-node selection, manual game list, root authorization prompt, Quick Settings tiles, home widget, and an optional whale-girl AI butler compatible with OpenAI-style APIs. It reads the NetProxy management secret from the device configuration via root and never embeds or uploads keys. The whale-girl artwork is CC BY-NC-SA 4.0; code is MIT.

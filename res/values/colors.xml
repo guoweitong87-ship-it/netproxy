@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="bg">#050A13</color>
+  <color name="surface">#0B1624</color>
+  <color name="surface2">#08121E</color>
+  <color name="stroke">#1C334A</color>
+  <color name="text">#F3F8FD</color>
+  <color name="muted">#8BA1B7</color>
+  <color name="accent">#76EEFF</color>
+  <color name="accentDark">#07303A</color>
+  <color name="buttonText">#031015</color>
+  <color name="danger">#FF7A93</color>
+  <color name="dangerText">#FFD1DA</color>
+  <color name="good">#5FF2B4</color>
+  <color name="warn">#FFC66D</color>
+  <color name="white">#FFFFFF</color>
+</resources>

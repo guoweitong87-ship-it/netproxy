@@ -1,0 +1,84 @@
+package com.feiyu.netproxy;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+
+/** OpenAI-compatible chat client used by the whale-girl butler. */
+public final class AiManager {
+    private final SharedPreferences prefs;
+
+    public AiManager(Context context) {
+        prefs = context.getSharedPreferences("ai", Context.MODE_PRIVATE);
+    }
+
+    public String getBaseUrl() {
+        return prefs.getString("baseUrl", "https://api.deepseek.com");
+    }
+
+    public String getModel() {
+        return prefs.getString("model", "deepseek-chat");
+    }
+
+    public String getApiKey() {
+        return prefs.getString("apiKey", "");
+    }
+
+    public void save(String baseUrl, String model, String apiKey) {
+        prefs.edit().putString("baseUrl", baseUrl.trim()).putString("model", model.trim())
+                .putString("apiKey", apiKey.trim()).apply();
+    }
+
+    public String chat(JSONArray messages) throws Exception {
+        String key = getApiKey();
+        if (key.isEmpty()) throw new Exception("还没配置 API Key，点右上角「设置」");
+        String base = getBaseUrl();
+        while (base.endsWith("/")) base = base.substring(0, base.length() - 1);
+        if (base.isEmpty()) base = "https://api.deepseek.com";
+        HttpURLConnection c = (HttpURLConnection) new URL(base + "/chat/completions").openConnection();
+        c.setConnectTimeout(15000);
+        c.setReadTimeout(60000);
+        c.setRequestMethod("POST");
+        c.setRequestProperty("Authorization", "Bearer " + key);
+        c.setRequestProperty("Content-Type", "application/json");
+        c.setDoOutput(true);
+        JSONObject body = new JSONObject();
+        body.put("model", getModel().isEmpty() ? "deepseek-chat" : getModel());
+        body.put("messages", messages);
+        body.put("temperature", 0.75);
+        body.put("max_tokens", 700);
+        body.put("stream", false);
+        OutputStream os = c.getOutputStream();
+        os.write(body.toString().getBytes(StandardCharsets.UTF_8));
+        os.close();
+        int code = c.getResponseCode();
+        java.io.InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
+        StringBuilder sb = new StringBuilder();
+        if (in != null) {
+            BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            String line;
+            while ((line = r.readLine()) != null) sb.append(line).append('\n');
+            r.close();
+        }
+        c.disconnect();
+        JSONObject raw = new JSONObject(sb.toString());
+        if (code >= 400) {
+            String msg = raw.optString("message", "");
+            if (msg.isEmpty() && raw.has("error")) msg = raw.getJSONObject("error").optString("message", "");
+            throw new Exception(msg.isEmpty() ? "API HTTP " + code : msg);
+        }
+        JSONArray choices = raw.optJSONArray("choices");
+        if (choices == null || choices.length() == 0) throw new Exception("API 没有返回内容");
+        JSONObject msg = choices.getJSONObject(0).optJSONObject("message");
+        return msg == null ? "" : msg.optString("content", "");
+    }
+}
