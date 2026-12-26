@@ -1,6 +1,6 @@
 # Changelog
 
-## 7.6 — English coverage for 7.x screens
+## 7.5.1 — English coverage for 7.x screens
 - Add English entries for the More features page, dialogs, cache/version/update hints and Extras result texts.
 - Translate dynamic prefixes (current direct, recorded at, script version, repo, last state, failed/added/removed/exported/imported and similar).
 - MoreActivity re-applies localisation after async results and hint refreshes.
