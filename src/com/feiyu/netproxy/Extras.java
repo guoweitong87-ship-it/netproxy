@@ -1,0 +1,439 @@
+package com.feiyu.netproxy;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.util.Base64;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
+/** 7.0 extras: cache, guard notice, script version, condition rules, delay history,
+ *  game list import/export, rollback, config diff, update check, AI memory, schedules,
+ *  direct-app rules. */
+final class Extras {
+    private static final String NAME = "extras";
+    private static final String CONF = "/data/adb/netproxy-auto-rules.conf";
+    private static final String GAMES = "/data/adb/game-mode-games.txt";
+    private static final String SING = "/data/adb/netproxy/config/singbox/config.json";
+    private static final String NET = "/data/adb/netproxy/config/netproxy.json";
+
+    private Extras() {}
+
+    static SharedPreferences p(Context c) {
+        return c.getSharedPreferences(NAME, Context.MODE_PRIVATE);
+    }
+
+    // ---------- root ----------
+    static String root(String cmd) {
+        Process pr = null;
+        try {
+            pr = new ProcessBuilder(RootShell.suPath(), "-c", cmd).redirectErrorStream(true).start();
+            StringBuilder sb = new StringBuilder();
+            BufferedReader r = new BufferedReader(new InputStreamReader(pr.getInputStream(), StandardCharsets.UTF_8));
+            String line;
+            while ((line = r.readLine()) != null) sb.append(line).append('\n');
+            pr.waitFor();
+            return sb.toString().trim();
+        } catch (Exception e) {
+            return "";
+        } finally {
+            if (pr != null) try { pr.destroy(); } catch (Exception ignored) {}
+        }
+    }
+
+    private static String q(String s) {
+        return "'" + s.replace("'", "'\\''") + "'";
+    }
+
+    private static boolean writeFile(String path, String content) {
+        try {
+            String b64 = Base64.encodeToString(content.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+            String out = root("umask 077; printf '%s' '" + b64 + "' | base64 -d > '" + path + ".tmp' && mv '" + path + ".tmp' '" + path + "' && echo WRITE_OK");
+            return out.contains("WRITE_OK");
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    // ---------- 1. 状态缓存 ----------
+    static void saveState(Context c, String summary) {
+        p(c).edit().putString("stateCache", summary).putLong("stateAt", System.currentTimeMillis()).commit();
+    }
+
+    static String cachedState(Context c) {
+        return p(c).getString("stateCache", "");
+    }
+
+    static String cachedAt(Context c) {
+        long t = p(c).getLong("stateAt", 0);
+        if (t == 0) return "";
+        return new SimpleDateFormat("MM-dd HH:mm", Locale.getDefault()).format(new Date(t));
+    }
+
+    // ---------- 2. 守护通知 ----------
+    static void notifyGuard(Context c, String title, String text) {
+        try {
+            NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            String id = "feiyu_guard";
+            if (Build.VERSION.SDK_INT >= 26) {
+                NotificationChannel ch = new NotificationChannel(id, "守护提醒", NotificationManager.IMPORTANCE_DEFAULT);
+                nm.createNotificationChannel(ch);
+            }
+            Intent i = new Intent(c, MainActivity.class);
+            PendingIntent pi;
+            if (Build.VERSION.SDK_INT >= 23) {
+                pi = PendingIntent.getActivity(c, 0, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            } else {
+                pi = PendingIntent.getActivity(c, 0, i, PendingIntent.FLAG_UPDATE_CURRENT);
+            }
+            Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, id) : new Notification.Builder(c);
+            b.setSmallIcon(R.mipmap.ic_launcher).setContentTitle(title).setContentText(text)
+                    .setContentIntent(pi).setAutoCancel(true);
+            nm.notify(1001, b.build());
+        } catch (Exception ignored) {}
+    }
+
+    // ---------- 3. 脚本版本 ----------
+    static void setScriptVersion(Context c, String v) {
+        if (v != null && !v.isEmpty()) p(c).edit().putString("scriptVer", v).commit();
+    }
+
+    static String scriptVersion(Context c) {
+        return p(c).getString("scriptVer", "");
+    }
+
+    // ---------- 4. 条件自动切换规则 ----------
+    static String rulesText(Context c) {
+        return p(c).getString("rulesText", "enabled=0\n");
+    }
+
+    static void saveRules(Context c, String text) {
+        p(c).edit().putString("rulesText", text).commit();
+        writeFile(CONF, text);
+        // 确保守护在跑
+        root("sh -c 'if [ -f /data/adb/netproxy-auto-rules.sh ]; then " +
+                "p=$(cat /data/adb/netproxy-auto-rules.pid 2>/dev/null); " +
+                "[ -n \"$p\" ] && kill -0 \"$p\" 2>/dev/null || " +
+                "(setsid sh /data/adb/netproxy-auto-rules.sh daemon >/dev/null 2>&1 &) ; fi'");
+    }
+
+    // ---------- 5. 节点延迟历史 ----------
+    static void recordDelays(Context c, JSONObject delays) {
+        if (delays == null) return;
+        try {
+            JSONObject hist = new JSONObject(p(c).getString("delayHist", "{}"));
+            long now = System.currentTimeMillis();
+            JSONArray keys = delays.names();
+            if (keys == null) return;
+            for (int i = 0; i < keys.length(); i++) {
+                String k = keys.getString(i);
+                int v = delays.optInt(k, 0);
+                if (v <= 0) continue;
+                JSONArray arr = hist.optJSONArray(k);
+                if (arr == null) arr = new JSONArray();
+                arr.put(now);
+                arr.put(v);
+                // 只保留最近 5 次（10 个数）
+                while (arr.length() > 10) arr = trimFront(arr);
+                hist.put(k, arr);
+            }
+            p(c).edit().putString("delayHist", hist.toString()).commit();
+            // 同步一份到 /data/adb，供选节点时做降温判断
+            StringBuilder lines = new StringBuilder();
+            for (int i = 0; i < keys.length(); i++) {
+                String k = keys.getString(i);
+                int v = delays.optInt(k, 0);
+                if (v > 0) lines.append(k.replace("\n", " ")).append(' ').append(v).append('\n');
+            }
+            if (lines.length() > 0) {
+                String b64 = Base64.encodeToString(lines.toString().getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+                root("printf '%s' '" + b64 + "' | base64 -d >> /data/adb/netproxy-delay-hist.tmp; " +
+                        "tail -n 60 /data/adb/netproxy-delay-hist.tmp 2>/dev/null > /data/adb/netproxy-delay-hist; rm -f /data/adb/netproxy-delay-hist.tmp");
+            }
+        } catch (Exception ignored) {}
+    }
+
+    private static JSONArray trimFront(JSONArray a) throws Exception {
+        JSONArray o = new JSONArray();
+        for (int i = 2; i < a.length(); i++) o.put(a.get(i));
+        return o;
+    }
+
+    static String delayReport(Context c) {
+        try {
+            JSONObject hist = new JSONObject(p(c).getString("delayHist", "{}"));
+            JSONArray keys = hist.names();
+            if (keys == null || keys.length() == 0) return "还没有测速记录";
+            StringBuilder sb = new StringBuilder();
+            SimpleDateFormat f = new SimpleDateFormat("HH:mm", Locale.getDefault());
+            for (int i = 0; i < keys.length(); i++) {
+                String k = keys.getString(i);
+                JSONArray a = hist.optJSONArray(k);
+                if (a == null || a.length() < 2) continue;
+                sb.append(k).append("：");
+                for (int j = Math.max(0, a.length() - 6); j < a.length(); j += 2) {
+                    sb.append(a.optInt(j + 1)).append("ms");
+                    if (j + 2 < a.length()) sb.append(" / ");
+                }
+                sb.append("\n");
+            }
+            return sb.toString().trim();
+        } catch (Exception e) {
+            return "读不到测速记录";
+        }
+    }
+
+    // ---------- 6. 游戏列表导入导出 ----------
+    static String exportGames(Context c) {
+        try {
+            String raw = root("cat " + GAMES + " 2>/dev/null");
+            File dir = new File("/sdcard/Download/DSH-Go");
+            if (!dir.exists()) dir.mkdirs();
+            File f = new File(dir, "game-list.txt");
+            FileOutputStream o = new FileOutputStream(f);
+            o.write(raw.getBytes(StandardCharsets.UTF_8));
+            o.close();
+            return "已导出 " + raw.split("\n").length + " 行到 " + f.getAbsolutePath();
+        } catch (Exception e) {
+            return "导出失败：" + e.getMessage();
+        }
+    }
+
+    static String importGames(Context c) {
+        try {
+            File f = new File("/sdcard/Download/DSH-Go/game-list.txt");
+            if (!f.exists()) return "没找到 " + f.getAbsolutePath();
+            InputStreamReader r = new InputStreamReader(new FileInputStream(f), StandardCharsets.UTF_8);
+            BufferedReader br = new BufferedReader(r);
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = br.readLine()) != null) {
+                line = line.trim();
+                if (!line.isEmpty() && line.matches("[A-Za-z0-9_.]+")) sb.append(line).append("\n");
+            }
+            br.close();
+            if (sb.length() == 0) return "文件里没有合法包名";
+            writeFile(GAMES, sb.toString());
+            return "已导入 " + sb.toString().split("\n").length + " 个包名";
+        } catch (Exception e) {
+            return "导入失败：" + e.getMessage();
+        }
+    }
+
+    // ---------- 7. 一键回滚 ----------
+    static String rollback(Context c) {
+        try {
+            String out1 = root("if [ -f " + NET + ".bak ]; then cp -p " + NET + " " + NET + ".cur && cp -p " + NET + ".bak " + NET + " && echo NET_OK; else echo NET_NO_BAK; fi");
+            String out2 = root("if [ -f " + SING + ".bak ]; then cp -p " + SING + " " + SING + ".cur && cp -p " + SING + ".bak " + SING + " && echo SING_OK; else echo SING_NO_BAK; fi");
+            if (!out1.contains("NET_OK") && !out2.contains("SING_OK")) return "没有可回滚的备份（.bak）";
+            // 重启 NetProxy 让配置生效
+            NetProxyCore core = new NetProxyCore();
+            String rs;
+            try { rs = core.restartService(); } catch (Exception e) { rs = "重启失败：" + e.getMessage(); }
+            return "已用 .bak 还原：netproxy=" + out1.replace("\n", " ") + "；singbox=" + out2.replace("\n", " ") + "；" + rs;
+        } catch (Exception e) {
+            return "回滚失败：" + e.getMessage();
+        }
+    }
+
+    // ---------- 8. 配置对比 ----------
+    static String diffConfig(Context c, String which) {
+        try {
+            String path = "net".equals(which) ? NET : SING;
+            String cur = root("cat " + path + " 2>/dev/null");
+            String bak = root("cat " + path + ".bak 2>/dev/null");
+            if (cur.isEmpty()) return "读不到当前配置";
+            if (bak.isEmpty()) return "没有 .bak 备份，无法对比";
+            StringBuilder sb = new StringBuilder();
+            String[] a = bak.split("\n");
+            String[] b = cur.split("\n");
+            int n = Math.min(a.length, b.length);
+            int diffs = 0;
+            for (int i = 0; i < n; i++) {
+                if (!a[i].trim().equals(b[i].trim())) {
+                    sb.append("L").append(i + 1).append(" 旧: ").append(cut(a[i])).append("\n");
+                    sb.append("L").append(i + 1).append(" 新: ").append(cut(b[i])).append("\n");
+                    diffs++;
+                    if (diffs >= 30) { sb.append("…差异过多，只列前 30 处\n"); break; }
+                }
+            }
+            if (a.length != b.length) sb.append("行数：旧 ").append(a.length).append(" → 新 ").append(b.length).append("\n");
+            if (diffs == 0 && a.length == b.length) return "与备份一致，没有差异";
+            return sb.toString().trim();
+        } catch (Exception e) {
+            return "对比失败：" + e.getMessage();
+        }
+    }
+
+    private static String cut(String s) {
+        String t = s.trim();
+        return t.length() > 90 ? t.substring(0, 90) + "…" : t;
+    }
+
+    // ---------- 9. 自动更新检查 ----------
+    static String checkUpdate(Context c) {
+        try {
+            String repo = p(c).getString("updateRepo", "").trim();
+            if (repo.isEmpty()) return "还没填更新仓库（设置里填 owner/repo）";
+            HttpURLConnection hc = (HttpURLConnection) new URL("https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
+            hc.setConnectTimeout(8000);
+            hc.setReadTimeout(12000);
+            hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
+            int code = hc.getResponseCode();
+            InputStream in = code >= 400 ? hc.getErrorStream() : hc.getInputStream();
+            StringBuilder sb = new StringBuilder();
+            if (in != null) {
+                BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+                String line;
+                while ((line = r.readLine()) != null) sb.append(line).append('\n');
+                r.close();
+            }
+            hc.disconnect();
+            if (code >= 400) return "检查失败：HTTP " + code;
+            JSONObject j = new JSONObject(sb.toString());
+            String tag = j.optString("tag_name", "");
+            String url = j.optString("html_url", "");
+            return "最新版本 " + tag + "\n" + url;
+        } catch (Exception e) {
+            return "检查失败：" + e.getMessage();
+        }
+    }
+
+    // ---------- 10. AI 记忆 ----------
+    static String aiMemory(Context c) {
+        return c.getSharedPreferences("ai", Context.MODE_PRIVATE).getString("memory", "");
+    }
+
+    static void setAiMemory(Context c, String mem) {
+        c.getSharedPreferences("ai", Context.MODE_PRIVATE).edit().putString("memory", mem).apply();
+    }
+
+    // ---------- 11. 定时规则 ----------
+    static String schedules(Context c) {
+        return p(c).getString("schedules", "[]");
+    }
+
+    static void setSchedules(Context c, String json) {
+        p(c).edit().putString("schedules", json).commit();
+    }
+
+    /** 每轮刷新调用：执行到点的一次性定时动作，返回执行的描述或空。 */
+    static String runDueSchedules(Context c) {
+        try {
+            JSONArray arr = new JSONArray(schedules(c));
+            JSONArray keep = new JSONArray();
+            String now = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date());
+            StringBuilder done = new StringBuilder();
+            NetProxyCore core = new NetProxyCore();
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.getJSONObject(i);
+                String at = o.optString("at", "");
+                String action = o.optString("action", "");
+                if (!at.equals(now)) { keep.put(o); continue; }
+                String r = "";
+                try {
+                    if ("proxy_on".equals(action)) r = core.setProxyEnabled(true);
+                    else if ("proxy_off".equals(action)) r = core.setProxyEnabled(false);
+                    else if ("game_on".equals(action)) r = core.setGameMode(true);
+                    else if ("game_off".equals(action)) r = core.setGameMode(false);
+                    else r = "未知动作";
+                } catch (Exception e) { r = "执行失败：" + e.getMessage(); }
+                done.append(action).append("→").append(r).append("；");
+            }
+            setSchedules(c, keep.toString());
+            return done.toString();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    // ---------- 12. 分应用直连 ----------
+    static String directApps(Context c) {
+        try {
+            String raw = root("cat " + SING + " 2>/dev/null");
+            if (raw.isEmpty()) return "";
+            JSONObject sj = new JSONObject(raw);
+            JSONArray rules = sj.optJSONObject("route") != null ? sj.optJSONObject("route").optJSONArray("rules") : null;
+            if (rules == null) return "";
+            for (int i = 0; i < rules.length(); i++) {
+                JSONObject r = rules.optJSONObject(i);
+                if (r == null) continue;
+                if ("direct".equals(r.optString("outbound", "")) && r.optJSONArray("package_name") != null) {
+                    return r.optJSONArray("package_name").toString();
+                }
+            }
+            return "";
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    static String editDirectApps(Context c, String[] pkgs, boolean add) {
+        try {
+            String raw = root("cat " + SING + " 2>/dev/null");
+            if (raw.isEmpty()) return "读不到 sing-box 配置";
+            JSONObject sj = new JSONObject(raw);
+            JSONObject route = sj.optJSONObject("route");
+            if (route == null) return "配置里没有 route 段";
+            JSONArray rules = route.optJSONArray("rules");
+            if (rules == null) { rules = new JSONArray(); route.put("rules", rules); }
+            JSONObject target = null;
+            for (int i = 0; i < rules.length(); i++) {
+                JSONObject r = rules.optJSONObject(i);
+                if (r != null && "direct".equals(r.optString("outbound", "")) && r.optJSONArray("package_name") != null) { target = r; break; }
+            }
+            if (target == null) {
+                target = new JSONObject();
+                target.put("outbound", "direct");
+                target.put("package_name", new JSONArray());
+                // 放在最前，优先于其他规则
+                JSONArray nr = new JSONArray();
+                nr.put(target);
+                for (int i = 0; i < rules.length(); i++) nr.put(rules.opt(i));
+                route.put("rules", nr);
+            }
+            JSONArray arr = target.getJSONArray("package_name");
+            StringBuilder sb = new StringBuilder();
+            int changed = 0;
+            for (String pkg : pkgs) {
+                if (pkg == null || pkg.trim().isEmpty()) continue;
+                pkg = pkg.trim();
+                boolean has = false;
+                int idx = -1;
+                for (int i = 0; i < arr.length(); i++) if (pkg.equals(arr.optString(i))) { has = true; idx = i; break; }
+                if (add && !has) { arr.put(pkg); changed++; }
+                if (!add && has) { arr.remove(idx); changed++; }
+            }
+            if (changed == 0) return "没有变化";
+            root("cp -p " + SING + " " + SING + ".bak 2>/dev/null");
+            if (!writeFile(SING, sj.toString())) return "写入失败";
+            NetProxyCore core = new NetProxyCore();
+            String r = "";
+            try { r = core.restartService(); } catch (Exception e) { r = "重启失败：" + e.getMessage(); }
+            return (add ? "已加入直连：" : "已移出直连：") + changed + " 个；" + r;
+        } catch (Exception e) {
+            return "修改失败：" + e.getMessage();
+        }
+    }
+}

@@ -1,5 +1,19 @@
 # Changelog
 
+## 7.0 — stability, conditions, AI memory
+- Guard alerts: notification when the guard daemon is stopped; auto-restart guard and game-auto when root is available (temporary root).
+- State cache: last good service/proxy/daemon summary with timestamp, shown when the API is unreadable.
+- Script/App version check: daemons report `script=7.0`, App compares with its own version.
+- Condition rules (`auto-rules.sh`): Wi-Fi/cellular, night window, low battery → proxy_on/proxy_off/game_on/game_off, edited in the App ("更多功能" → 条件自动切换规则), persisted in `/data/adb/netproxy-auto-rules.conf`.
+- Delay history: records Auto group latency per refresh to App prefs and `/data/adb/netproxy-delay-hist`; nodes that got 1.5x slower than their previous reading are cooled (avoided) when picking the fastest node.
+- Game list export/import via `/sdcard/Download/DSH-Go/game-list.txt`.
+- One-tap rollback: restore `netproxy.json.bak` and sing-box `config.json.bak`, restart NetProxy.
+- Config diff against `.bak` for netproxy.json and sing-box config.json.
+- Update check from GitHub releases (repo owner/name configurable).
+- Per-app direct rules: add/remove package names in a direct rule (written with `.bak` backup, restarts NetProxy).
+- AI butler: preference memory (`remember:`), natural-language schedules (`schedule:HH:MM action`), action results now include elapsed ms.
+- App action log now includes duration for config repair, self-repair and one-tap optimal.
+
 ## 6.1 — tips and app action log
 - Add two usage tips explaining One-tap optimal setup and Config repair, backup and non-reset behavior.
 - Log one-tap optimal, config repair and self-repair actions to `/data/adb/netproxy-app.log`.

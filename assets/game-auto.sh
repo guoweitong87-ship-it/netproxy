@@ -1,4 +1,5 @@
 #!/system/bin/sh
+SCRIPT_VERSION=7.0
 export PATH=/system/bin:/system/xbin:/data/adb/ksu/bin:/data/adb/ap/bin:/data/adb/magisk:/debug_ramdisk:/sbin
 STATE=/data/adb/game-auto.state
 PIDFILE=/data/adb/game-auto.pid
@@ -119,6 +120,7 @@ if [ "$1" != "daemon" ]; then
       if [ -f "$STATE" ]; then echo "auto=on"; else echo "auto=off"; fi
     fi
     if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then echo "daemon=running"; else echo "daemon=stopped"; fi
+    echo "script=$SCRIPT_VERSION"
   fi
   exit 0
 fi

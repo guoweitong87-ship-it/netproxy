@@ -194,7 +194,9 @@ public class ChatActivity extends Activity {
                     Reply parsed = parse(ai.chat(messages));
                     replyText = parsed.text;
                     action = parsed.action;
+                    long t0 = System.currentTimeMillis();
                     result = execute(action);
+                    if (!result.isEmpty()) result = result + "（" + (System.currentTimeMillis() - t0) + "ms）";
                 } catch (Exception e) {
                     replyText = "出了点问题：" + e.getMessage();
                 }
@@ -276,8 +278,10 @@ public class ChatActivity extends Activity {
                 + "；游戏模式=" + (s.gameModeActive ? "开" : "关")
                 + "；自动游戏=" + (s.gameAuto ? "开" : "关") + "。\n"
                 + "自修复=" + (Prefs.aiSelfRepair(this) ? "开" : "关") + "。\n"
+                + "用户偏好记忆：" + (Extras.aiMemory(this).isEmpty() ? "（无）" : Extras.aiMemory(this)) + "\n"
                 + "若用户明确要求或日志显示服务异常，只输出一个 JSON 对象，不要解释、不要代码块："
-                + "{\"reply\":\"要对用户说的话\",\"action\":\"none|proxy_on|proxy_off|game_on|game_off|restart_service|clear_pause|self_repair|optimize|config_repair\"}。\n"
+                + "{\"reply\":\"要对用户说的话\",\"action\":\"none|proxy_on|proxy_off|game_on|game_off|restart_service|clear_pause|self_repair|optimize|config_repair|remember:文本|schedule:HH:MM 动作\"}。\n"
+                + "用户说「记住……」时用 remember:文本 保存偏好；说「几点做什么」时用 schedule:HH:MM proxy_on|proxy_off|game_on|game_off 设定时。\n"
                 + "只有用户明确要求时才动作，不确定就 none。"
                 + (I18n.isEnglish(this) ? "\n请用英文回答。" : "");
         if (Prefs.aiLogs(this)) {
@@ -306,6 +310,31 @@ public class ChatActivity extends Activity {
 
     private String execute(String action) {
         try {
+            if (action != null && action.startsWith("remember:")) {
+                String mem = action.substring("remember:".length()).trim();
+                String oldMem = Extras.aiMemory(this);
+                String merged = oldMem.isEmpty() ? mem : (oldMem + "；" + mem);
+                if (merged.length() > 500) merged = merged.substring(merged.length() - 500);
+                Extras.setAiMemory(this, merged);
+                return "记住了";
+            }
+            if (action != null && action.startsWith("schedule:")) {
+                String rest = action.substring("schedule:".length()).trim();
+                String[] parts = rest.split("[\\s:]+");
+                if (parts.length >= 3) {
+                    String hh = parts[0].length() == 1 ? "0" + parts[0] : parts[0];
+                    String mm = parts[1].length() == 1 ? "0" + parts[1] : parts[1];
+                    String act = parts[2];
+                    org.json.JSONArray arr = new org.json.JSONArray(Extras.schedules(this));
+                    org.json.JSONObject o = new org.json.JSONObject();
+                    o.put("at", hh + ":" + mm);
+                    o.put("action", act);
+                    arr.put(o);
+                    Extras.setSchedules(this, arr.toString());
+                    return "已设定时 " + hh + ":" + mm + " " + act;
+                }
+                return "定时格式不对，要 HH:MM 动作";
+            }
             if ("proxy_on".equals(action)) return core.setProxyEnabled(true);
             if ("proxy_off".equals(action)) return core.setProxyEnabled(false);
             if ("game_on".equals(action)) return core.setGameMode(true);

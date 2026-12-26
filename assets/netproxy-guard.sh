@@ -1,4 +1,5 @@
 #!/system/bin/sh
+SCRIPT_VERSION=7.0
 export PATH=/system/bin:/system/xbin:/data/adb/ksu/bin:/data/adb/ap/bin:/data/adb/magisk:/debug_ramdisk:/sbin
 LOGGING=/data/adb/netproxy.logging
 LOG=/data/adb/netproxy-guard.log
@@ -6,6 +7,7 @@ PIDFILE=/data/adb/netproxy-guard.pid
 PAUSE1=/data/adb/proxy-paused
 PAUSE2=/sdcard/Download/DSH-Go/proxy-paused
 MODE="$1"
+[ "$MODE" = "version" ] && { echo "SCRIPT_VERSION=$SCRIPT_VERSION"; exit 0; }
 BB=""
 for b in /data/adb/ksu/bin/busybox /data/adb/ap/bin/busybox /data/adb/magisk/busybox /system/bin/busybox /system/xbin/busybox; do
   [ -x "$b" ] && BB="$b" && break

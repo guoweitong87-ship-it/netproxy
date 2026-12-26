@@ -33,6 +33,19 @@ cat > "$BOOT" <<'BOOTSCRIPT'
 (sleep 25; /system/bin/sh /data/adb/game-auto.sh daemon >/dev/null 2>&1) &
 BOOTSCRIPT
 chmod 755 "$BOOT"
+if [ -f "$DIR/auto-rules.sh" ]; then
+  cp "$DIR/auto-rules.sh" /data/adb/netproxy-auto-rules.sh || exit 1
+  chmod 755 /data/adb/netproxy-auto-rules.sh
+  cat > /data/adb/service.d/netproxy-auto-rules.sh <<'BOOTRULES'
+#!/system/bin/sh
+(sleep 35; /system/bin/sh /data/adb/netproxy-auto-rules.sh daemon >/dev/null 2>&1) &
+BOOTRULES
+  chmod 755 /data/adb/service.d/netproxy-auto-rules.sh
+  if [ -f /data/adb/netproxy-auto-rules.pid ]; then
+    kill "$(cat /data/adb/netproxy-auto-rules.pid)" 2>/dev/null
+  fi
+  (/system/bin/sh /data/adb/netproxy-auto-rules.sh daemon >/dev/null 2>&1 &)
+fi
 if [ -f /data/adb/game-auto.pid ]; then
   oldpid=$(cat /data/adb/game-auto.pid 2>/dev/null)
   if [ -n "$oldpid" ]; then

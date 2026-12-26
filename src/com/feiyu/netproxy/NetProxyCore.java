@@ -173,26 +173,62 @@ public final class NetProxyCore {
         selectPolicy("Proxy", member);
     }
 
+    /** 最近延迟历史里「连续变慢」的节点：给它加降温惩罚，选节点时尽量避开。 */
+    private java.util.Set<String> coolingNodes() {
+        java.util.Set<String> cool = new java.util.HashSet<String>();
+        try {
+            String raw = root("tail -n 60 /data/adb/netproxy-delay-hist 2>/dev/null");
+            if (raw.isEmpty()) return cool;
+            java.util.Map<String, java.util.List<Integer>> hist = new java.util.HashMap<String, java.util.List<Integer>>();
+            for (String line : raw.split("\\n")) {
+                String[] parts = line.trim().split("\\s+");
+                if (parts.length != 2) continue;
+                try {
+                    int v = Integer.parseInt(parts[1]);
+                    java.util.List<Integer> l = hist.get(parts[0]);
+                    if (l == null) { l = new java.util.ArrayList<Integer>(); hist.put(parts[0], l); }
+                    l.add(v);
+                } catch (Exception ignored) {}
+            }
+            for (java.util.Map.Entry<String, java.util.List<Integer>> e : hist.entrySet()) {
+                java.util.List<Integer> l = e.getValue();
+                if (l.size() < 2) continue;
+                int last = l.get(l.size() - 1);
+                int prev = l.get(l.size() - 2);
+                if (prev > 0 && last >= prev * 3 / 2) cool.add(e.getKey());
+            }
+        } catch (Exception ignored) {}
+        return cool;
+    }
+
     private String fastestNode(JSONObject data, String groupTag) {
         JSONArray gs = data.optJSONArray("groups");
         if (gs == null) return "";
+        java.util.Set<String> cool = coolingNodes();
         for (int i = 0; i < gs.length(); i++) {
             JSONObject g = gs.optJSONObject(i);
             if (g == null || !groupTag.equals(g.optString("tag"))) continue;
             JSONArray items = g.optJSONArray("items");
             if (items == null) return "";
             String best = "";
+            String bestCool = "";
             int bestDelay = Integer.MAX_VALUE;
+            int bestCoolDelay = Integer.MAX_VALUE;
             for (int j = 0; j < items.length(); j++) {
                 JSONObject it = items.optJSONObject(j);
                 if (it == null || !"vless".equals(it.optString("type"))) continue;
                 int delay = it.optInt("url_test_delay", 0);
-                if (delay > 0 && delay < bestDelay) {
+                if (delay <= 0) continue;
+                String tag = it.optString("tag", "");
+                if (cool.contains(tag)) {
+                    if (delay < bestCoolDelay) { bestCoolDelay = delay; bestCool = tag; }
+                } else if (delay < bestDelay) {
                     bestDelay = delay;
-                    best = it.optString("tag", "");
+                    best = tag;
                 }
             }
-            return best;
+            if (!best.isEmpty()) return best;
+            return bestCool;
         }
         return "";
     }
@@ -259,6 +295,30 @@ public final class NetProxyCore {
         return st;
     }
 
+    /** 读 Auto 组里各节点的最近测速延迟，供延迟历史记录。 */
+    public JSONObject delays() {
+        JSONObject out = new JSONObject();
+        try {
+            loadKeys();
+            JSONObject gd = groups();
+            JSONArray gs = gd.optJSONArray("groups");
+            if (gs == null) return out;
+            for (int i = 0; i < gs.length(); i++) {
+                JSONObject g = gs.optJSONObject(i);
+                if (g == null || !"Auto".equals(g.optString("tag"))) continue;
+                JSONArray items = g.optJSONArray("items");
+                if (items == null) continue;
+                for (int j = 0; j < items.length(); j++) {
+                    JSONObject it = items.optJSONObject(j);
+                    if (it == null) continue;
+                    int d = it.optInt("url_test_delay", 0);
+                    if (d > 0) out.put(it.optString("tag", ""), d);
+                }
+            }
+        } catch (Exception ignored) {}
+        return out;
+    }
+
     public String setAutoDetect(boolean on) {
         root("mkdir -p /data/adb 2>/dev/null; echo " + (on ? "on" : "off") + " > /data/adb/game-auto.auto-detect");
         return on ? "自动识别：开" : "自动识别：关（只认列表）";
@@ -315,12 +375,15 @@ public final class NetProxyCore {
     }
 
     public String selfRepair() throws Exception {
+        long t0 = System.currentTimeMillis();
         clearProxyPause();
         loadKeys();
         http(apiBase + "/service/restart", "POST", apiKey, new JSONObject());
         root("rm -f /data/adb/game-auto.paused");
         root("if [ -f /data/adb/start-extras.sh ]; then sh /data/adb/start-extras.sh >/dev/null 2>&1; fi");
-        return "已清除暂停、重启 NetProxy 并拉起守护";
+        String r = "已清除暂停、重启 NetProxy 并拉起守护";
+        logAction("一键自修复：" + r + "（耗时 " + (System.currentTimeMillis() - t0) + "ms）");
+        return r;
     }
 
     private boolean writeRootFile(String path, String content) {
@@ -335,16 +398,20 @@ public final class NetProxyCore {
 
     /** Safe configuration maintenance: auto_start, Auto block/fake-node guards, then runtime repair. */
     public String fullOptimize() {
+        long t0 = System.currentTimeMillis();
         String cfg;
         String run;
         try { cfg = repairConfig(); }
         catch (Exception e) { cfg = "配置修复失败：" + e.getMessage(); }
         try { run = optimizeAll(); }
         catch (Exception e) { run = "最优配置失败：" + e.getMessage(); }
-        return "全面优化：\n" + cfg + "\n" + run;
+        String res = "全面优化：\n" + cfg + "\n" + run;
+        logAction("一键最优配置：" + res.replace("\n", " ").substring(0, Math.min(300, res.length())) + "（耗时 " + (System.currentTimeMillis() - t0) + "ms）");
+        return res;
     }
 
     public String repairConfig() throws Exception {
+        long t0 = System.currentTimeMillis();
         StringBuilder report = new StringBuilder();
         boolean changed = false;
         String netRaw = root("cat /data/adb/netproxy/config/netproxy.json 2>/dev/null");
@@ -466,7 +533,7 @@ public final class NetProxyCore {
         root("rm -f /data/adb/game-auto.paused");
         root("if [ -f /data/adb/start-extras.sh ]; then sh /data/adb/start-extras.sh >/dev/null 2>&1; fi");
         if (changed) report.append("已重启载入配置；");
-        logAction("配置修复：" + report);
+        logAction("配置修复：" + report + "（耗时 " + (System.currentTimeMillis() - t0) + "ms）");
         return "配置修复完成：" + report + "已清暂停、重启 NetProxy 并拉起守护";
     }
 
