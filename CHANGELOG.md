@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.9 — log viewer manual refresh
+- Remove 3-second auto refresh; logs update only on open, tab switch, or pressing 刷新.
+- Remove text selection/focus from log view so Android cannot move the scroll position on text changes.
+
 ## 4.8 — log viewer scroll
 - Stop auto-scrolling on the 3 s live refresh; scroll to the end only on first load / source tab switch.
 - Bump version to 4.8; no daemon script changes.

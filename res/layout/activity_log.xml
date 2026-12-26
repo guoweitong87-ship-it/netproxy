@@ -150,7 +150,6 @@
             android:textColor="@color/muted"
             android:textSize="11sp"
             android:fontFamily="monospace"
-            android:lineSpacingExtra="3dp"
-            android:textIsSelectable="true" />
+            android:lineSpacingExtra="3dp" />
     </ScrollView>
 </LinearLayout>

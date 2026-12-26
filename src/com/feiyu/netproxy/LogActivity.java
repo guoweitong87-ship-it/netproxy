@@ -44,13 +44,6 @@ public class LogActivity extends Activity {
     private boolean settingSwitch = false;
     private boolean loggingOn = true;
     private boolean scrollToEnd = true;
-    private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Runnable tick = new Runnable() {
-        @Override public void run() {
-            refresh();
-            handler.postDelayed(this, 3000);
-        }
-    };
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -150,13 +143,7 @@ public class LogActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        handler.removeCallbacks(tick);
-        handler.post(tick);
-    }
-
-    @Override protected void onPause() {
-        super.onPause();
-        handler.removeCallbacks(tick);
+        refresh();
     }
 
     private void updateSwitchLabel() {
