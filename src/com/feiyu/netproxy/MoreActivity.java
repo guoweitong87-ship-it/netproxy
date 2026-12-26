@@ -100,6 +100,9 @@ public class MoreActivity extends Activity {
         findViewById(R.id.rowUpdate).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { checkUpdateDialog(); }
         });
+        findViewById(R.id.rowPerms).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showPermsDialog(); }
+        });
         txtDevMode = (TextView) findViewById(R.id.txtDevMode);
         rowEditNet = findViewById(R.id.rowEditNet);
         rowEditSing = findViewById(R.id.rowEditSing);
@@ -207,6 +210,39 @@ public class MoreActivity extends Activity {
         });
     }
 
+
+    private void showPermsDialog() {
+        final TextView body = new TextView(this);
+        body.setText(Perms.status(this));
+        body.setTextColor(android.graphics.Color.parseColor("#F3F8FD"));
+        body.setTextSize(13);
+        body.setLineSpacing(dp(3), 1f);
+        body.setPadding(0, dp(8), 0, dp(4));
+        FeiyuDialog.withBody(this, "权限管理", null, body, "请求通知权限", new DialogInterface.OnClickListener() {
+            @Override public void onClick(DialogInterface d, int w) { Perms.requestNotif(MoreActivity.this); }
+        }, "请求 root 授权", new DialogInterface.OnClickListener() {
+            @Override public void onClick(DialogInterface d, int w) {
+                showResult(I18n.t(MoreActivity.this, "正在请求 root…"));
+                exec.execute(new Runnable() {
+                    @Override public void run() {
+                        final boolean ok = Perms.rootGranted();
+                        runOnUiThread(new Runnable() {
+                            @Override public void run() {
+                                showResult(I18n.t(MoreActivity.this, ok ? "root 已授权" : "root 未授权"));
+                            }
+                        });
+                    }
+                });
+            }
+        }, "关闭");
+    }
+
+    @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == Perms.REQ_NOTIF) {
+            showResult(I18n.t(this, Perms.notifGranted(this) ? "通知权限已授权" : "通知权限未授权"));
+        }
+    }
 
     private void refreshHints() {
         try {

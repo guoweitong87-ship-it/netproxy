@@ -328,6 +328,22 @@ final class I18n {
         EN.put("仅游戏", "Games only");
         EN.put("选择游戏 / 应用", "Pick a game / app");
         EN.put("没有可显示的应用", "No apps to show");
+        EN.put("首次启动 · 权限检查", "First launch · permissions");
+        EN.put("鲸鱼代理需要以下权限才能正常工作；现在授权或稍后到「更多功能 → 权限管理」再处理。",
+                "FeiyuNetProxy needs the following permissions. Grant them now, or later in More → Permissions.");
+        EN.put("去授权", "Grant");
+        EN.put("稍后", "Later");
+        EN.put("权限管理", "Permissions");
+        EN.put("查看通知、root 与采集权限并重新申请", "Check notification, root and query permissions, re-request");
+        EN.put("请求通知权限", "Request notifications");
+        EN.put("请求 root 授权", "Request root");
+        EN.put("关闭", "Close");
+        EN.put("正在请求 root…", "Requesting root…");
+        EN.put("root 已授权", "Root granted");
+        EN.put("root 未授权", "Root not granted");
+        EN.put("通知权限已授权", "Notification permission granted");
+        EN.put("通知权限未授权", "Notification permission denied");
+        EN.put("搜索应用名称或包名", "Search app name or package");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

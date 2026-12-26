@@ -241,6 +241,7 @@ public class MainActivity extends Activity {
         floatAnim.start();
         buildTips();
         checkRootOnStart();
+        askPermissionsOnFirstRun();
         try {
             String v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
             txtCredit.setText("本地控制 · 不上传数据 · 鲸鱼娘署名 · v" + v);
@@ -309,6 +310,32 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void askPermissionsOnFirstRun() {
+        if (Perms.firstRunDone(this)) return;
+        Perms.markFirstRunDone(this);
+        final TextView body = new TextView(this);
+        body.setText(Perms.status(this));
+        body.setTextColor(col(R.color.text));
+        body.setTextSize(13);
+        body.setLineSpacing(dp(3), 1f);
+        body.setPadding(0, dp(8), 0, dp(4));
+        FeiyuDialog.withBody(this, "首次启动 · 权限检查",
+                "鲸鱼代理需要以下权限才能正常工作；现在授权或稍后到「更多功能 → 权限管理」再处理。",
+                body, "去授权", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        Perms.requestNotif(MainActivity.this);
+                        requestRootPermission();
+                    }
+                }, null, null, "稍后");
+    }
+
+    @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == Perms.REQ_NOTIF) {
+            toast(I18n.t(this, Perms.notifGranted(this) ? "通知权限已授权" : "通知权限未授权"));
+        }
+    }
+
     private void pickApp() {
         try {
             final PackageManager pm = getPackageManager();
@@ -329,9 +356,24 @@ public class MainActivity extends Activity {
 
             final LinearLayout wrap = new LinearLayout(this);
             wrap.setOrientation(LinearLayout.VERTICAL);
+            final EditText search = new EditText(this);
+            search.setHint(I18n.t(this, "搜索应用名称或包名"));
+            search.setTextColor(col(R.color.text));
+            search.setHintTextColor(col(R.color.muted));
+            search.setTextSize(13);
+            search.setSingleLine(true);
+            search.setBackgroundResource(R.drawable.bg_input);
+            int sp = dp(10);
+            search.setPadding(sp, sp, sp, sp);
+            wrap.addView(search);
             final LinearLayout filterRow = new LinearLayout(this);
             filterRow.setOrientation(LinearLayout.HORIZONTAL);
-            wrap.addView(filterRow);
+            LinearLayout.LayoutParams frLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            frLp.topMargin = dp(8);
+            wrap.addView(filterRow, frLp);
+            final String[] query = new String[] { "" };
+            final Runnable[] rerender = new Runnable[1];
             ScrollView sv = new ScrollView(this);
             final LinearLayout listBox = new LinearLayout(this);
             listBox.setOrientation(LinearLayout.VERTICAL);
@@ -352,11 +394,13 @@ public class MainActivity extends Activity {
                 @Override public void run() {
                     listBox.removeAllViews();
                     int shown = 0;
+                    String q = query[0] == null ? "" : query[0].trim().toLowerCase();
                     for (int i = 0; i < apps.size(); i++) {
                         final ApplicationInfo ai = apps.get(i);
                         boolean isGame = Build.VERSION.SDK_INT >= 26 && ai.category == ApplicationInfo.CATEGORY_GAME;
                         if (onlyGames[0] && !isGame) continue;
                         String label = ai.loadLabel(pm).toString();
+                        if (!q.isEmpty() && !label.toLowerCase().contains(q) && !ai.packageName.toLowerCase().contains(q)) continue;
                         TextView row = new TextView(MainActivity.this);
                         row.setText((isGame ? "🎮 " : "") + label + "\n" + ai.packageName);
                         row.setTextColor(col(R.color.text));
@@ -410,6 +454,15 @@ public class MainActivity extends Activity {
             }
             tabs[0].setTextColor(col(R.color.accent));
             tabs[1].setTextColor(col(R.color.muted));
+            rerender[0] = render;
+            search.addTextChangedListener(new android.text.TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s2, int st, int c, int a) {}
+                @Override public void onTextChanged(CharSequence s2, int st, int b, int c) {}
+                @Override public void afterTextChanged(android.text.Editable e) {
+                    query[0] = e == null ? "" : e.toString();
+                    if (rerender[0] != null) rerender[0].run();
+                }
+            });
             render.run();
         } catch (Exception e) {
             toast("读取应用列表失败：" + e.getMessage());
