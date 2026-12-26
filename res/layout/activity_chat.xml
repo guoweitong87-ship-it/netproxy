@@ -123,6 +123,32 @@
                 android:text="关代理"
                 android:textColor="@color/accent"
                 android:textSize="12sp" />
+            <TextView
+                android:id="@+id/chipOptimize"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:background="@drawable/bg_row_pressed"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="一键最优"
+                android:textColor="@color/accent"
+                android:textSize="12sp" />
+            <TextView
+                android:id="@+id/chipLogs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:background="@drawable/bg_row_pressed"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="看日志"
+                android:textColor="@color/accent"
+                android:textSize="12sp" />
         </LinearLayout>
     </HorizontalScrollView>
 

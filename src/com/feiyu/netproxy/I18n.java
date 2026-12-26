@@ -269,6 +269,17 @@ final class I18n {
                 "9. A notification fires if the guard stops, and it is restarted automatically when root is available; see the last good state in More → State cache when the API is unreadable. Tap Install/update components after upgrading so the scripts refresh (version shown in More → Script version).");
         EN.put("10. AI 管家可以说「记住……」存偏好、说「23 点关代理」设定时；「一键回滚配置」会先把当前配置存为 .cur 再用 .bak 覆盖并重启 NetProxy。",
                 "10. Ask the butler to remember preferences or schedule actions like \"turn proxy off at 23:00\"; one-tap rollback saves the current files as .cur, restores .bak and restarts NetProxy.");
+        EN.put("一键最优", "Optimize");
+        EN.put("看日志", "Logs");
+        EN.put("条件规则已启用", "Condition rules enabled");
+        EN.put("条件规则已停用", "Condition rules disabled");
+        EN.put("对话已清空。", "Conversation cleared.");
+        EN.put("没有日志", "No logs");
+        EN.put("自修复未开启", "AI self-repair is off");
+        EN.put("现在状态", "Current status");
+        EN.put("开游戏模式", "Game mode on");
+        EN.put("关代理", "Proxy off");
+        EN.put("模型未配置 · 点右上角设置", "No model set · tap Settings");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

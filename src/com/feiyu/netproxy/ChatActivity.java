@@ -86,6 +86,12 @@ public class ChatActivity extends Activity {
         findViewById(R.id.chipProxy).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { sendText(I18n.t(ChatActivity.this, "把代理关掉")); }
         });
+        findViewById(R.id.chipOptimize).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { sendText(I18n.t(ChatActivity.this, "帮我做一次一键最优配置")); }
+        });
+        findViewById(R.id.chipLogs).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { sendText(I18n.t(ChatActivity.this, "看看最近的运行日志有没有异常")); }
+        });
         refreshModelLabel();
         I18n.localize(this);
         loadHistory();
@@ -275,13 +281,21 @@ public class ChatActivity extends Activity {
         String base = "你是鲸鱼娘·溟月，鲸鱼代理 App 的管家。性格冷淡、话少、有点害羞，不卖萌，用中文，回答不超过40字。\n"
                 + "当前网络状态：服务=" + service + "；暂停=" + (s.paused ? "是" : "否")
                 + "；出口节点=" + (s.proxy.isEmpty() ? "未知" : s.proxy)
+                + "；Auto=" + (s.auto.isEmpty() ? "未知" : s.auto)
                 + "；游戏模式=" + (s.gameModeActive ? "开" : "关")
-                + "；自动游戏=" + (s.gameAuto ? "开" : "关") + "。\n"
-                + "自修复=" + (Prefs.aiSelfRepair(this) ? "开" : "关") + "。\n"
+                + "；自动游戏=" + (s.gameAuto ? "开" : "关")
+                + "；自动识别=" + (s.autoDetect ? "开" : "关")
+                + "；自动选节点=" + (s.autoNode ? "开" : "关") + "。\n"
+                + "自修复=" + (Prefs.aiSelfRepair(this) ? "开" : "关") + "；脚本版本=" + (Extras.scriptVersion(this).isEmpty() ? "未知" : Extras.scriptVersion(this)) + "。\n"
                 + "用户偏好记忆：" + (Extras.aiMemory(this).isEmpty() ? "（无）" : Extras.aiMemory(this)) + "\n"
-                + "若用户明确要求或日志显示服务异常，只输出一个 JSON 对象，不要解释、不要代码块："
-                + "{\"reply\":\"要对用户说的话\",\"action\":\"none|proxy_on|proxy_off|game_on|game_off|restart_service|clear_pause|self_repair|optimize|config_repair|remember:文本|schedule:HH:MM 动作\"}。\n"
-                + "用户说「记住……」时用 remember:文本 保存偏好；说「几点做什么」时用 schedule:HH:MM proxy_on|proxy_off|game_on|game_off 设定时。\n"
+                + "已设定时：" + Extras.schedules(this) + "\n"
+                + "全部动作：none|proxy_on|proxy_off|game_on|game_off|restart_service|clear_pause|self_repair|optimize|config_repair"
+                + "|auto_detect_on|auto_detect_off|auto_node_on|auto_node_off|rollback|status|logs|delays|rules_on|rules_off"
+                + "|export_games|import_games|check_update|remember:文本|schedule:HH:MM 动作\n"
+                + "若用户明确要求或日志异常，只输出一个 JSON 对象，不要解释、不要代码块："
+                + "{\"reply\":\"要对用户说的话\",\"action\":\"上面之一\"}。\n"
+                + "用户说「记住……」用 remember:文本；说「几点做什么」用 schedule:HH:MM proxy_on|proxy_off|game_on|game_off；"
+                + "要看状态用 status，看日志用 logs，查延迟用 delays，回滚配置用 rollback，检查更新用 check_update。\n"
                 + "只有用户明确要求时才动作，不确定就 none。"
                 + (I18n.isEnglish(this) ? "\n请用英文回答。" : "");
         if (Prefs.aiLogs(this)) {
@@ -359,6 +373,42 @@ public class ChatActivity extends Activity {
                 if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
                 return core.repairConfig();
             }
+            if ("auto_detect_on".equals(action)) { Prefs.setAutoDetect(this, true); return core.setAutoDetect(true); }
+            if ("auto_detect_off".equals(action)) { Prefs.setAutoDetect(this, false); return core.setAutoDetect(false); }
+            if ("auto_node_on".equals(action)) { Prefs.setAutoNode(this, true); return core.setAutoNode(true); }
+            if ("auto_node_off".equals(action)) { Prefs.setAutoNode(this, false); return core.setAutoNode(false); }
+            if ("rollback".equals(action)) {
+                if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
+                return Extras.rollback(this);
+            }
+            if ("logs".equals(action)) {
+                String l = core.recentLogs();
+                if (l.length() > 1200) l = l.substring(0, 1200) + "…";
+                return l.isEmpty() ? "没有日志" : l;
+            }
+            if ("delays".equals(action)) return Extras.delayReport(this);
+            if ("rules_on".equals(action)) {
+                String t = Extras.rulesText(this);
+                String r = t.contains("enabled=") ? t.replace("enabled=0", "enabled=1") : ("enabled=1\n" + t);
+                Extras.saveRules(this, r);
+                return "条件规则已启用";
+            }
+            if ("rules_off".equals(action)) {
+                String t = Extras.rulesText(this);
+                String r = t.contains("enabled=") ? t.replace("enabled=1", "enabled=0") : t;
+                Extras.saveRules(this, r);
+                return "条件规则已停用";
+            }
+            if ("export_games".equals(action)) return Extras.exportGames(this);
+            if ("import_games".equals(action)) return Extras.importGames(this);
+            if ("check_update".equals(action)) return Extras.checkUpdate(this);
+            if ("status".equals(action)) {
+                NetProxyCore.State st = core.readState();
+                return "服务=" + (st.serviceState.isEmpty() ? "未知" : st.serviceState)
+                        + " 出口=" + (st.proxy.isEmpty() ? "—" : st.proxy)
+                        + " 游戏=" + (st.gameModeActive ? "开" : "关")
+                        + " 暂停=" + (st.paused ? "是" : "否");
+            }
         } catch (Exception e) {
             return "操作失败：" + e.getMessage();
         }
@@ -418,7 +468,15 @@ public class ChatActivity extends Activity {
                 refreshModelLabel();
                 Toast.makeText(ChatActivity.this, "已保存", Toast.LENGTH_SHORT).show();
             }
-        }, null, null, "取消");
+        }, "清空对话", new DialogInterface.OnClickListener() {
+            @Override public void onClick(DialogInterface dialog, int which) {
+                history.length();
+                try { while (history.length() > 0) history.remove(0); } catch (Exception ignored) {}
+                saveHistory();
+                chatList.removeAllViews();
+                addBubble(I18n.t(ChatActivity.this, "对话已清空。"), false);
+            }
+        }, "取消");
     }
 
     private TextView label(String text) {

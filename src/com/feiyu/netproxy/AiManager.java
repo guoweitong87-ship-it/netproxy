@@ -39,6 +39,14 @@ public final class AiManager {
     }
 
     public String chat(JSONArray messages) throws Exception {
+        try { return chatOnce(messages); }
+        catch (java.io.IOException e) {
+            try { Thread.sleep(800); } catch (InterruptedException ignored) {}
+            return chatOnce(messages);
+        }
+    }
+
+    private String chatOnce(JSONArray messages) throws Exception {
         String key = getApiKey();
         if (key.isEmpty()) throw new Exception("还没配置 API Key，点右上角「设置」");
         String base = getBaseUrl();

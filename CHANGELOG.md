@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.6 — AI butler upgrade
+- More actions: auto_detect_on/off, auto_node_on/off, rollback, status, logs, delays, rules_on/off, export_games, import_games, check_update.
+- System prompt carries Auto node, auto-detect / auto-node switches, script version and schedules.
+- Two new quick chips (Optimize, Logs), Clear chat in settings, one network retry in AiManager.
+
 ## 7.5.2 — multi-line message translation
 - I18n.tr now splits multi-line messages and translates each line, so script version / AI memory dialogs and other multi-line results are fully localized.
 
