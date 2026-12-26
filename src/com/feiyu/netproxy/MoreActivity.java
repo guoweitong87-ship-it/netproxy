@@ -269,16 +269,19 @@ public class MoreActivity extends Activity {
                         final LinearLayout box = new LinearLayout(MoreActivity.this);
                         box.setOrientation(LinearLayout.VERTICAL);
                         String[] sel = (cur == null ? "" : cur).split("\\|", -1);
-                        String curSpeed = sel.length > 2 ? sel[2] : "";
+                        final String curProxy = sel.length > 0 ? sel[0] : "";
+                        final String curSpeed = sel.length > 2 ? sel[2] : "";
                         if (nodes.length() == 0) {
                             showResult(I18n.t(MoreActivity.this, "读不到节点列表（NetProxy 未运行或 API 不可用）"));
                             return;
                         }
                         final android.app.Dialog dlg = FeiyuDialog.withBody(MoreActivity.this, "节点面板",
-                                I18n.t(MoreActivity.this, "当前 Speed=") + (curSpeed.isEmpty() ? "—" : curSpeed), box,
-                                "关闭", new DialogInterface.OnClickListener() {
-                                    @Override public void onClick(DialogInterface d, int w) { }
-                                }, null, null, null);
+                                I18n.t(MoreActivity.this, "当前 Speed=") + (curSpeed.isEmpty() ? "—" : curSpeed)
+                                        + "   Proxy=" + (curProxy.isEmpty() ? "—" : curProxy),
+                                box,
+                                "刷新", new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface d, int w) { showNodePanel(); }
+                                }, null, null, "关闭");
                         for (int i = 0; i < nodes.length(); i++) {
                             final org.json.JSONObject n = nodes.optJSONObject(i);
                             if (n == null) continue;
@@ -296,10 +299,47 @@ public class MoreActivity extends Activity {
                             row.setOnClickListener(new View.OnClickListener() {
                                 @Override public void onClick(View v) {
                                     dlg.dismiss();
-                                    MoreActivity.this.run("切换节点", new Callable<String>() {
-                                        @Override public String call() {
-                                            try { return core.setSpeedNode(tag); }
-                                            catch (Exception e) { return "切换失败：" + e.getMessage(); }
+                                    final NetProxyCore c = new NetProxyCore();
+                                    LinearLayout opts = new LinearLayout(MoreActivity.this);
+                                    opts.setOrientation(LinearLayout.VERTICAL);
+                                    TextView t1 = new TextView(MoreActivity.this);
+                                    t1.setText(I18n.t(MoreActivity.this, "设为 Speed 节点"));
+                                    t1.setTextColor(android.graphics.Color.parseColor("#76EEFF"));
+                                    t1.setTextSize(14);
+                                    t1.setBackgroundResource(R.drawable.bg_row);
+                                    t1.setPadding(dp(12), dp(12), dp(12), dp(12));
+                                    TextView t2 = new TextView(MoreActivity.this);
+                                    t2.setText(I18n.t(MoreActivity.this, "设为 Proxy 节点"));
+                                    t2.setTextColor(android.graphics.Color.parseColor("#F3F8FD"));
+                                    t2.setTextSize(14);
+                                    t2.setBackgroundResource(R.drawable.bg_row);
+                                    t2.setPadding(dp(12), dp(12), dp(12), dp(12));
+                                    opts.addView(t1);
+                                    opts.addView(t2);
+                                    final android.app.Dialog choose = FeiyuDialog.withBody(MoreActivity.this, tag, null, opts,
+                                            "取消", new DialogInterface.OnClickListener() {
+                                                @Override public void onClick(DialogInterface d2, int w2) { }
+                                            }, null, null, null);
+                                    t1.setOnClickListener(new View.OnClickListener() {
+                                        @Override public void onClick(View v2) {
+                                            choose.dismiss();
+                                            MoreActivity.this.run("切换 Speed", new Callable<String>() {
+                                                @Override public String call() {
+                                                    try { return c.setSpeedNode(tag); }
+                                                    catch (Exception e) { return "切换失败：" + e.getMessage(); }
+                                                }
+                                            });
+                                        }
+                                    });
+                                    t2.setOnClickListener(new View.OnClickListener() {
+                                        @Override public void onClick(View v2) {
+                                            choose.dismiss();
+                                            MoreActivity.this.run("切换 Proxy", new Callable<String>() {
+                                                @Override public String call() {
+                                                    try { return c.setProxyNode(tag); }
+                                                    catch (Exception e) { return "切换失败：" + e.getMessage(); }
+                                                }
+                                            });
                                         }
                                     });
                                 }

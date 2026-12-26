@@ -366,6 +366,12 @@ final class I18n {
         EN.put("切换节点", "Switching node");
         EN.put("切换失败：", "Switch failed: ");
         EN.put("设置已导入", "Settings imported");
+        EN.put("设为 Speed 节点", "Set as Speed node");
+        EN.put("设为 Proxy 节点", "Set as Proxy node");
+        EN.put("切换 Speed", "Switching Speed");
+        EN.put("切换 Proxy", "Switching Proxy");
+        EN.put("刷新", "Refresh");
+        EN.put("当前 Speed=", "Current Speed=");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

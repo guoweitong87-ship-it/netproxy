@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1 — 节点面板扩展
+- 节点面板支持「刷新」重新读延迟；点节点可选「设为 Speed 节点」或「设为 Proxy 节点」，标题显示当前 Speed 与 Proxy 选择。
+- 补英文：设为 Speed/Proxy 节点、切换 Speed/Proxy、刷新。
+
 ## 2.0.0 — 节点面板与设置备份
 - 更多功能新增「节点面板」：列出 Auto 组节点与实测延迟，点选即切 Speed 节点。
 - 新增「导出设置 / 导入设置」：规则、定时、AI 记忆、开发者模式、更新仓库与各开关导出到 Download/DSH-Go/netproxy-settings.json 并可读回。
