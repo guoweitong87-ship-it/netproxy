@@ -444,6 +444,68 @@ public class ChatActivity extends Activity {
         return "";
     }
 
+    private void pickModelDialog(final EditText base, final EditText model, final EditText key) {
+        final String baseUrl = base.getText().toString().trim();
+        final String apiKey = key.getText().toString().trim();
+        final LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        final TextView loading = new TextView(this);
+        loading.setText(I18n.t(this, "正在获取模型列表…"));
+        loading.setTextColor(col(R.color.muted));
+        loading.setTextSize(12);
+        box.addView(loading);
+        final FeiyuDialog[] holder = new FeiyuDialog[0];
+        final android.app.Dialog dlg = FeiyuDialog.withBody(this, "选择模型", null, box, "取消", new DialogInterface.OnClickListener() {
+            @Override public void onClick(DialogInterface d, int w) { }
+        }, null, null, null);
+        new Thread(new Runnable() {
+            @Override public void run() {
+                java.util.List<String> list = new java.util.ArrayList<String>();
+                String err = "";
+                try { list = AiManager.fetchModels(baseUrl, apiKey); }
+                catch (Exception e) { err = e.getMessage(); }
+                final java.util.List<String> models = list;
+                final String error = err;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        box.removeAllViews();
+                        if (models.isEmpty()) {
+                            TextView tip = new TextView(ChatActivity.this);
+                            tip.setText(I18n.t(ChatActivity.this, "没拿到列表") + (error.isEmpty() ? "" : "：" + error) + "\n" + I18n.t(ChatActivity.this, "可先用下面的常用模型，或手动填上面的输入框"));
+                            tip.setTextColor(col(R.color.muted));
+                            tip.setTextSize(12);
+                            box.addView(tip);
+                            String[] preset = new String[] { "deepseek-chat", "deepseek-reasoner", "gpt-4o-mini", "gpt-4o" };
+                            for (final String p : preset) {
+                                TextView t = new TextView(ChatActivity.this);
+                                t.setText(p);
+                                t.setTextColor(col(R.color.accent));
+                                t.setTextSize(14);
+                                t.setPadding(0, dp(10), 0, dp(2));
+                                t.setOnClickListener(new View.OnClickListener() {
+                                    @Override public void onClick(View v) { model.setText(p); dlg.dismiss(); }
+                                });
+                                box.addView(t);
+                            }
+                        } else {
+                            for (final String id : models) {
+                                TextView t = new TextView(ChatActivity.this);
+                                t.setText(id);
+                                t.setTextColor(col(R.color.text));
+                                t.setTextSize(14);
+                                t.setPadding(0, dp(10), 0, dp(2));
+                                t.setOnClickListener(new View.OnClickListener() {
+                                    @Override public void onClick(View v) { model.setText(id); dlg.dismiss(); }
+                                });
+                                box.addView(t);
+                            }
+                        }
+                    }
+                });
+            }
+        }).start();
+    }
+
     private void showSettings() {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -475,6 +537,16 @@ public class ChatActivity extends Activity {
         key.setHintTextColor(col(R.color.muted));
         box.addView(label("API Key（只存本机）"));
         box.addView(key);
+        TextView pickModel = new TextView(this);
+        pickModel.setText("▾ 选择模型（自动获取，也可手动改上面的输入框）");
+        pickModel.setTextColor(col(R.color.accent));
+        pickModel.setTextSize(12);
+        pickModel.setPadding(0, dp(6), 0, dp(2));
+        pickModel.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { pickModelDialog(base, model, key); }
+        });
+        box.addView(pickModel);
+
 
         CheckBox logs = new CheckBox(this);
         logs.setText("把运行日志摘要发给管家");

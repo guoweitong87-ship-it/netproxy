@@ -89,4 +89,41 @@ public final class AiManager {
         JSONObject msg = choices.getJSONObject(0).optJSONObject("message");
         return msg == null ? "" : msg.optString("content", "");
     }
+
+    /** 从 /models 拉取可用模型列表（OpenAI 兼容接口）。 */
+    public static java.util.List<String> fetchModels(String baseUrl, String apiKey) throws Exception {
+        java.util.List<String> out = new java.util.ArrayList<String>();
+        if (baseUrl == null || baseUrl.trim().isEmpty() || apiKey == null || apiKey.trim().isEmpty())
+            throw new Exception("先填接口地址与 API Key");
+        String base = baseUrl.trim();
+        while (base.endsWith("/")) base = base.substring(0, base.length() - 1);
+        HttpURLConnection c = (HttpURLConnection) new URL(base + "/models").openConnection();
+        c.setConnectTimeout(10000);
+        c.setReadTimeout(15000);
+        c.setRequestMethod("GET");
+        c.setRequestProperty("Authorization", "Bearer " + apiKey.trim());
+        int code = c.getResponseCode();
+        java.io.InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
+        StringBuilder sb = new StringBuilder();
+        if (in != null) {
+            BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            String line;
+            while ((line = r.readLine()) != null) sb.append(line).append('\n');
+            r.close();
+        }
+        c.disconnect();
+        if (code >= 400) throw new Exception("HTTP " + code);
+        JSONObject raw = new JSONObject(sb.toString());
+        JSONArray data = raw.optJSONArray("data");
+        if (data != null) {
+            for (int i = 0; i < data.length(); i++) {
+                JSONObject m = data.optJSONObject(i);
+                if (m == null) continue;
+                String id = m.optString("id", m.optString("name", ""));
+                if (!id.isEmpty() && !out.contains(id)) out.add(id);
+            }
+        }
+        java.util.Collections.sort(out);
+        return out;
+    }
 }

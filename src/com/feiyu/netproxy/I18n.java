@@ -313,6 +313,12 @@ final class I18n {
         EN.put("开发者模式未开启", "Developer mode is off");
         EN.put("写入失败：", "Write failed: ");
         EN.put("内容为空，没有写入", "Empty content, nothing written");
+        EN.put("正在获取模型列表…", "Loading models…");
+        EN.put("▾ 选择模型（自动获取，也可手动改上面的输入框）", "▾ Pick model (auto-fetched; you can still type above)");
+        EN.put("选择模型", "Pick a model");
+        EN.put("没拿到列表", "Could not load the list");
+        EN.put("可先用下面的常用模型，或手动填上面的输入框", "Use a common model below, or type in the field above");
+        EN.put("先填接口地址与 API Key", "Fill in the base URL and API Key first");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

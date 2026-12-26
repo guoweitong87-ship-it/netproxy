@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.8 — model picker
+- 管家设置里新增「选择模型」：按当前接口地址与 API Key 从 /models 拉取模型列表（按名排序）点选即可填入，失败时给常用模型兜底；上方手动输入框保留。
+- AiManager 增加 fetchModels(baseUrl, apiKey)。
+
 ## 7.7 — developer mode
 - 更多功能页新增「开发者」分区：开发者模式开关（默认关，开启需确认），开启后可编辑 netproxy.json、sing-box 配置、条件规则，清空定时与延迟历史。
 - 编辑配置先备份 .bak，校验 JSON，写回后重启 NetProxy；内容非法直接拒绝。
