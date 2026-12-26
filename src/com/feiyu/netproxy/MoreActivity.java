@@ -142,8 +142,33 @@ public class MoreActivity extends Activity {
             }
         });
         refreshDevUi();
+        addChevrons();
         refreshHints();
         I18n.localize(this);
+    }
+
+    private void addChevrons() {
+        int[] ids = new int[] {
+            R.id.rowRules, R.id.rowDirect, R.id.rowDelays, R.id.rowRollback,
+            R.id.rowDiffNet, R.id.rowDiffSing, R.id.rowExport, R.id.rowImport,
+            R.id.rowCache, R.id.rowVersion, R.id.rowUpdate, R.id.rowPerms,
+            R.id.rowDevMode, R.id.rowEditNet, R.id.rowEditSing, R.id.rowDevRules,
+            R.id.rowDevSchedules, R.id.rowDevDelays
+        };
+        for (int id : ids) {
+            try {
+                android.view.ViewGroup row = (android.view.ViewGroup) findViewById(id);
+                if (row == null || row.getChildCount() == 0) continue;
+                android.view.View first = row.getChildAt(0);
+                if (first instanceof TextView) {
+                    TextView t = (TextView) first;
+                    t.setLayoutParams(new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+                    t.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.ic_chevron, 0);
+                    t.setCompoundDrawablePadding(dp(8));
+                }
+            } catch (Exception ignored) {}
+        }
     }
 
     private void refreshDevUi() {
