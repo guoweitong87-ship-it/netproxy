@@ -44,6 +44,7 @@ public class ChatActivity extends Activity {
         ai = new AiManager(this);
         core = new NetProxyCore();
         chatList = (LinearLayout) findViewById(R.id.chatList);
+        chatList.setTag("noi18n");
         scroll = (ScrollView) findViewById(R.id.chatScroll);
         input = (EditText) findViewById(R.id.chatInput);
         send = (Button) findViewById(R.id.chatSend);
@@ -64,21 +65,24 @@ public class ChatActivity extends Activity {
             }
         });
         findViewById(R.id.chipStatus).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { sendText("现在网络状态怎么样？"); }
+            @Override public void onClick(View v) { sendText(I18n.t(ChatActivity.this, "现在网络状态怎么样？")); }
         });
         findViewById(R.id.chipGame).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { sendText("帮我打开游戏模式"); }
+            @Override public void onClick(View v) { sendText(I18n.t(ChatActivity.this, "帮我打开游戏模式")); }
         });
         findViewById(R.id.chipProxy).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { sendText("把代理关掉"); }
+            @Override public void onClick(View v) { sendText(I18n.t(ChatActivity.this, "把代理关掉")); }
         });
         refreshModelLabel();
-        addBubble("鲸鱼娘在线。点右上角「设置」接入模型后，就能直接使唤我。", false);
+        I18n.localize(this);
+        addBubble(I18n.t(this, "鲸鱼娘在线。点右上角「设置」接入模型后，就能直接使唤我。"), false);
         String forward = getIntent().getStringExtra("forward_log");
         String source = getIntent().getStringExtra("forward_source");
         if (forward != null && !forward.trim().isEmpty()) {
-            String prompt = "请分析这段" + (source == null || source.isEmpty() ? "运行日志" : source)
-                    + "，判断有没有问题，能修就修：\n" + forward;
+            String src = source == null || source.isEmpty() ? "运行日志" : source;
+            String prompt = I18n.isEnglish(this)
+                    ? "Analyze these " + I18n.t(this, src) + " logs and fix any issue if needed:\n" + forward
+                    : "请分析这段" + src + "，判断有没有问题，能修就修：\n" + forward;
             if (prompt.length() > 7000) prompt = prompt.substring(0, 7000) + "\n…";
             input.setText(prompt);
             if (!ai.getApiKey().isEmpty()) {
@@ -99,6 +103,7 @@ public class ChatActivity extends Activity {
     private void refreshModelLabel() {
         if (ai.getApiKey().isEmpty()) modelLabel.setText("模型未配置 · 点右上角设置");
         else modelLabel.setText(ai.getModel() + " · 已配置");
+        I18n.localize(this);
     }
 
     private TextView bubble(String text, boolean user) {
@@ -202,7 +207,8 @@ public class ChatActivity extends Activity {
                 + "自修复=" + (Prefs.aiSelfRepair(this) ? "开" : "关") + "。\n"
                 + "若用户明确要求或日志显示服务异常，只输出一个 JSON 对象，不要解释、不要代码块："
                 + "{\"reply\":\"要对用户说的话\",\"action\":\"none|proxy_on|proxy_off|game_on|game_off|restart_service|clear_pause|self_repair\"}。\n"
-                + "只有用户明确要求时才动作，不确定就 none。";
+                + "只有用户明确要求时才动作，不确定就 none。"
+                + (I18n.isEnglish(this) ? "\n请用英文回答。" : "");
         if (Prefs.aiLogs(this)) {
             String logs = core.recentLogs();
             if (!logs.isEmpty()) base += "\n最近日志（可能包含异常）：\n" + logs;
@@ -294,7 +300,7 @@ public class ChatActivity extends Activity {
         repair.setChecked(Prefs.aiSelfRepair(this));
         box.addView(repair);
 
-        new AlertDialog.Builder(this)
+        AlertDialog sd = new AlertDialog.Builder(this)
                 .setTitle("模型设置")
                 .setView(box)
                 .setPositiveButton("保存", new DialogInterface.OnClickListener() {
@@ -308,6 +314,7 @@ public class ChatActivity extends Activity {
                 })
                 .setNegativeButton("取消", null)
                 .show();
+        I18n.localizeDialog(this, sd);
     }
 
     private TextView label(String text) {

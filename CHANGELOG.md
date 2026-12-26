@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.2 — multilingual
+- Add EN / 中文 language button; persisted in app settings; default follows system language.
+- Runtime localisation of main UI, log viewer, butler UI, tiles and widget; AI gets an English reply instruction when English is active.
+- Log contents and raw root output remain in their original language.
+
 ## 5.1 — performance pass
 - Status refresh no longer calls proxy-switch.sh or the heavy game-auto status; uses native API state + new `game-auto.sh lite` (no Clash API request).
 - AI log excerpt reduced to last 30 lines each / 3500 chars to cut tokens and context size.

@@ -50,6 +50,7 @@ public class LogActivity extends Activity {
         setContentView(R.layout.activity_log);
         core = new NetProxyCore();
         logText = (TextView) findViewById(R.id.logText);
+        logText.setTag("noi18n");
         logMeta = (TextView) findViewById(R.id.logMeta);
         logStatus = (TextView) findViewById(R.id.logStatus);
         scroll = (ScrollView) findViewById(R.id.logScroll);
@@ -132,7 +133,7 @@ public class LogActivity extends Activity {
         });
         findViewById(R.id.btnLogRepair).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                new AlertDialog.Builder(LogActivity.this)
+                AlertDialog dr = new AlertDialog.Builder(LogActivity.this)
                         .setTitle("一键自修复")
                         .setMessage("会清除代理暂停标志、重启 NetProxy 并拉起守护，继续吗？")
                         .setPositiveButton("修复", new DialogInterface.OnClickListener() {
@@ -152,11 +153,12 @@ public class LogActivity extends Activity {
                         })
                         .setNegativeButton("取消", null)
                         .show();
+                I18n.localizeDialog(LogActivity.this, dr);
             }
         });
         findViewById(R.id.btnLogClear).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                new AlertDialog.Builder(LogActivity.this)
+                AlertDialog dl = new AlertDialog.Builder(LogActivity.this)
                         .setTitle("清空日志")
                         .setMessage("清空当前来源的日志文件？此操作不可恢复。")
                         .setPositiveButton("清空", new DialogInterface.OnClickListener() {
@@ -177,6 +179,7 @@ public class LogActivity extends Activity {
         });
 
         updateSwitchLabel();
+        I18n.localize(this);
     }
 
     @Override protected void onResume() {
@@ -186,6 +189,7 @@ public class LogActivity extends Activity {
 
     private void updateSwitchLabel() {
         logStatus.setText(logSwitch.isChecked() ? "保存中 · 只在本机" : "日志已关闭 · 旧日志仍可查看");
+        I18n.localize(this);
     }
 
     private void refresh() {

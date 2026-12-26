@@ -53,7 +53,7 @@ public class MainActivity extends Activity {
     }};
 
     private TextView pillStatus, txtUpdated, txtService, txtExit, txtDaemon, txtPaused,
-            txtForeground, txtGameState, txtGameCount, txtOutput, txtMood, txtCredit, txtGameHint, txtRoot;
+            txtForeground, txtGameState, txtGameCount, txtOutput, txtMood, txtCredit, txtGameHint, txtRoot, txtLang;
     private Switch switchLog;
     private ImageView whaleGirl;
     private Switch switchGame, switchAutoDetect, switchAutoNode;
@@ -104,6 +104,7 @@ public class MainActivity extends Activity {
         switchAutoNode = findViewById(R.id.switchAutoNode);
         txtGameHint = findViewById(R.id.txtGameHint);
         txtRoot = findViewById(R.id.txtRoot);
+        txtLang = findViewById(R.id.txtLang);
         switchLog = findViewById(R.id.switchLog);
         editPkg = findViewById(R.id.editPkg);
         listGames = findViewById(R.id.listGames);
@@ -184,6 +185,10 @@ public class MainActivity extends Activity {
         findViewById(R.id.btnLogs).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, LogActivity.class)); }
         });
+        txtLang.setText(I18n.isEnglish(this) ? "中文" : "EN");
+        findViewById(R.id.txtLang).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showLanguageDialog(); }
+        });
         findViewById(R.id.btnRepair).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 confirm("自修复", "会清除代理暂停、重启 NetProxy 并拉起守护，确认修复吗？", new Runnable() {
@@ -217,6 +222,7 @@ public class MainActivity extends Activity {
             String v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
             txtCredit.setText("本地控制 · 不上传数据 · 鲸鱼娘署名 · v" + v);
         } catch (Exception ignored) {}
+        I18n.localize(this);
     }
 
     @Override protected void onResume() {
@@ -304,7 +310,7 @@ public class MainActivity extends Activity {
     }
 
     private void confirm(String title, String message, final Runnable onOk) {
-        new AlertDialog.Builder(this)
+        AlertDialog dlg = new AlertDialog.Builder(this)
                 .setTitle(title)
                 .setMessage(message)
                 .setNegativeButton("取消", null)
@@ -312,6 +318,24 @@ public class MainActivity extends Activity {
                     @Override public void onClick(DialogInterface dialog, int which) { onOk.run(); }
                 })
                 .show();
+        I18n.localizeDialog(this, dlg);
+    }
+
+    private void showLanguageDialog() {
+        final String[] names = new String[] { "简体中文", "English" };
+        int checked = I18n.isEnglish(this) ? 1 : 0;
+        AlertDialog dlg = new AlertDialog.Builder(this)
+                .setTitle("语言 / Language")
+                .setSingleChoiceItems(names, checked, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        I18n.setLanguage(MainActivity.this, which == 0 ? "zh" : "en");
+                        dialog.dismiss();
+                        recreate();
+                    }
+                })
+                .setNegativeButton("取消", null)
+                .show();
+        I18n.localizeDialog(this, dlg);
     }
 
     private void refreshStatus() {
@@ -446,6 +470,7 @@ public class MainActivity extends Activity {
         games = nextGames;
         renderGames();
         txtUpdated.setText("最后更新 " + new SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(new Date()));
+        I18n.localize(this);
     }
 
     private String join(List<String> items, String sep) {
@@ -546,7 +571,7 @@ public class MainActivity extends Activity {
     }
 
     private void toast(String msg) {
-        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, I18n.t(this, msg), Toast.LENGTH_SHORT).show();
     }
 
     private void checkRootOnStart() {
@@ -628,6 +653,7 @@ public class MainActivity extends Activity {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         txtOutput.setText(msg);
+                        I18n.localize(MainActivity.this);
                         refreshStatus();
                     }
                 });
@@ -644,6 +670,7 @@ public class MainActivity extends Activity {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         txtOutput.setText(msg);
+                        I18n.localize(MainActivity.this);
                         refreshStatus();
                     }
                 });
@@ -662,6 +689,7 @@ public class MainActivity extends Activity {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         txtOutput.setText(msg);
+                        I18n.localize(MainActivity.this);
                         refreshStatus();
                     }
                 });
@@ -683,6 +711,7 @@ public class MainActivity extends Activity {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         txtOutput.setText(msg);
+                        I18n.localize(MainActivity.this);
                         refreshStatus();
                     }
                 });
@@ -704,6 +733,7 @@ public class MainActivity extends Activity {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         txtOutput.setText(msg);
+                        I18n.localize(MainActivity.this);
                         refreshStatus();
                     }
                 });
@@ -719,6 +749,7 @@ public class MainActivity extends Activity {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         txtOutput.setText(out.isEmpty() ? "完成" : out);
+                        I18n.localize(MainActivity.this);
                         refreshStatus();
                     }
                 });
@@ -743,6 +774,7 @@ public class MainActivity extends Activity {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         txtOutput.setText(out.isEmpty() ? "安装完成" : out);
+                        I18n.localize(MainActivity.this);
                         refreshStatus();
                     }
                 });

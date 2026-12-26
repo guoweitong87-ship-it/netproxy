@@ -30,6 +30,19 @@
                 android:letterSpacing="0.22"
                 android:fontFamily="sans-serif-medium" />
             <TextView
+                android:id="@+id/txtLang"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="EN"
+                android:textColor="@color/muted"
+                android:textSize="11sp"
+                android:clickable="true"
+                android:focusable="true" />
+            <TextView
                 android:id="@+id/pillStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

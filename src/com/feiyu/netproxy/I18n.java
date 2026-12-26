@@ -1,0 +1,335 @@
+package com.feiyu.netproxy;
+
+import android.content.Context;
+import android.content.res.Configuration;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
+/** Lightweight in-app localization: Chinese source strings + English dictionary. */
+final class I18n {
+    private static final String PREFS = "settings";
+    private static final String KEY = "lang";
+    private static final Map<String, String> EN = new HashMap<>();
+
+    static {
+        EN.put("鲸鱼代理", "FeiyuNetProxy");
+        EN.put("深海巡航 · 游戏模式 · 自动选路", "Abyss cruise · Game mode · Smart route");
+        EN.put("鲸鱼娘 · 溟月   ·   点击看形象署名", "Whale Girl · Mingyue   ·   Tap for credits");
+        EN.put("✦ 鲸鱼娘 · AI 管家", "✦ Whale Girl · AI Butler");
+        EN.put("运行状态", "Runtime status");
+        EN.put("代理服务", "Proxy service");
+        EN.put("出口节点", "Exit node");
+        EN.put("游戏守护", "Game monitor");
+        EN.put("暂停状态", "Pause state");
+        EN.put("当前前台", "Foreground app");
+        EN.put("游戏模式", "Game mode");
+        EN.put("代理服务", "Proxy service");
+        EN.put("游戏模式", "Game mode");
+        EN.put("自动识别游戏，进入后锁低延迟；大流量下载切最快节点，下载完自动切回。",
+                "Auto-detect games; pin a low-latency node in game, switch to the fastest node on downloads, then back.");
+        EN.put("关闭后所有流量直连，后台守护会暂停自动重启", "All traffic goes direct; the guard stops auto-restarting");
+        EN.put("关闭代理", "Proxy off");
+        EN.put("开启代理", "Proxy on");
+        EN.put("游戏列表", "Game list");
+        EN.put("系统分类自动识别；已识别游戏无需配置", "Auto-detected by system category; no setup needed");
+        EN.put("自动识别已关，只识别列表内游戏", "Auto-detect off; only listed games are recognized");
+        EN.put("包名，如 com.roblox.client", "Package, e.g. com.roblox.client");
+        EN.put("添加", "Add");
+        EN.put("选择", "Pick");
+        EN.put("后台组件", "Backend components");
+        EN.put("安装或更新守护、自动游戏模式与提示辅助", "Install/update guard, game auto mode and toast helper");
+        EN.put("root 权限", "Root access");
+        EN.put("检测中", "Checking");
+        EN.put("已授权", "Granted");
+        EN.put("未授权 / 不可用", "Not granted / unavailable");
+        EN.put("请求 root 授权", "Request root");
+        EN.put("保存运行日志", "Save runtime logs");
+        EN.put("关闭后不再写 game-auto.log 与 netproxy-guard.log", "No further writes to game-auto.log / netproxy-guard.log");
+        EN.put("安装 / 更新后台组件", "Install / update components");
+        EN.put("启动守护", "Start guard");
+        EN.put("刷新状态", "Refresh status");
+        EN.put("自修复", "Self-repair");
+        EN.put("最近输出", "Last output");
+        EN.put("等待操作", "Idle");
+        EN.put("打开运行日志", "Open runtime logs");
+        EN.put("使用提示", "Usage tips");
+        EN.put("1. 首次使用先点「安装 / 更新后台组件」；临时 root 重启后需要重新授权。",
+                "1. First run: tap Install / update components. Temporary root needs re-authorization after a reboot.");
+        EN.put("2. 关闭「自动识别游戏」后只认游戏列表；列表可输入包名，也可点「选择」从已安装应用添加。",
+                "2. Turning off Auto-detect limits recognition to the game list; type a package or tap Pick.");
+        EN.put("3. 关闭「自动选择最快节点」后，Speed 节点在 NetProxy 里手选；Auto 仍由 URLTest 自动选。",
+                "3. Turning off Auto-pick leaves Speed selection manual in NetProxy; Auto still uses URLTest.");
+        EN.put("4. 快捷设置里可添加「代理开关」「游戏模式」磁贴；桌面长按可添加鲸鱼代理小组件。",
+                "4. Add the Proxy / Game mode Quick Settings tiles; long-press the home screen for the widget.");
+        EN.put("5. 关闭「保存运行日志」后守护不再写日志；日志页可把异常转发给 AI 管家，管家自修复默认开启；AI 对话与状态摘要会发给模型接口。",
+                "5. Logging off stops daemon logs. From the log page you can forward errors to the AI butler; self-repair is on by default. AI chat sends prompts and state summaries to your model endpoint.");
+        EN.put("自动识别游戏", "Auto-detect games");
+        EN.put("关闭后只识别游戏列表里的应用", "Off: only apps in the game list are recognized");
+        EN.put("自动选择最快节点", "Auto-pick fastest node");
+        EN.put("关闭后保留手动选择的 Speed 节点", "Off: keep your manual Speed node");
+        EN.put("已关闭 · 跟随 Auto", "Off · following Auto");
+        EN.put("已开启 · 节点已固定", "On · node pinned");
+        EN.put("已关闭", "Off");
+        EN.put("已开启", "On");
+        EN.put("运行中", "Running");
+        EN.put("未运行", "Not running");
+        EN.put("已暂停", "Paused");
+        EN.put("启动中", "Starting");
+        EN.put("停止中", "Stopping");
+        EN.put("启动失败", "Start failed");
+        EN.put("未就绪", "Not ready");
+        EN.put("状态未知", "Unknown");
+        EN.put("未安装 / 不可用", "Not installed / unavailable");
+        EN.put("已手动暂停", "Manually paused");
+        EN.put("正常", "OK");
+        EN.put("本应用", "This app");
+        EN.put("Auto（自动）", "Auto");
+        EN.put("游戏模式已开启", "Game mode on");
+        EN.put("游戏模式已关闭", "Game mode off");
+        EN.put("游戏模式已在运行", "Game mode already running");
+        EN.put("游戏模式已是开启", "Game mode already on");
+        EN.put("游戏模式已是关闭", "Game mode already off");
+        EN.put("自动识别：开", "Auto-detect: on");
+        EN.put("自动识别：关（只认列表）", "Auto-detect: off (list only)");
+        EN.put("自动选节点：开", "Auto node: on");
+        EN.put("自动选节点：关", "Auto node: off");
+        EN.put("运行日志：开", "Runtime logs: on");
+        EN.put("运行日志：关", "Runtime logs: off");
+        EN.put("运行日志已打开", "Runtime logs on");
+        EN.put("运行日志已关闭", "Runtime logs off");
+        EN.put("自修复未开启", "Self-repair is off");
+        EN.put("已清除代理暂停标志", "Proxy pause cleared");
+        EN.put("已重启 NetProxy 服务", "NetProxy restarted");
+        EN.put("已清除暂停、重启 NetProxy 并拉起守护", "Cleared pause, restarted NetProxy and started guard");
+        EN.put("运行日志", "Runtime logs");
+        EN.put("游戏模式日志", "Game mode log");
+        EN.put("代理守护日志", "Proxy guard log");
+        EN.put("游戏模式 开/关", "Game mode on/off");
+        EN.put("代理 开/关", "Proxy on/off");
+        EN.put("保存中 · 只在本机", "Saving · local only");
+        EN.put("日志已关闭 · 旧日志仍可查看", "Logging off · old logs still readable");
+        EN.put("只在本机", "Local only");
+        EN.put("搜索关键词", "Search");
+        EN.put("只看异常", "Errors only");
+        EN.put("刷新", "Refresh");
+        EN.put("复制", "Copy");
+        EN.put("分享", "Share");
+        EN.put("清空", "Clear");
+        EN.put("转发给 AI 管家", "Forward to AI butler");
+        EN.put("一键自修复", "Self-repair");
+        EN.put("代理守护", "Proxy guard");
+        EN.put("暂无日志", "No logs");
+        EN.put("没有匹配的日志", "No matching logs");
+        EN.put("没有可分享的日志", "Nothing to share");
+        EN.put("没有可转发的日志", "Nothing to forward");
+        EN.put("已复制当前筛选结果", "Copied filtered logs");
+        EN.put("已清空", "Cleared");
+        EN.put("清空日志", "Clear log");
+        EN.put("清空当前来源的日志文件？此操作不可恢复。", "Clear the selected log file? This cannot be undone.");
+        EN.put("分享运行日志", "Share runtime logs");
+        EN.put("一键自修复", "Self-repair");
+        EN.put("会清除代理暂停标志、重启 NetProxy 并拉起守护，继续吗？", "Clear proxy pause, restart NetProxy and start guard?");
+        EN.put("修复", "Repair");
+        EN.put("取消", "Cancel");
+        EN.put("关闭", "Close");
+        EN.put("设置", "Settings");
+        EN.put("模型设置", "Model settings");
+        EN.put("接口地址（OpenAI 兼容）", "Endpoint (OpenAI-compatible)");
+        EN.put("模型", "Model");
+        EN.put("API Key（只存本机）", "API Key (local only)");
+        EN.put("保存", "Save");
+        EN.put("已保存", "Saved");
+        EN.put("已配置", "configured");
+        EN.put("模型未配置", "Model not configured");
+        EN.put("模型未配置 · 点右上角设置", "Model not set · tap Settings");
+        EN.put("鲸鱼娘 · 管家", "Whale Girl · Butler");
+        EN.put("鲸鱼娘 · AI 管家", "Whale Girl · AI Butler");
+        EN.put("鲸鱼娘 · 溟月", "Whale Girl · Mingyue");
+        EN.put("鲸鱼娘", "Whale girl");
+        EN.put("现在状态", "Status now");
+        EN.put("开游戏模式", "Game mode on");
+        EN.put("关代理", "Proxy off");
+        EN.put("发送", "Send");
+        EN.put("对鲸鱼娘说…", "Ask the whale girl…");
+        EN.put("鲸鱼娘在线。点右上角「设置」接入模型后，就能直接使唤我。",
+                "Whale girl online. Tap Settings to connect a model and put me to work.");
+        EN.put("先点右上角「设置」，填模型和 API Key。", "Tap Settings and fill in the model and API Key.");
+        EN.put("把运行日志摘要发给管家", "Send recent log summary to butler");
+        EN.put("允许 AI 自修复（重启服务 / 清暂停）", "Allow AI self-repair (restart / clear pause)");
+        EN.put("现在网络状态怎么样？", "How is the network now?");
+        EN.put("帮我打开游戏模式", "Turn on game mode");
+        EN.put("把代理关掉", "Turn off the proxy");
+        EN.put("请分析这段", "Analyze this ");
+        EN.put("，判断有没有问题，能修就修：\n", " log and fix it if needed:\n");
+        EN.put("鲸鱼娘运行日志", "Whale Girl runtime logs");
+        EN.put("读取应用列表失败：", "Failed to read app list: ");
+        EN.put("先点右上角「设置」，接入模型后就能使唤我。", "Set up a model from Settings first.");
+        EN.put("需要 root 权限", "Root permission required");
+        EN.put("若用的是临时 root，请先取得临时 root。", "For temporary root, obtain it first.");
+        EN.put("请求授权", "Request");
+        EN.put("稍后", "Later");
+        EN.put("重试", "Retry");
+        EN.put("知道了", "OK");
+        EN.put("确认", "Confirm");
+        EN.put("模型设置", "Model settings");
+        EN.put("正在读取状态…", "Reading status…");
+        EN.put("正在请求 root 授权…", "Requesting root…");
+        EN.put("正在复制组件…", "Copying components…");
+        EN.put("正在自修复…", "Repairing…");
+        EN.put("执行中…", "Working…");
+        EN.put("组件已复制", "Components copied");
+        EN.put("安装完成", "Install complete");
+        EN.put("完成", "Done");
+        EN.put("本地控制 · 不上传数据 · 鲸鱼娘署名", "Local control · No upload · Whale girl credit");
+        EN.put("本地控制 · 不上传数据 · 鲸鱼娘署名 · v", "Local control · No upload · Whale girl credit · v");
+        EN.put("自修复失败：", "Repair failed: ");
+        EN.put("操作失败：", "Failed: ");
+        EN.put("root 执行失败：", "Root failed: ");
+        EN.put("复制失败：", "Copy failed: ");
+        EN.put("安装 / 更新后台组件", "Install / update components");
+        EN.put("包名格式不对", "Invalid package name");
+        EN.put("已经在列表里", "Already in list");
+        EN.put("没有可选应用", "No apps available");
+        EN.put("还没有游戏，在下方输入包名添加", "No games yet. Add a package below.");
+        EN.put("移除游戏", "Remove game");
+        EN.put("移除", "Remove");
+        EN.put("从自动识别列表中移除 ", "Remove from auto-detect list: ");
+        EN.put("选择游戏", "Pick a game");
+        EN.put("选择应用", "Pick an app");
+        EN.put("需要 root 权限", "Root permission required");
+        EN.put("鲸鱼代理需要 root 权限来读取本机 NetProxy 配置、切换代理、管理游戏守护。\n\n点「请求授权」后，请在 root 管理器弹出的窗口中选「允许」。若用的是临时 root，请先取得临时 root。",
+                "FeiyuNetProxy needs root to read the local NetProxy config, toggle the proxy and manage the game guard.\n\nTap Request, then allow it in your root manager. Temporary root must be obtained first.");
+        EN.put("root 已授权", "Root granted");
+        EN.put("root 未授权", "Root not granted");
+        EN.put("请在 root 管理器中允许本应用；临时 root 需要先取得权限。然后重试。",
+                "Allow this app in your root manager; for temporary root, obtain root first, then retry.");
+        EN.put("会写入 /data/adb 并启动守护，需要 root 授权。继续吗？", "Writes to /data/adb and starts the guard; root required. Continue?");
+        EN.put("会清除代理暂停、重启 NetProxy 并拉起守护，确认修复吗？", "Clear proxy pause, restart NetProxy and start guard?");
+        EN.put("关闭后所有流量直连，后台守护会暂停自动重启。确认关闭吗？", "All traffic will go direct and the guard will stop auto-restarting. Continue?");
+        EN.put("关于鲸鱼娘与许可", "Whale girl and license");
+        EN.put("关闭后守护停止写入，旧日志仍可查看", "Logging off stops new daemon entries; old logs remain readable");
+        EN.put("检查中", "Checking");
+        EN.put("语言 / Language", "Language");
+        EN.put("正在请求 root 授权…", "Requesting root…");
+        EN.put("正在自修复…", "Repairing…");
+        EN.put("正在复制组件…", "Copying components…");
+        EN.put("读取应用列表失败：", "Failed to read app list: ");
+        EN.put("选择应用", "Pick an app");
+        EN.put("选择游戏", "Pick a game");
+        EN.put("移除游戏", "Remove game");
+        EN.put("移除", "Remove");
+        EN.put("共享失败", "Share failed");
+        EN.put("网络交给我，你玩你的。", "Leave the network to me. Go play.");
+        EN.put("游戏跑起来了，节点我盯着。", "Game is on. I'm watching the node.");
+        EN.put("守护还没起来，点「启动守护」叫我。", "Guard is not running. Tap Start guard.");
+        EN.put("我先打个盹，想用时再叫醒我。", "I'm taking a nap. Wake me when you need me.");
+        EN.put("好像还没准备好，点刷新看看？", "Not ready yet. Try refresh?");
+        EN.put("未知", "Unknown");
+        EN.put("点击看形象署名", "Tap for credits");
+        EN.put("点一下切换，长按拖动可调整", "Tap to toggle · drag to resize");
+        EN.put("代理开关", "Proxy switch");
+        EN.put("代理已开", "Proxy on");
+        EN.put("代理已关", "Proxy off");
+        EN.put("游戏模式开", "Game on");
+        EN.put("游戏模式关", "Game off");
+        EN.put("鲸鱼娘 · 溟月   ·   点击看形象署名", "Whale Girl · Mingyue   ·   Tap for credits");
+        EN.put("分享失败", "Share failed");
+        EN.put("是", "Yes");
+        EN.put("否", "No");
+        EN.put("开", "On");
+        EN.put("关", "Off");
+    }
+
+    private I18n() {}
+
+    static String language(Context c) {
+        String l = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, "");
+        if (!l.isEmpty()) return l;
+        return Locale.getDefault().getLanguage().startsWith("zh") ? "zh" : "en";
+    }
+
+    static boolean isEnglish(Context c) {
+        return "en".equals(language(c));
+    }
+
+    static void setLanguage(Context c, String lang) {
+        c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, lang).commit();
+        applyLocale(c, lang);
+    }
+
+    static void applyLocale(Context c, String lang) {
+        Locale locale = new Locale(lang);
+        Locale.setDefault(locale);
+        Configuration cfg = new Configuration(c.getResources().getConfiguration());
+        cfg.setLocale(locale);
+        c.getResources().updateConfiguration(cfg, c.getResources().getDisplayMetrics());
+    }
+
+    static String t(Context c, String zh) {
+        if (zh == null || !isEnglish(c)) return zh;
+        String en = EN.get(zh);
+        return en != null ? en : zh;
+    }
+
+    static String tr(Context c, String s) {
+        if (s == null || s.isEmpty() || !isEnglish(c)) return s;
+        String exact = EN.get(s);
+        if (exact != null) return exact;
+        if (s.startsWith("最后更新 ")) return "Updated " + s.substring(5);
+        if (s.startsWith("本地控制 · 不上传数据 · 鲸鱼娘署名 · v")) return "Local control · No upload · Whale girl credit · v" + s.substring("本地控制 · 不上传数据 · 鲸鱼娘署名 · v".length());
+        if (s.matches("^[0-9]+ 个$")) return s.replace(" 个", " items");
+        if (s.matches("^[0-9]+ 条$")) return s.replace(" 条", " items");
+        if (s.startsWith("显示 ") && s.endsWith(" 条")) return "Showing " + s.substring(3, s.length() - 2);
+        if (s.startsWith("已执行：")) return "Done: " + tr(c, s.substring(4));
+        if (s.startsWith("自修复失败：")) return "Repair failed: " + tr(c, s.substring(6));
+        if (s.startsWith("操作失败：")) return "Failed: " + tr(c, s.substring(5));
+        if (s.startsWith("出了点问题：")) return "Problem: " + tr(c, s.substring(6));
+        if (s.startsWith("复制失败：")) return "Copy failed: " + tr(c, s.substring(5));
+        if (s.startsWith("安装完成")) return "Install complete" + s.substring(4);
+        if (s.endsWith(" · 已配置")) return s.substring(0, s.length() - 5) + " · configured";
+        if (s.equals("已关闭")) return "Off";
+        if (s.equals("已开启")) return "On";
+        return s;
+    }
+
+    static void localize(Context c, View root) {
+        if (root == null) return;
+        Object tag = root.getTag();
+        if ("noi18n".equals(tag)) return;
+        if (root instanceof EditText) {
+            EditText et = (EditText) root;
+            if (et.getHint() != null) et.setHint(tr(c, et.getHint().toString()));
+            return;
+        }
+        if (root instanceof TextView) {
+            TextView tv = (TextView) root;
+            CharSequence cur = tv.getText();
+            if (cur != null) {
+                String next = tr(c, cur.toString());
+                if (!next.equals(cur.toString())) tv.setText(next);
+            }
+            if (tv.getContentDescription() != null) {
+                String next = tr(c, tv.getContentDescription().toString());
+                if (!next.equals(tv.getContentDescription().toString())) tv.setContentDescription(next);
+            }
+        }
+        if (root instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) root;
+            for (int i = 0; i < g.getChildCount(); i++) localize(c, g.getChildAt(i));
+        }
+    }
+
+    static void localize(android.app.Activity a) {
+        localize(a, a.getWindow().getDecorView());
+    }
+
+    static void localizeDialog(android.app.Activity a, android.app.Dialog d) {
+        if (d != null && d.getWindow() != null) localize(a, d.getWindow().getDecorView());
+    }
+}

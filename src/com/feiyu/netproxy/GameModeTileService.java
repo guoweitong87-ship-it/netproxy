@@ -41,7 +41,7 @@ public class GameModeTileService extends TileService {
                         Tile t = getQsTile();
                         if (t == null) return;
                         t.setState(s.gameModeActive ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
-                        t.setLabel(s.gameModeActive ? "游戏模式开" : "游戏模式关");
+                        t.setLabel(s.gameModeActive ? I18n.t(GameModeTileService.this, "游戏模式开") : I18n.t(GameModeTileService.this, "游戏模式关"));
                         t.updateTile();
                     }
                 });

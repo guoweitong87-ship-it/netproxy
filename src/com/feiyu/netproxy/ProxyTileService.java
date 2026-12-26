@@ -43,7 +43,7 @@ public class ProxyTileService extends TileService {
                         Tile t = getQsTile();
                         if (t == null) return;
                         t.setState(on ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
-                        t.setLabel(on ? "代理已开" : "代理已关");
+                        t.setLabel(on ? I18n.t(ProxyTileService.this, "代理已开") : I18n.t(ProxyTileService.this, "代理已关"));
                         t.updateTile();
                     }
                 });
