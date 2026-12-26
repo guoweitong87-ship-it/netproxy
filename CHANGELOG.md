@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.6.1 — 修复横向滚动控件被 pager 抢手势
+- PagerLayout 在 DOWN 时检查触点是否落在 HorizontalScrollView（管家快捷指令条等）里，若是则 MOVE 时不拦截，交给子控件横向滚动。
+
 ## 2.6.0 — 真正的滑动切页（单 Activity + PagerLayout）
 - 四页合并进 MainActivity：新增 PagerLayout 手写 ViewPager（跟手拖动、松手吸附、速度惯性、边界阻尼），四页为同一 Activity 内的子视图，切页不再重建 Activity、不再闪。
 - MoreActivity / ChatActivity / LogActivity 转为 MorePage / ChatPage / LogPage 页面类，共享 MainActivity；跨页跳转（日志转发给管家）走 openChatWithLog 直接切页；返回键与各页返回按钮回首页。

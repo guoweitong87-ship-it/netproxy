@@ -20,6 +20,7 @@ public class PagerLayout extends ViewGroup {
     private boolean dragging;
     private int currentPage = 0;
     private int pageWidth = 0;
+    private boolean downInHScroll = false;
     private OnPageChangedListener listener;
 
     public PagerLayout(Context c) { this(c, null); }
@@ -87,6 +88,7 @@ public class PagerLayout extends ViewGroup {
             case MotionEvent.ACTION_DOWN:
                 downX = ev.getX(); downY = ev.getY(); lastX = downX;
                 dragging = false;
+                downInHScroll = touchedInHScroll(ev.getX(), ev.getY());
                 if (tracker != null) tracker.recycle();
                 tracker = VelocityTracker.obtain();
                 tracker.addMovement(ev);
@@ -94,6 +96,7 @@ public class PagerLayout extends ViewGroup {
                 return false;
             case MotionEvent.ACTION_MOVE:
                 if (tracker != null) tracker.addMovement(ev);
+                if (downInHScroll) return false;
                 float dx = ev.getX() - downX;
                 float dy = ev.getY() - downY;
                 if (!dragging && Math.abs(dx) > touchSlop && Math.abs(dx) > Math.abs(dy) * 1.2f) {
@@ -161,5 +164,29 @@ public class PagerLayout extends ViewGroup {
             }
         }
         return true;
+    }
+
+    /** 触摸点是否落在可横向滚动控件（如快捷指令 HorizontalScrollView）内，是则让给它处理。 */
+    private boolean touchedInHScroll(float x, float y) {
+        int w = Math.max(1, getWidth());
+        int page = (int) ((x + getScrollX()) / w);
+        if (page < 0 || page >= getChildCount()) page = Math.max(0, Math.min(getChildCount() - 1, page));
+        View pageView = getChildAt(page);
+        if (pageView == null) return false;
+        float localX = x + getScrollX() - page * w;
+        return hasHScroll(pageView, localX, y);
+    }
+
+    private boolean hasHScroll(View v, float x, float y) {
+        if (!(v instanceof ViewGroup)) return false;
+        ViewGroup g = (ViewGroup) v;
+        if (x < 0 || y < 0 || x > g.getWidth() || y > g.getHeight()) return false;
+        for (int i = g.getChildCount() - 1; i >= 0; i--) {
+            View c = g.getChildAt(i);
+            if (c.getVisibility() != View.VISIBLE) continue;
+            if (c instanceof android.widget.HorizontalScrollView) return true;
+            if (hasHScroll(c, x + g.getScrollX() - c.getLeft(), y + g.getScrollY() - c.getTop())) return true;
+        }
+        return false;
     }
 }
