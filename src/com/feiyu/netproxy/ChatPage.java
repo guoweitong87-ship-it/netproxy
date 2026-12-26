@@ -85,10 +85,6 @@ final class ChatPage {
         input = (EditText) findViewById(R.id.chatInput);
         send = (Button) findViewById(R.id.chatSend);
         modelLabel = (TextView) findViewById(R.id.chatModel);
-
-        findViewById(R.id.chatBack).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { finish(); }
-        });
         findViewById(R.id.chatSettings).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showSettings(); }
         });

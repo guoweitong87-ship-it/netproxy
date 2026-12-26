@@ -3,7 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@drawable/bg_page">
+    android:background="@drawable/bg_page"
+    android:fitsSystemWindows="true">
 
     <com.feiyu.netproxy.PagerLayout
         android:id="@+id/pager"

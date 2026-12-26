@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.7.0 — 去掉重复返回键，适配系统栏
+- 管家 / 日志 / 更多功能三页顶部的「‹」返回键与监听删除，切页统一走底部导航与滑动；头部左边距调整为 16dp。
+- activity_pager 根布局加 fitsSystemWindows，系统状态栏/导航栏不再压内容，底部导航条避开手势区。
+
 ## 2.6.1 — 修复横向滚动控件被 pager 抢手势
 - PagerLayout 在 DOWN 时检查触点是否落在 HorizontalScrollView（管家快捷指令条等）里，若是则 MOVE 时不拦截，交给子控件横向滚动。
 

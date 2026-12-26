@@ -54,10 +54,6 @@ final class MorePage {
         versionHint = (TextView) findViewById(R.id.txtVersionHint);
         updateHint = (TextView) findViewById(R.id.txtUpdateHint);
         exportHint = (TextView) findViewById(R.id.txtExportHint);
-
-        findViewById(R.id.btnMoreBack).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { finish(); }
-        });
         findViewById(R.id.rowRules).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { editRules(); }
         });

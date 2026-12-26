@@ -87,10 +87,6 @@ final class LogPage {
         settingSwitch = true;
         logSwitch.setChecked(loggingOn);
         settingSwitch = false;
-
-        findViewById(R.id.logBack).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { finish(); }
-        });
         source.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override public void onCheckedChanged(RadioGroup group, int checkedId) {
                 file = checkedId == R.id.radioGuard ? GUARD_LOG : (checkedId == R.id.radioApp ? APP_LOG : GAME_LOG);
