@@ -3,7 +3,7 @@
 ## 5.5 — one-tap optimal setup & safe config repair
 - Add「一键最优配置」in the proxy card and AI action `optimize`: clear pause, ensure service, Proxy=Auto, fastest measured Speed node, clear game lock and start guard.
 - Add「配置修复」button beside Self-repair and AI action `config_repair`: repair `auto_start=false`, remove `block` from Auto, fill Auto fake-node `exclude` if empty; report DNS DoH/strategy/IPv6 group; do not reset DNS, IPv6 or routing rules.
-- Neither action rewrites unrelated NetProxy settings; both restart NetProxy and start the guard after config changes.
+- Configuration writes back up the old file to `<file>.bak` first; neither action rewrites unrelated NetProxy settings; both restart NetProxy and start the guard after config changes.
 
 ## 5.4.1 — documentation
 - Add a section on prior NetProxy configuration repair work and clarify that one-click self-repair only performs safe runtime actions; config-layer fixes remain targeted.
