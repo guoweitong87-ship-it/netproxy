@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.9.1 — UI consistency pass
+- 日志页与管家页头部换成渐变分栏条（bg_header），返回键改圆形按钮（bg_circle），标题统一 17sp。
+- 更多功能页返回键改圆形按钮；聊天快捷指令改胶囊条（bg_chip），输入框高度 48dp。
+
 ## 7.9 — remaining dialogs & hero polish
 - 语言选择、选择应用/选择游戏、日志页一键自修复确认改用 FeiyuDialog 深海卡片样式，不再出现系统灰色弹窗。
 - 首页主视觉：立绘缩到 170dp、文字区右侧留白，英文标题不再压到人物；标题 30sp 允许两行。
