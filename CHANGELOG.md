@@ -1,5 +1,8 @@
 # Changelog
 
+## 7.5.2 — multi-line message translation
+- I18n.tr now splits multi-line messages and translates each line, so script version / AI memory dialogs and other multi-line results are fully localized.
+
 ## 7.5.1 — English coverage for 7.x screens
 - Add English entries for the More features page, dialogs, cache/version/update hints and Extras result texts.
 - Translate dynamic prefixes (current direct, recorded at, script version, repo, last state, failed/added/removed/exported/imported and similar).

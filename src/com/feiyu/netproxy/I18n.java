@@ -425,6 +425,15 @@ final class I18n {
         if (s == null || s.isEmpty() || !isEnglish(c)) return s;
         String exact = EN.get(s);
         if (exact != null) return exact;
+        if (s.indexOf('\n') >= 0) {
+            String[] lines = s.split("\n", -1);
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < lines.length; i++) {
+                if (i > 0) sb.append('\n');
+                sb.append(tr(c, lines[i]));
+            }
+            return sb.toString();
+        }
         if (s.startsWith("最后更新 ")) return "Updated " + s.substring(5);
         if (s.startsWith("本地控制 · 不上传数据 · 鲸鱼娘署名 · v")) return "Local control · No upload · Whale girl credit · v" + s.substring("本地控制 · 不上传数据 · 鲸鱼娘署名 · v".length());
         if (s.matches("^[0-9]+ 个$")) {
