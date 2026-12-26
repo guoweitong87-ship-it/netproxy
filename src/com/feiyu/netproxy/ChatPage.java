@@ -1,6 +1,8 @@
 package com.feiyu.netproxy;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.graphics.Color;
@@ -29,8 +31,29 @@ import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
 
 /** Whale-girl butler: natural-language control over the native NetProxy core. */
-public class ChatActivity extends Activity {
-    private NavBar.Swipe swipe;
+final class ChatPage {
+    private final MainActivity host;
+    private final android.view.View root;
+    ChatPage(MainActivity host, android.view.View root) { this.host = host; this.root = root; init(); }
+    @SuppressWarnings("unchecked")
+    private <T extends android.view.View> T findViewById(int id) { return (T) root.findViewById(id); }
+    private void runOnUiThread(Runnable r) { host.runOnUiThread(r); }
+    private void startActivity(Intent i) { host.startActivity(i); }
+    private String getPackageName() { return host.getPackageName(); }
+    private Object getSystemService(String name) { return host.getSystemService(name); }
+    private android.content.SharedPreferences getSharedPreferences(String n, int m) { return host.getSharedPreferences(n, m); }
+    private android.content.res.Resources getResources() { return host.getResources(); }
+    private PackageManager getPackageManager() { return host.getPackageManager(); }
+    private String getString(int id) { return host.getString(id); }
+    private android.content.res.Resources.Theme getTheme() { return host.getTheme(); }
+    private java.io.File getFilesDir() { return host.getFilesDir(); }
+    private android.content.res.AssetManager getAssets() { return host.getAssets(); }
+    private Intent getIntent() { return host.getIntent(); }
+    private void requestPermissions(String[] p, int c) { host.requestPermissions(p, c); }
+    private android.content.Context getApplicationContext() { return host.getApplicationContext(); }
+    private void recreate() { host.recreate(); }
+    private void finish() { host.goHome(); }
+
     private LinearLayout chatList;
     private ScrollView scroll;
     private EditText input;
@@ -51,13 +74,9 @@ public class ChatActivity extends Activity {
         Reply(String text, String action) { this.text = text; this.action = action; }
     }
 
-    @Override protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_chat);
-        NavBar.bind(this, 2);
-        swipe = new NavBar.Swipe(this, 2);
+    private void init() {
 
-        ai = new AiManager(this);
+        ai = new AiManager(host);
         core = new NetProxyCore();
         historyFile = new File(getFilesDir(), "ai_chat.json");
         chatList = (LinearLayout) findViewById(R.id.chatList);
@@ -82,25 +101,25 @@ public class ChatActivity extends Activity {
             }
         });
         findViewById(R.id.chipStatus).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { sendText(I18n.t(ChatActivity.this, "现在网络状态怎么样？")); }
+            @Override public void onClick(View v) { sendText(I18n.t(host, "现在网络状态怎么样？")); }
         });
         findViewById(R.id.chipGame).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { sendText(I18n.t(ChatActivity.this, "帮我打开游戏模式")); }
+            @Override public void onClick(View v) { sendText(I18n.t(host, "帮我打开游戏模式")); }
         });
         findViewById(R.id.chipProxy).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { sendText(I18n.t(ChatActivity.this, "把代理关掉")); }
+            @Override public void onClick(View v) { sendText(I18n.t(host, "把代理关掉")); }
         });
         findViewById(R.id.chipOptimize).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { sendText(I18n.t(ChatActivity.this, "帮我做一次一键最优配置")); }
+            @Override public void onClick(View v) { sendText(I18n.t(host, "帮我做一次一键最优配置")); }
         });
         findViewById(R.id.chipLogs).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { sendText(I18n.t(ChatActivity.this, "看看最近的运行日志有没有异常")); }
+            @Override public void onClick(View v) { sendText(I18n.t(host, "看看最近的运行日志有没有异常")); }
         });
         refreshModelLabel();
-        I18n.localize(this);
+        I18n.localize(host);
         loadHistory();
         if (history.length() == 0) {
-            addBubble(I18n.t(this, "鲸鱼娘在线。点右上角「设置」接入模型后，就能直接使唤我。"), false);
+            addBubble(I18n.t(host, "鲸鱼娘在线。点右上角「设置」接入模型后，就能直接使唤我。"), false);
         } else {
             for (int i = 0; i < history.length(); i++) {
                 JSONObject m = history.optJSONObject(i);
@@ -109,19 +128,19 @@ public class ChatActivity extends Activity {
                 if (!content.isEmpty()) addBubble(content, "user".equals(m.optString("role", "")));
             }
         }
-        String forward = getIntent().getStringExtra("forward_log");
-        String source = getIntent().getStringExtra("forward_source");
-        if (forward != null && !forward.trim().isEmpty()) {
-            String src = source == null || source.isEmpty() ? "运行日志" : source;
-            String prompt = I18n.isEnglish(this)
-                    ? "Analyze these " + I18n.t(this, src) + " logs and fix any issue if needed:\n" + forward
-                    : "请分析这段" + src + "，判断有没有问题，能修就修：\n" + forward;
-            if (prompt.length() > 7000) prompt = prompt.substring(0, 7000) + "\n…";
-            input.setText(prompt);
-            if (!ai.getApiKey().isEmpty()) {
-                sendText(prompt);
-                input.setText("");
-            }
+    }
+
+    void openForward(String forward, String source) {
+        if (forward == null || forward.trim().isEmpty()) return;
+        String src = source == null || source.isEmpty() ? "运行日志" : source;
+        String prompt = I18n.isEnglish(host)
+                ? "Analyze these " + I18n.t(host, src) + " logs and fix any issue if needed:\n" + forward
+                : "请分析这段" + src + "，判断有没有问题，能修就修：\n" + forward;
+        if (prompt.length() > 7000) prompt = prompt.substring(0, 7000) + "\n…";
+        input.setText(prompt);
+        if (!ai.getApiKey().isEmpty()) {
+            sendText(prompt);
+            input.setText("");
         }
     }
 
@@ -136,11 +155,11 @@ public class ChatActivity extends Activity {
     private void refreshModelLabel() {
         if (ai.getApiKey().isEmpty()) modelLabel.setText("模型未配置 · 点右上角设置");
         else modelLabel.setText(ai.getModel() + " · 已配置");
-        I18n.localize(this);
+        I18n.localize(host);
     }
 
     private TextView bubble(String text, boolean user) {
-        TextView tv = new TextView(this);
+        TextView tv = new TextView(host);
         tv.setText(text);
         tv.setTextSize(14);
         tv.setLineSpacing(dp(2), 1f);
@@ -290,13 +309,13 @@ public class ChatActivity extends Activity {
                 + "；自动游戏=" + (s.gameAuto ? "开" : "关")
                 + "；自动识别=" + (s.autoDetect ? "开" : "关")
                 + "；自动选节点=" + (s.autoNode ? "开" : "关") + "。\n"
-                + "自修复=" + (Prefs.aiSelfRepair(this) ? "开" : "关")
-                + "；网络开关=" + (Prefs.aiNetwork(this) ? "开" : "关")
-                + "；规则与列表=" + (Prefs.aiRules(this) ? "开" : "关")
-                + "；高级操作=" + (Prefs.aiAdvanced(this) ? "开" : "关")
-                + "；脚本版本=" + (Extras.scriptVersion(this).isEmpty() ? "未知" : Extras.scriptVersion(this)) + "。\n"
-                + "用户偏好记忆：" + (Extras.aiMemory(this).isEmpty() ? "（无）" : Extras.aiMemory(this)) + "\n"
-                + "已设定时：" + Extras.schedules(this) + "\n"
+                + "自修复=" + (Prefs.aiSelfRepair(host) ? "开" : "关")
+                + "；网络开关=" + (Prefs.aiNetwork(host) ? "开" : "关")
+                + "；规则与列表=" + (Prefs.aiRules(host) ? "开" : "关")
+                + "；高级操作=" + (Prefs.aiAdvanced(host) ? "开" : "关")
+                + "；脚本版本=" + (Extras.scriptVersion(host).isEmpty() ? "未知" : Extras.scriptVersion(host)) + "。\n"
+                + "用户偏好记忆：" + (Extras.aiMemory(host).isEmpty() ? "（无）" : Extras.aiMemory(host)) + "\n"
+                + "已设定时：" + Extras.schedules(host) + "\n"
                 + "全部动作：none|proxy_on|proxy_off|game_on|game_off|set_speed:节点名|set_proxy:节点名|list_nodes|restart_service|clear_pause|self_repair|optimize|config_repair"
                 + "|auto_detect_on|auto_detect_off|auto_node_on|auto_node_off|rollback|status|logs|delays|rules_on|rules_off"
                 + "|export_games|import_games|add_game:包名|remove_game:包名|export_settings|import_settings|dev_on|dev_off|check_update|remember:文本|schedule:HH:MM 动作\n"
@@ -306,12 +325,12 @@ public class ChatActivity extends Activity {
                 + "要看状态用 status，看日志用 logs，查延迟用 delays，回滚配置用 rollback，检查更新用 check_update；"
                 + "列节点用 list_nodes，切节点用 set_speed:节点名 / set_proxy:节点名；增删游戏用 add_game:包名 / remove_game:包名。\n"
                 + "权限不足时会拒绝；可提示用户去设置里打开对应的 AI 权限开关。\n"
-                + (Extras.devMode(this)
+                + (Extras.devMode(host)
                     ? "开发者模式已开启，额外允许：rules_set:条件规则全文；direct_add:包名；direct_remove:包名；clear_schedules；clear_delays。\n"
                     : "开发者模式未开启，规则类修改动作会被拒绝。\n")
                 + "只有用户明确要求时才动作，不确定就 none。"
-                + (I18n.isEnglish(this) ? "\n请用英文回答。" : "");
-        if (Prefs.aiLogs(this)) {
+                + (I18n.isEnglish(host) ? "\n请用英文回答。" : "");
+        if (Prefs.aiLogs(host)) {
             String logs = core.recentLogs();
             if (!logs.isEmpty()) base += "\n最近日志（可能包含异常）：\n" + logs;
         }
@@ -338,66 +357,66 @@ public class ChatActivity extends Activity {
     private String execute(String action) {
         try {
             if (action != null && action.startsWith("rules_set:")) {
-                if (!Extras.devMode(this)) return "开发者模式未开启";
-                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
+                if (!Extras.devMode(host)) return "开发者模式未开启";
+                if (!Prefs.aiAdvanced(host)) return "高级操作未授权";
                 String t = action.substring("rules_set:".length()).trim();
-                Extras.saveRules(this, t);
+                Extras.saveRules(host, t);
                 return "条件规则已写入";
             }
             if (action != null && action.startsWith("direct_add:")) {
-                if (!Extras.devMode(this)) return "开发者模式未开启";
-                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
+                if (!Extras.devMode(host)) return "开发者模式未开启";
+                if (!Prefs.aiAdvanced(host)) return "高级操作未授权";
                 String pkg = action.substring("direct_add:".length()).trim();
-                return Extras.editDirectApps(this, new String[] { pkg }, true);
+                return Extras.editDirectApps(host, new String[] { pkg }, true);
             }
             if (action != null && action.startsWith("direct_remove:")) {
-                if (!Extras.devMode(this)) return "开发者模式未开启";
-                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
+                if (!Extras.devMode(host)) return "开发者模式未开启";
+                if (!Prefs.aiAdvanced(host)) return "高级操作未授权";
                 String pkg = action.substring("direct_remove:".length()).trim();
-                return Extras.editDirectApps(this, new String[] { pkg }, false);
+                return Extras.editDirectApps(host, new String[] { pkg }, false);
             }
             if ("clear_schedules".equals(action)) {
-                if (!Extras.devMode(this)) return "开发者模式未开启";
-                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
-                Extras.clearSchedules(this);
+                if (!Extras.devMode(host)) return "开发者模式未开启";
+                if (!Prefs.aiAdvanced(host)) return "高级操作未授权";
+                Extras.clearSchedules(host);
                 return "定时任务已清空";
             }
             if ("clear_delays".equals(action)) {
-                if (!Extras.devMode(this)) return "开发者模式未开启";
-                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
-                Extras.clearDelays(this);
+                if (!Extras.devMode(host)) return "开发者模式未开启";
+                if (!Prefs.aiAdvanced(host)) return "高级操作未授权";
+                Extras.clearDelays(host);
                 return "延迟历史已清空";
             }
             if (action != null && action.startsWith("remember:")) {
                 String mem = action.substring("remember:".length()).trim();
-                String oldMem = Extras.aiMemory(this);
+                String oldMem = Extras.aiMemory(host);
                 String merged = oldMem.isEmpty() ? mem : (oldMem + "；" + mem);
                 if (merged.length() > 500) merged = merged.substring(merged.length() - 500);
-                Extras.setAiMemory(this, merged);
+                Extras.setAiMemory(host, merged);
                 return "记住了";
             }
             if (action != null && action.startsWith("schedule:")) {
-                if (!Prefs.aiRules(this)) return "规则与列表操作未授权";
+                if (!Prefs.aiRules(host)) return "规则与列表操作未授权";
                 String rest = action.substring("schedule:".length()).trim();
                 String[] parts = rest.split("[\\s:]+");
                 if (parts.length >= 3) {
                     String hh = parts[0].length() == 1 ? "0" + parts[0] : parts[0];
                     String mm = parts[1].length() == 1 ? "0" + parts[1] : parts[1];
                     String act = parts[2];
-                    org.json.JSONArray arr = new org.json.JSONArray(Extras.schedules(this));
+                    org.json.JSONArray arr = new org.json.JSONArray(Extras.schedules(host));
                     org.json.JSONObject o = new org.json.JSONObject();
                     o.put("at", hh + ":" + mm);
                     o.put("action", act);
                     arr.put(o);
-                    Extras.setSchedules(this, arr.toString());
+                    Extras.setSchedules(host, arr.toString());
                     return "已设定时 " + hh + ":" + mm + " " + act;
                 }
                 return "定时格式不对，要 HH:MM 动作";
             }
-            if ("proxy_on".equals(action)) { if (!Prefs.aiNetwork(this)) return "网络操作未授权"; return core.setProxyEnabled(true); }
-            if ("proxy_off".equals(action)) { if (!Prefs.aiNetwork(this)) return "网络操作未授权"; return core.setProxyEnabled(false); }
-            if ("game_on".equals(action)) { if (!Prefs.aiNetwork(this)) return "网络操作未授权"; return core.setGameMode(true); }
-            if ("game_off".equals(action)) { if (!Prefs.aiNetwork(this)) return "网络操作未授权"; return core.setGameMode(false); }
+            if ("proxy_on".equals(action)) { if (!Prefs.aiNetwork(host)) return "网络操作未授权"; return core.setProxyEnabled(true); }
+            if ("proxy_off".equals(action)) { if (!Prefs.aiNetwork(host)) return "网络操作未授权"; return core.setProxyEnabled(false); }
+            if ("game_on".equals(action)) { if (!Prefs.aiNetwork(host)) return "网络操作未授权"; return core.setGameMode(true); }
+            if ("game_off".equals(action)) { if (!Prefs.aiNetwork(host)) return "网络操作未授权"; return core.setGameMode(false); }
             if ("list_nodes".equals(action)) {
                 org.json.JSONArray ns = core.autoNodes();
                 StringBuilder sb = new StringBuilder();
@@ -410,91 +429,91 @@ public class ChatActivity extends Activity {
                 return sb.length() == 0 ? "读不到节点列表" : sb.toString();
             }
             if (action != null && action.startsWith("set_speed:")) {
-                if (!Prefs.aiNetwork(this)) return "网络操作未授权";
+                if (!Prefs.aiNetwork(host)) return "网络操作未授权";
                 return core.setSpeedNode(action.substring("set_speed:".length()).trim());
             }
             if (action != null && action.startsWith("set_proxy:")) {
-                if (!Prefs.aiNetwork(this)) return "网络操作未授权";
+                if (!Prefs.aiNetwork(host)) return "网络操作未授权";
                 String tag = action.substring("set_proxy:".length()).trim();
                 if ("Auto".equals(tag)) { core.setProxyNode("Auto"); return "Proxy 已切到 Auto"; }
                 return core.setProxyNode(tag);
             }
             if (action != null && action.startsWith("add_game:")) {
-                if (!Prefs.aiRules(this)) return "规则与列表操作未授权";
-                return Extras.addGamePackage(this, action.substring("add_game:".length()).trim());
+                if (!Prefs.aiRules(host)) return "规则与列表操作未授权";
+                return Extras.addGamePackage(host, action.substring("add_game:".length()).trim());
             }
             if (action != null && action.startsWith("remove_game:")) {
-                if (!Prefs.aiRules(this)) return "规则与列表操作未授权";
-                return Extras.removeGamePackage(this, action.substring("remove_game:".length()).trim());
+                if (!Prefs.aiRules(host)) return "规则与列表操作未授权";
+                return Extras.removeGamePackage(host, action.substring("remove_game:".length()).trim());
             }
             if ("export_settings".equals(action)) {
-                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
-                return Extras.exportSettings(this);
+                if (!Prefs.aiAdvanced(host)) return "高级操作未授权";
+                return Extras.exportSettings(host);
             }
             if ("import_settings".equals(action)) {
-                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
-                return Extras.importSettings(this);
+                if (!Prefs.aiAdvanced(host)) return "高级操作未授权";
+                return Extras.importSettings(host);
             }
             if ("dev_on".equals(action)) {
-                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
-                Extras.setDevMode(this, true);
+                if (!Prefs.aiAdvanced(host)) return "高级操作未授权";
+                Extras.setDevMode(host, true);
                 return "开发者模式已开启";
             }
-            if ("dev_off".equals(action)) { Extras.setDevMode(this, false); return "开发者模式已关闭"; }
+            if ("dev_off".equals(action)) { Extras.setDevMode(host, false); return "开发者模式已关闭"; }
             if ("check_update".equals(action)) {
-                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
-                return Extras.checkUpdate(this);
+                if (!Prefs.aiAdvanced(host)) return "高级操作未授权";
+                return Extras.checkUpdate(host);
             }
             if ("restart_service".equals(action)) {
-                if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
+                if (!Prefs.aiSelfRepair(host)) return "自修复未开启";
                 return core.restartService();
             }
             if ("clear_pause".equals(action)) {
-                if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
+                if (!Prefs.aiSelfRepair(host)) return "自修复未开启";
                 return core.clearProxyPause();
             }
             if ("self_repair".equals(action)) {
-                if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
+                if (!Prefs.aiSelfRepair(host)) return "自修复未开启";
                 return core.selfRepair();
             }
             if ("optimize".equals(action)) {
-                if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
+                if (!Prefs.aiSelfRepair(host)) return "自修复未开启";
                 return core.fullOptimize();
             }
             if ("config_repair".equals(action)) {
-                if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
+                if (!Prefs.aiSelfRepair(host)) return "自修复未开启";
                 return core.repairConfig();
             }
-            if ("auto_detect_on".equals(action)) { if (!Prefs.aiRules(this)) return "规则与列表操作未授权"; Prefs.setAutoDetect(this, true); return core.setAutoDetect(true); }
-            if ("auto_detect_off".equals(action)) { if (!Prefs.aiRules(this)) return "规则与列表操作未授权"; Prefs.setAutoDetect(this, false); return core.setAutoDetect(false); }
-            if ("auto_node_on".equals(action)) { if (!Prefs.aiRules(this)) return "规则与列表操作未授权"; Prefs.setAutoNode(this, true); return core.setAutoNode(true); }
-            if ("auto_node_off".equals(action)) { if (!Prefs.aiRules(this)) return "规则与列表操作未授权"; Prefs.setAutoNode(this, false); return core.setAutoNode(false); }
+            if ("auto_detect_on".equals(action)) { if (!Prefs.aiRules(host)) return "规则与列表操作未授权"; Prefs.setAutoDetect(host, true); return core.setAutoDetect(true); }
+            if ("auto_detect_off".equals(action)) { if (!Prefs.aiRules(host)) return "规则与列表操作未授权"; Prefs.setAutoDetect(host, false); return core.setAutoDetect(false); }
+            if ("auto_node_on".equals(action)) { if (!Prefs.aiRules(host)) return "规则与列表操作未授权"; Prefs.setAutoNode(host, true); return core.setAutoNode(true); }
+            if ("auto_node_off".equals(action)) { if (!Prefs.aiRules(host)) return "规则与列表操作未授权"; Prefs.setAutoNode(host, false); return core.setAutoNode(false); }
             if ("rollback".equals(action)) {
-                if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
-                return Extras.rollback(this);
+                if (!Prefs.aiSelfRepair(host)) return "自修复未开启";
+                return Extras.rollback(host);
             }
             if ("logs".equals(action)) {
                 String l = core.recentLogs();
                 if (l.length() > 1200) l = l.substring(0, 1200) + "…";
                 return l.isEmpty() ? "没有日志" : l;
             }
-            if ("delays".equals(action)) return Extras.delayReport(this);
+            if ("delays".equals(action)) return Extras.delayReport(host);
             if ("rules_on".equals(action)) {
-                if (!Prefs.aiRules(this)) return "规则与列表操作未授权";
-                String t = Extras.rulesText(this);
+                if (!Prefs.aiRules(host)) return "规则与列表操作未授权";
+                String t = Extras.rulesText(host);
                 String r = t.contains("enabled=") ? t.replace("enabled=0", "enabled=1") : ("enabled=1\n" + t);
-                Extras.saveRules(this, r);
+                Extras.saveRules(host, r);
                 return "条件规则已启用";
             }
             if ("rules_off".equals(action)) {
-                if (!Prefs.aiRules(this)) return "规则与列表操作未授权";
-                String t = Extras.rulesText(this);
+                if (!Prefs.aiRules(host)) return "规则与列表操作未授权";
+                String t = Extras.rulesText(host);
                 String r = t.contains("enabled=") ? t.replace("enabled=1", "enabled=0") : t;
-                Extras.saveRules(this, r);
+                Extras.saveRules(host, r);
                 return "条件规则已停用";
             }
-            if ("export_games".equals(action)) { if (!Prefs.aiRules(this)) return "规则与列表操作未授权"; return Extras.exportGames(this); }
-            if ("import_games".equals(action)) { if (!Prefs.aiRules(this)) return "规则与列表操作未授权"; return Extras.importGames(this); }
+            if ("export_games".equals(action)) { if (!Prefs.aiRules(host)) return "规则与列表操作未授权"; return Extras.exportGames(host); }
+            if ("import_games".equals(action)) { if (!Prefs.aiRules(host)) return "规则与列表操作未授权"; return Extras.importGames(host); }
             if ("status".equals(action)) {
                 NetProxyCore.State st = core.readState();
                 return "服务=" + (st.serviceState.isEmpty() ? "未知" : st.serviceState)
@@ -511,15 +530,15 @@ public class ChatActivity extends Activity {
     private void pickModelDialog(final EditText base, final EditText model, final EditText key) {
         final String baseUrl = base.getText().toString().trim();
         final String apiKey = key.getText().toString().trim();
-        final LinearLayout box = new LinearLayout(this);
+        final LinearLayout box = new LinearLayout(host);
         box.setOrientation(LinearLayout.VERTICAL);
-        final TextView loading = new TextView(this);
-        loading.setText(I18n.t(this, "正在获取模型列表…"));
+        final TextView loading = new TextView(host);
+        loading.setText(I18n.t(host, "正在获取模型列表…"));
         loading.setTextColor(col(R.color.muted));
         loading.setTextSize(12);
         box.addView(loading);
         final FeiyuDialog[] holder = new FeiyuDialog[0];
-        final android.app.Dialog dlg = FeiyuDialog.withBody(this, "选择模型", null, box, "取消", new DialogInterface.OnClickListener() {
+        final android.app.Dialog dlg = FeiyuDialog.withBody(host, "选择模型", null, box, "取消", new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface d, int w) { }
         }, null, null, null);
         new Thread(new Runnable() {
@@ -534,14 +553,14 @@ public class ChatActivity extends Activity {
                     @Override public void run() {
                         box.removeAllViews();
                         if (models.isEmpty()) {
-                            TextView tip = new TextView(ChatActivity.this);
-                            tip.setText(I18n.t(ChatActivity.this, "没拿到列表") + (error.isEmpty() ? "" : "：" + error) + "\n" + I18n.t(ChatActivity.this, "可先用下面的常用模型，或手动填上面的输入框"));
+                            TextView tip = new TextView(host);
+                            tip.setText(I18n.t(host, "没拿到列表") + (error.isEmpty() ? "" : "：" + error) + "\n" + I18n.t(host, "可先用下面的常用模型，或手动填上面的输入框"));
                             tip.setTextColor(col(R.color.muted));
                             tip.setTextSize(12);
                             box.addView(tip);
                             String[] preset = new String[] { "deepseek-chat", "deepseek-reasoner", "gpt-4o-mini", "gpt-4o" };
                             for (final String p : preset) {
-                                TextView t = new TextView(ChatActivity.this);
+                                TextView t = new TextView(host);
                                 t.setText(p);
                                 t.setTextColor(col(R.color.accent));
                                 t.setTextSize(14);
@@ -553,7 +572,7 @@ public class ChatActivity extends Activity {
                             }
                         } else {
                             for (final String id : models) {
-                                TextView t = new TextView(ChatActivity.this);
+                                TextView t = new TextView(host);
                                 t.setText(id);
                                 t.setTextColor(col(R.color.text));
                                 t.setTextSize(14);
@@ -571,12 +590,12 @@ public class ChatActivity extends Activity {
     }
 
     private void showSettings() {
-        LinearLayout box = new LinearLayout(this);
+        LinearLayout box = new LinearLayout(host);
         box.setOrientation(LinearLayout.VERTICAL);
         int pad = dp(18);
         box.setPadding(pad, dp(8), pad, dp(4));
 
-        EditText base = new EditText(this);
+        EditText base = new EditText(host);
         base.setHint("API Base URL");
         base.setText(ai.getBaseUrl());
         base.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
@@ -585,7 +604,7 @@ public class ChatActivity extends Activity {
         box.addView(label("接口地址（OpenAI 兼容）"));
         box.addView(base);
 
-        EditText model = new EditText(this);
+        EditText model = new EditText(host);
         model.setHint("model");
         model.setText(ai.getModel());
         model.setTextColor(col(R.color.text));
@@ -593,7 +612,7 @@ public class ChatActivity extends Activity {
         box.addView(label("模型"));
         box.addView(model);
 
-        EditText key = new EditText(this);
+        EditText key = new EditText(host);
         key.setHint("API Key");
         key.setText(ai.getApiKey());
         key.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
@@ -601,7 +620,7 @@ public class ChatActivity extends Activity {
         key.setHintTextColor(col(R.color.muted));
         box.addView(label("API Key（只存本机）"));
         box.addView(key);
-        TextView pickModel = new TextView(this);
+        TextView pickModel = new TextView(host);
         pickModel.setText("▾ 选择模型（自动获取，也可手动改上面的输入框）");
         pickModel.setTextColor(col(R.color.accent));
         pickModel.setTextSize(12);
@@ -612,44 +631,44 @@ public class ChatActivity extends Activity {
         box.addView(pickModel);
 
 
-        CheckBox logs = new CheckBox(this);
+        CheckBox logs = new CheckBox(host);
         logs.setText("把运行日志摘要发给管家");
         logs.setTextColor(col(R.color.text));
-        logs.setChecked(Prefs.aiLogs(this));
+        logs.setChecked(Prefs.aiLogs(host));
         box.addView(logs);
-        CheckBox repair = new CheckBox(this);
+        CheckBox repair = new CheckBox(host);
         repair.setText("允许 AI 自修复（重启服务 / 清暂停）");
         repair.setTextColor(col(R.color.text));
-        repair.setChecked(Prefs.aiSelfRepair(this));
+        repair.setChecked(Prefs.aiSelfRepair(host));
         box.addView(repair);
-        CheckBox netSwitch = new CheckBox(this);
+        CheckBox netSwitch = new CheckBox(host);
         netSwitch.setText("允许 AI 开关代理与游戏模式、切节点");
         netSwitch.setTextColor(col(R.color.text));
-        netSwitch.setChecked(Prefs.aiNetwork(this));
+        netSwitch.setChecked(Prefs.aiNetwork(host));
         box.addView(netSwitch);
-        CheckBox rulesSwitch = new CheckBox(this);
+        CheckBox rulesSwitch = new CheckBox(host);
         rulesSwitch.setText("允许 AI 改自动开关、条件规则与游戏列表");
         rulesSwitch.setTextColor(col(R.color.text));
-        rulesSwitch.setChecked(Prefs.aiRules(this));
+        rulesSwitch.setChecked(Prefs.aiRules(host));
         box.addView(rulesSwitch);
-        CheckBox advSwitch = new CheckBox(this);
+        CheckBox advSwitch = new CheckBox(host);
         advSwitch.setText("允许 AI 高级操作（规则全文、直连应用、导入导出、开发者模式）");
         advSwitch.setTextColor(col(R.color.text));
-        advSwitch.setChecked(Prefs.aiAdvanced(this));
+        advSwitch.setChecked(Prefs.aiAdvanced(host));
         box.addView(advSwitch);
 
-        ScrollView sv = new ScrollView(this);
+        ScrollView sv = new ScrollView(host);
         sv.addView(box);
-        FeiyuDialog.withBody(this, "模型设置", null, sv, "保存", new DialogInterface.OnClickListener() {
+        FeiyuDialog.withBody(host, "模型设置", null, sv, "保存", new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface dialog, int which) {
                 ai.save(base.getText().toString(), model.getText().toString(), key.getText().toString());
-                Prefs.setAiLogs(ChatActivity.this, logs.isChecked());
-                Prefs.setAiSelfRepair(ChatActivity.this, repair.isChecked());
-                Prefs.setAiNetwork(ChatActivity.this, netSwitch.isChecked());
-                Prefs.setAiRules(ChatActivity.this, rulesSwitch.isChecked());
-                Prefs.setAiAdvanced(ChatActivity.this, advSwitch.isChecked());
+                Prefs.setAiLogs(host, logs.isChecked());
+                Prefs.setAiSelfRepair(host, repair.isChecked());
+                Prefs.setAiNetwork(host, netSwitch.isChecked());
+                Prefs.setAiRules(host, rulesSwitch.isChecked());
+                Prefs.setAiAdvanced(host, advSwitch.isChecked());
                 refreshModelLabel();
-                Toast.makeText(ChatActivity.this, "已保存", Toast.LENGTH_SHORT).show();
+                Toast.makeText(host, "已保存", Toast.LENGTH_SHORT).show();
             }
         }, "清空对话", new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface dialog, int which) {
@@ -657,13 +676,13 @@ public class ChatActivity extends Activity {
                 try { while (history.length() > 0) history.remove(0); } catch (Exception ignored) {}
                 saveHistory();
                 chatList.removeAllViews();
-                addBubble(I18n.t(ChatActivity.this, "对话已清空。"), false);
+                addBubble(I18n.t(host, "对话已清空。"), false);
             }
         }, "取消");
     }
 
     private TextView label(String text) {
-        TextView tv = new TextView(this);
+        TextView tv = new TextView(host);
         tv.setText(text);
         tv.setTextColor(col(R.color.muted));
         tv.setTextSize(11);
@@ -671,8 +690,4 @@ public class ChatActivity extends Activity {
         return tv;
     }
 
-    @Override public boolean dispatchTouchEvent(android.view.MotionEvent ev) {
-        if (swipe != null && swipe.touch(ev)) return true;
-        return super.dispatchTouchEvent(ev);
-    }
 }

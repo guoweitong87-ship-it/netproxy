@@ -48,13 +48,16 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
-    private NavBar.Swipe swipe;
     private final ExecutorService exec = Executors.newSingleThreadExecutor();
     private final Map<String, String> pretty = new HashMap<String, String>() {{
         put("com.roblox.client", "Roblox");
         put("com.gaijingames.wtm", "War Thunder Mobile");
     }};
 
+    private PagerLayout pager;
+    private MorePage morePage;
+    private ChatPage chatPage;
+    private LogPage logPage;
     private TextView txtKernelNotice;
     private TextView pillStatus, txtUpdated, txtService, txtExit, txtDaemon, txtPaused,
             txtForeground, txtGameState, txtGameCount, txtOutput, txtMood, txtCredit, txtGameHint, txtRoot, txtLang;
@@ -91,9 +94,17 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         packDir = new File(getFilesDir(), "pack");
         core = new NetProxyCore();
-        setContentView(R.layout.activity_main);
-        NavBar.bind(this, 0);
-        swipe = new NavBar.Swipe(this, 0);
+        setContentView(R.layout.activity_pager);
+        pager = (PagerLayout) findViewById(R.id.pager);
+        android.view.LayoutInflater inflater = android.view.LayoutInflater.from(this);
+        android.view.View mainRoot = inflater.inflate(R.layout.activity_main, pager, false);
+        android.view.View moreRoot = inflater.inflate(R.layout.activity_more, pager, false);
+        android.view.View chatRoot = inflater.inflate(R.layout.activity_chat, pager, false);
+        android.view.View logRoot = inflater.inflate(R.layout.activity_log, pager, false);
+        pager.addView(mainRoot);
+        pager.addView(moreRoot);
+        pager.addView(chatRoot);
+        pager.addView(logRoot);
 
 
         pillStatus = findViewById(R.id.pillStatus);
@@ -205,7 +216,7 @@ public class MainActivity extends Activity {
         });
         txtKernelNotice = findViewById(R.id.txtKernelNotice);
         txtKernelNotice.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, MoreActivity.class)); }
+            @Override public void onClick(View v) { pager.setCurrentPage(1, true); }
         });
         txtLang.setText(I18n.isEnglish(this) ? "中文" : "EN");
         findViewById(R.id.txtLang).setOnClickListener(new View.OnClickListener() {
@@ -255,10 +266,33 @@ public class MainActivity extends Activity {
             txtCredit.setText("本地控制 · 不上传数据 · 鲸鱼娘署名 · v" + v);
         } catch (Exception ignored) {}
         I18n.localize(this);
+        morePage = new MorePage(this, moreRoot);
+        chatPage = new ChatPage(this, chatRoot);
+        logPage = new LogPage(this, logRoot);
+        NavBar.bindPager(this, pager);
+        I18n.localize(this);
+    }
+
+    public void goHome() {
+        if (pager != null) pager.setCurrentPage(0, true);
+    }
+
+    @Override public void onBackPressed() {
+        if (pager != null && pager.getCurrentPage() != 0) {
+            pager.setCurrentPage(0, true);
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    public void openChatWithLog(String text, String source) {
+        if (chatPage != null) chatPage.openForward(text, source);
+        if (pager != null) pager.setCurrentPage(2, true);
     }
 
     @Override protected void onResume() {
         super.onResume();
+        if (logPage != null) logPage.pageResume();
         refreshHandler.removeCallbacks(refreshTick);
         refreshStatus();
         refreshHandler.postDelayed(refreshTick, 8000);
@@ -372,6 +406,7 @@ public class MainActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (morePage != null) morePage.onPermissionResult(requestCode, permissions, grantResults);
         if (requestCode == Perms.REQ_NOTIF) {
             toast(I18n.t(this, Perms.notifGranted(this) ? "通知权限已授权" : "通知权限未授权"));
         }
@@ -1232,8 +1267,4 @@ public class MainActivity extends Activity {
         }
     }
 
-    @Override public boolean dispatchTouchEvent(android.view.MotionEvent ev) {
-        if (swipe != null && swipe.touch(ev)) return true;
-        return super.dispatchTouchEvent(ev);
-    }
 }

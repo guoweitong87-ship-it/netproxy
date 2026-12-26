@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.0 — 真正的滑动切页（单 Activity + PagerLayout）
+- 四页合并进 MainActivity：新增 PagerLayout 手写 ViewPager（跟手拖动、松手吸附、速度惯性、边界阻尼），四页为同一 Activity 内的子视图，切页不再重建 Activity、不再闪。
+- MoreActivity / ChatActivity / LogActivity 转为 MorePage / ChatPage / LogPage 页面类，共享 MainActivity；跨页跳转（日志转发给管家）走 openChatWithLog 直接切页；返回键与各页返回按钮回首页。
+- NavBar 改为 bindPager：点导航平滑滚到对应页，滑动时高亮同步。
+- 底部导航只保留一份（宿主布局），四页布局去掉各自的 include。
+
 ## 2.5.3 — 滑动切页与去重
 - 四页之间支持左右滑动切换（fling 手势），切页用左右平移+淡入动画（slide_in_right/left、slide_out_left/right），不再硬跳。
 - 首页删掉与底部导航重复的入口：AI 管家按钮、更多功能卡、打开运行日志按钮，导航只走底部导航栏。

@@ -7,6 +7,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -27,8 +28,29 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
 /** In-app log viewer: source tabs, search, error-only filter, copy/share/clear and live tail. */
-public class LogActivity extends Activity {
-    private NavBar.Swipe swipe;
+final class LogPage {
+    private final MainActivity host;
+    private final android.view.View root;
+    LogPage(MainActivity host, android.view.View root) { this.host = host; this.root = root; init(); }
+    @SuppressWarnings("unchecked")
+    private <T extends android.view.View> T findViewById(int id) { return (T) root.findViewById(id); }
+    private void runOnUiThread(Runnable r) { host.runOnUiThread(r); }
+    private void startActivity(Intent i) { host.startActivity(i); }
+    private String getPackageName() { return host.getPackageName(); }
+    private Object getSystemService(String name) { return host.getSystemService(name); }
+    private android.content.SharedPreferences getSharedPreferences(String n, int m) { return host.getSharedPreferences(n, m); }
+    private android.content.res.Resources getResources() { return host.getResources(); }
+    private PackageManager getPackageManager() { return host.getPackageManager(); }
+    private String getString(int id) { return host.getString(id); }
+    private android.content.res.Resources.Theme getTheme() { return host.getTheme(); }
+    private java.io.File getFilesDir() { return host.getFilesDir(); }
+    private android.content.res.AssetManager getAssets() { return host.getAssets(); }
+    private Intent getIntent() { return host.getIntent(); }
+    private void requestPermissions(String[] p, int c) { host.requestPermissions(p, c); }
+    private android.content.Context getApplicationContext() { return host.getApplicationContext(); }
+    private void recreate() { host.recreate(); }
+    private void finish() { host.goHome(); }
+
     private static final String GAME_LOG = "/data/adb/game-auto.log";
     private static final String GUARD_LOG = "/data/adb/netproxy-guard.log";
     private static final String APP_LOG = "/data/adb/netproxy-app.log";
@@ -47,11 +69,7 @@ public class LogActivity extends Activity {
     private boolean loggingOn = true;
     private boolean scrollToEnd = true;
 
-    @Override protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_log);
-        NavBar.bind(this, 3);
-        swipe = new NavBar.Swipe(this, 3);
+    private void init() {
 
         core = new NetProxyCore();
         logText = (TextView) findViewById(R.id.logText);
@@ -65,7 +83,7 @@ public class LogActivity extends Activity {
         source = (RadioGroup) findViewById(R.id.logSource);
         logSwitch.setThumbTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.accent, getTheme())));
         logSwitch.setTrackTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#263650")));
-        loggingOn = Prefs.logging(this);
+        loggingOn = Prefs.logging(host);
         settingSwitch = true;
         logSwitch.setChecked(loggingOn);
         settingSwitch = false;
@@ -91,7 +109,7 @@ public class LogActivity extends Activity {
         logSwitch.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
             @Override public void onCheckedChanged(android.widget.CompoundButton buttonView, final boolean isChecked) {
                 if (settingSwitch) return;
-                Prefs.setLogging(LogActivity.this, isChecked);
+                Prefs.setLogging(host, isChecked);
                 new Thread(new Runnable() {
                     @Override public void run() {
                         core.setLogging(isChecked);
@@ -99,7 +117,7 @@ public class LogActivity extends Activity {
                             @Override public void run() {
                                 loggingOn = isChecked;
                                 updateSwitchLabel();
-                                Toast.makeText(LogActivity.this, isChecked ? "运行日志已打开" : "运行日志已关闭", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(host, isChecked ? "运行日志已打开" : "运行日志已关闭", Toast.LENGTH_SHORT).show();
                                 refresh();
                             }
                         });
@@ -114,12 +132,12 @@ public class LogActivity extends Activity {
             @Override public void onClick(View v) {
                 ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
                 cm.setPrimaryClip(ClipData.newPlainText("运行日志", current.isEmpty() ? "暂无日志" : current));
-                Toast.makeText(LogActivity.this, "已复制当前筛选结果", Toast.LENGTH_SHORT).show();
+                Toast.makeText(host, "已复制当前筛选结果", Toast.LENGTH_SHORT).show();
             }
         });
         findViewById(R.id.btnLogShare).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                if (current.isEmpty()) { Toast.makeText(LogActivity.this, "没有可分享的日志", Toast.LENGTH_SHORT).show(); return; }
+                if (current.isEmpty()) { Toast.makeText(host, "没有可分享的日志", Toast.LENGTH_SHORT).show(); return; }
                 Intent i = new Intent(Intent.ACTION_SEND);
                 i.setType("text/plain");
                 i.putExtra(Intent.EXTRA_SUBJECT, "鲸鱼代理运行日志");
@@ -129,16 +147,13 @@ public class LogActivity extends Activity {
         });
         findViewById(R.id.btnLogAi).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                if (current.isEmpty()) { Toast.makeText(LogActivity.this, "没有可转发的日志", Toast.LENGTH_SHORT).show(); return; }
-                Intent i = new Intent(LogActivity.this, ChatActivity.class);
-                i.putExtra("forward_log", current);
-                i.putExtra("forward_source", GUARD_LOG.equals(file) ? "代理守护日志" : (APP_LOG.equals(file) ? "应用记录" : "游戏模式日志"));
-                startActivity(i);
+                if (current.isEmpty()) { Toast.makeText(host, "没有可转发的日志", Toast.LENGTH_SHORT).show(); return; }
+                host.openChatWithLog(current, GUARD_LOG.equals(file) ? "代理守护日志" : (APP_LOG.equals(file) ? "应用记录" : "游戏模式日志"));
             }
         });
         findViewById(R.id.btnLogRepair).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                FeiyuDialog.confirm(LogActivity.this, "一键自修复",
+                FeiyuDialog.confirm(host, "一键自修复",
                         "会清除代理暂停标志、重启 NetProxy 并拉起守护，继续吗？", "修复", new Runnable() {
                             @Override public void run() {
                                 new Thread(new Runnable() {
@@ -148,7 +163,7 @@ public class LogActivity extends Activity {
                                         catch (Exception e) { out = "自修复失败：" + e.getMessage(); }
                                         final String msg = out;
                                         runOnUiThread(new Runnable() {
-                                            @Override public void run() { Toast.makeText(LogActivity.this, msg, Toast.LENGTH_LONG).show(); refresh(); }
+                                            @Override public void run() { Toast.makeText(host, msg, Toast.LENGTH_LONG).show(); refresh(); }
                                         });
                                     }
                                 }).start();
@@ -158,13 +173,13 @@ public class LogActivity extends Activity {
         });
         findViewById(R.id.btnLogClear).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                FeiyuDialog.confirm(LogActivity.this, "清空日志", "清空当前来源的日志文件？此操作不可恢复。", "清空", new Runnable() {
+                FeiyuDialog.confirm(host, "清空日志", "清空当前来源的日志文件？此操作不可恢复。", "清空", new Runnable() {
                     @Override public void run() {
                         new Thread(new Runnable() {
                             @Override public void run() {
                                 runRoot(": > " + file);
                                 runOnUiThread(new Runnable() {
-                                    @Override public void run() { refresh(); Toast.makeText(LogActivity.this, "已清空", Toast.LENGTH_SHORT).show(); }
+                                    @Override public void run() { refresh(); Toast.makeText(host, "已清空", Toast.LENGTH_SHORT).show(); }
                                 });
                             }
                         }).start();
@@ -174,17 +189,16 @@ public class LogActivity extends Activity {
         });
 
         updateSwitchLabel();
-        I18n.localize(this);
+        I18n.localize(host);
     }
 
-    @Override protected void onResume() {
-        super.onResume();
+    void pageResume() {
         refresh();
     }
 
     private void updateSwitchLabel() {
         logStatus.setText(logSwitch.isChecked() ? "保存中 · 只在本机" : "日志已关闭 · 旧日志仍可查看");
-        I18n.localize(this);
+        I18n.localize(host);
     }
 
     private void refresh() {
@@ -193,7 +207,7 @@ public class LogActivity extends Activity {
                 final String out = runRoot("tail -n 400 " + file + " 2>/dev/null");
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
-                        loggingOn = Prefs.logging(LogActivity.this);
+                        loggingOn = Prefs.logging(host);
                         raw = out;
                         applyFilter();
                     }
@@ -251,8 +265,4 @@ public class LogActivity extends Activity {
         }
     }
 
-    @Override public boolean dispatchTouchEvent(android.view.MotionEvent ev) {
-        if (swipe != null && swipe.touch(ev)) return true;
-        return super.dispatchTouchEvent(ev);
-    }
 }
