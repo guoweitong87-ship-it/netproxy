@@ -185,6 +185,13 @@ public class MainActivity extends Activity {
         findViewById(R.id.btnLogs).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, LogActivity.class)); }
         });
+        findViewById(R.id.btnRepair).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                confirm("自修复", "会清除代理暂停、重启 NetProxy 并拉起守护，确认修复吗？", new Runnable() {
+                    @Override public void run() { runSelfRepair(); }
+                });
+            }
+        });
 
         View.OnClickListener creditClick = new View.OnClickListener() {
             @Override public void onClick(View v) { showCredits(); }
@@ -635,6 +642,24 @@ public class MainActivity extends Activity {
         exec.execute(new Runnable() {
             @Override public void run() {
                 final String msg = detect ? core.setAutoDetect(on) : core.setAutoNode(on);
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        txtOutput.setText(msg);
+                        refreshStatus();
+                    }
+                });
+            }
+        });
+    }
+
+    private void runSelfRepair() {
+        txtOutput.setText("正在自修复…");
+        exec.execute(new Runnable() {
+            @Override public void run() {
+                String out;
+                try { out = core.selfRepair(); }
+                catch (Exception e) { out = "自修复失败：" + e.getMessage(); }
+                final String msg = out;
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         txtOutput.setText(msg);

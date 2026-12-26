@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.0 — AI log forwarding & self-repair
+- Add「转发给 AI 管家」and「一键自修复」in the log viewer.
+- AI butler optionally receives recent log excerpts; add actions `restart_service`, `clear_pause`, `self_repair`.
+- Add AI self-repair and log-sharing switches to butler settings (default on).
+- Add an in-app one-key self-repair button to the backend components card.
+- 
 ## 4.10 — persistent switches
 - Store logging / auto-detect / auto-node switches immediately in app-private SharedPreferences; mirror to root files for daemons.
 - Read UI state from preferences instead of re-reading root files on every refresh; migrate old root-file values once.

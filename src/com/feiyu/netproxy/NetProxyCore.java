@@ -222,6 +222,34 @@ public final class NetProxyCore {
         return "代理已关闭";
     }
 
+    public String recentLogs() {
+        String game = root("tail -n 60 /data/adb/game-auto.log 2>/dev/null");
+        String guard = root("tail -n 60 /data/adb/netproxy-guard.log 2>/dev/null");
+        String s = "【game-auto】\n" + game + "\n【netproxy-guard】\n" + guard;
+        if (s.length() > 6000) s = s.substring(s.length() - 6000);
+        return s.trim();
+    }
+
+    public String restartService() throws Exception {
+        loadKeys();
+        http(apiBase + "/service/restart", "POST", apiKey, new JSONObject());
+        return "已重启 NetProxy 服务";
+    }
+
+    public String clearProxyPause() {
+        root("rm -f /data/adb/proxy-paused /sdcard/Download/DSH-Go/proxy-paused");
+        return "已清除代理暂停标志";
+    }
+
+    public String selfRepair() throws Exception {
+        clearProxyPause();
+        loadKeys();
+        http(apiBase + "/service/restart", "POST", apiKey, new JSONObject());
+        root("rm -f /data/adb/game-auto.paused");
+        root("if [ -f /data/adb/start-extras.sh ]; then sh /data/adb/start-extras.sh >/dev/null 2>&1; fi");
+        return "已清除暂停、重启 NetProxy 并拉起守护";
+    }
+
     public String setGameMode(boolean on) throws Exception {
         loadKeys();
         if (on) {

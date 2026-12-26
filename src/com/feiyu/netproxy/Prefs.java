@@ -31,6 +31,22 @@ final class Prefs {
         p(c).edit().putBoolean("autoDetect", on).commit();
     }
 
+    static boolean aiLogs(Context c) {
+        return p(c).getBoolean("aiLogs", true);
+    }
+
+    static void setAiLogs(Context c, boolean on) {
+        p(c).edit().putBoolean("aiLogs", on).commit();
+    }
+
+    static boolean aiSelfRepair(Context c) {
+        return p(c).getBoolean("aiSelfRepair", true);
+    }
+
+    static void setAiSelfRepair(Context c, boolean on) {
+        p(c).edit().putBoolean("aiSelfRepair", on).commit();
+    }
+
     static boolean autoNode(Context c) {
         return p(c).getBoolean("autoNode", true);
     }

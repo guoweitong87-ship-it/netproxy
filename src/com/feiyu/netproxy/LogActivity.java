@@ -121,6 +121,39 @@ public class LogActivity extends Activity {
                 startActivity(Intent.createChooser(i, "分享运行日志"));
             }
         });
+        findViewById(R.id.btnLogAi).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (current.isEmpty()) { Toast.makeText(LogActivity.this, "没有可转发的日志", Toast.LENGTH_SHORT).show(); return; }
+                Intent i = new Intent(LogActivity.this, ChatActivity.class);
+                i.putExtra("forward_log", current);
+                i.putExtra("forward_source", GUARD_LOG.equals(file) ? "代理守护日志" : "游戏模式日志");
+                startActivity(i);
+            }
+        });
+        findViewById(R.id.btnLogRepair).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                new AlertDialog.Builder(LogActivity.this)
+                        .setTitle("一键自修复")
+                        .setMessage("会清除代理暂停标志、重启 NetProxy 并拉起守护，继续吗？")
+                        .setPositiveButton("修复", new DialogInterface.OnClickListener() {
+                            @Override public void onClick(DialogInterface dialog, int which) {
+                                new Thread(new Runnable() {
+                                    @Override public void run() {
+                                        String out;
+                                        try { out = core.selfRepair(); }
+                                        catch (Exception e) { out = "自修复失败：" + e.getMessage(); }
+                                        final String msg = out;
+                                        runOnUiThread(new Runnable() {
+                                            @Override public void run() { Toast.makeText(LogActivity.this, msg, Toast.LENGTH_LONG).show(); refresh(); }
+                                        });
+                                    }
+                                }).start();
+                            }
+                        })
+                        .setNegativeButton("取消", null)
+                        .show();
+            }
+        });
         findViewById(R.id.btnLogClear).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 new AlertDialog.Builder(LogActivity.this)

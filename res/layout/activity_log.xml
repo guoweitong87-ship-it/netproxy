@@ -131,6 +131,18 @@
         <Button android:id="@+id/btnLogClear" style="@style/BtnDanger" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="清空" />
     </LinearLayout>
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:paddingTop="6dp">
+        <Button android:id="@+id/btnLogAi" style="@style/BtnPrimary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="转发给 AI 管家" />
+        <Space android:layout_width="8dp" android:layout_height="1dp" />
+        <Button android:id="@+id/btnLogRepair" style="@style/BtnSecondary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="一键自修复" />
+    </LinearLayout>
+
     <ScrollView
         android:id="@+id/logScroll"
         android:layout_width="match_parent"

@@ -477,6 +477,14 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="刷新状态" />
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+                <Button
+                    android:id="@+id/btnRepair"
+                    style="@style/BtnSecondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="自修复" />
             </LinearLayout>
         </LinearLayout>
 
@@ -513,7 +521,7 @@
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="2. 关闭「自动识别游戏」后只认游戏列表；列表可输入包名，也可点「选择」从已安装应用添加。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="3. 关闭「自动选择最快节点」后，Speed 节点在 NetProxy 里手选；Auto 仍由 URLTest 自动选。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="4. 快捷设置里可添加「代理开关」「游戏模式」磁贴；桌面长按可添加鲸鱼代理小组件。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="5. 关闭「保存运行日志」后守护不再写日志；排障时再打开。AI 管家需在设置里填 Key，对话与状态摘要会发给模型接口。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="5. 关闭「保存运行日志」后守护不再写日志；日志页可把异常转发给 AI 管家，管家自修复默认开启；AI 对话与状态摘要会发给模型接口。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
         </LinearLayout>
 
         <TextView

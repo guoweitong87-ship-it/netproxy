@@ -10,6 +10,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -73,6 +74,18 @@ public class ChatActivity extends Activity {
         });
         refreshModelLabel();
         addBubble("鲸鱼娘在线。点右上角「设置」接入模型后，就能直接使唤我。", false);
+        String forward = getIntent().getStringExtra("forward_log");
+        String source = getIntent().getStringExtra("forward_source");
+        if (forward != null && !forward.trim().isEmpty()) {
+            String prompt = "请分析这段" + (source == null || source.isEmpty() ? "运行日志" : source)
+                    + "，判断有没有问题，能修就修：\n" + forward;
+            if (prompt.length() > 7000) prompt = prompt.substring(0, 7000) + "\n…";
+            input.setText(prompt);
+            if (!ai.getApiKey().isEmpty()) {
+                sendText(prompt);
+                input.setText("");
+            }
+        }
     }
 
     private int col(int id) {
@@ -181,14 +194,20 @@ public class ChatActivity extends Activity {
     private String systemPrompt() {
         NetProxyCore.State s = core.readState();
         String service = s.serviceState.isEmpty() ? "未知" : s.serviceState;
-        return "你是鲸鱼娘·溟月，鲸鱼代理 App 的管家。性格冷淡、话少、有点害羞，不卖萌，用中文，回答不超过40字。\n"
+        String base = "你是鲸鱼娘·溟月，鲸鱼代理 App 的管家。性格冷淡、话少、有点害羞，不卖萌，用中文，回答不超过40字。\n"
                 + "当前网络状态：服务=" + service + "；暂停=" + (s.paused ? "是" : "否")
                 + "；出口节点=" + (s.proxy.isEmpty() ? "未知" : s.proxy)
                 + "；游戏模式=" + (s.gameModeActive ? "开" : "关")
                 + "；自动游戏=" + (s.gameAuto ? "开" : "关") + "。\n"
-                + "若用户明确要求控制并需要执行，只输出一个 JSON 对象，不要解释、不要代码块："
-                + "{\"reply\":\"要对用户说的话\",\"action\":\"none|proxy_on|proxy_off|game_on|game_off\"}。\n"
+                + "自修复=" + (Prefs.aiSelfRepair(this) ? "开" : "关") + "。\n"
+                + "若用户明确要求或日志显示服务异常，只输出一个 JSON 对象，不要解释、不要代码块："
+                + "{\"reply\":\"要对用户说的话\",\"action\":\"none|proxy_on|proxy_off|game_on|game_off|restart_service|clear_pause|self_repair\"}。\n"
                 + "只有用户明确要求时才动作，不确定就 none。";
+        if (Prefs.aiLogs(this)) {
+            String logs = core.recentLogs();
+            if (!logs.isEmpty()) base += "\n最近日志（可能包含异常）：\n" + logs;
+        }
+        return base;
     }
 
     private Reply parse(String raw) {
@@ -214,6 +233,18 @@ public class ChatActivity extends Activity {
             if ("proxy_off".equals(action)) return core.setProxyEnabled(false);
             if ("game_on".equals(action)) return core.setGameMode(true);
             if ("game_off".equals(action)) return core.setGameMode(false);
+            if ("restart_service".equals(action)) {
+                if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
+                return core.restartService();
+            }
+            if ("clear_pause".equals(action)) {
+                if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
+                return core.clearProxyPause();
+            }
+            if ("self_repair".equals(action)) {
+                if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
+                return core.selfRepair();
+            }
         } catch (Exception e) {
             return "操作失败：" + e.getMessage();
         }
@@ -252,12 +283,25 @@ public class ChatActivity extends Activity {
         box.addView(label("API Key（只存本机）"));
         box.addView(key);
 
+        CheckBox logs = new CheckBox(this);
+        logs.setText("把运行日志摘要发给管家");
+        logs.setTextColor(col(R.color.text));
+        logs.setChecked(Prefs.aiLogs(this));
+        box.addView(logs);
+        CheckBox repair = new CheckBox(this);
+        repair.setText("允许 AI 自修复（重启服务 / 清暂停）");
+        repair.setTextColor(col(R.color.text));
+        repair.setChecked(Prefs.aiSelfRepair(this));
+        box.addView(repair);
+
         new AlertDialog.Builder(this)
                 .setTitle("模型设置")
                 .setView(box)
                 .setPositiveButton("保存", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface dialog, int which) {
                         ai.save(base.getText().toString(), model.getText().toString(), key.getText().toString());
+                        Prefs.setAiLogs(ChatActivity.this, logs.isChecked());
+                        Prefs.setAiSelfRepair(ChatActivity.this, repair.isChecked());
                         refreshModelLabel();
                         Toast.makeText(ChatActivity.this, "已保存", Toast.LENGTH_SHORT).show();
                     }
