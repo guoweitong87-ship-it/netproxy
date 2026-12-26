@@ -80,6 +80,21 @@
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="按 WiFi / 蜂窝、夜间时段、低电量自动切换代理或游戏模式" style="@style/RowHint" />
             </LinearLayout>
 
+            <LinearLayout android:id="@+id/rowNodes" style="@style/RowBox">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="节点面板" style="@style/RowTitle" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="查看 Auto 组节点与延迟，点选切换 Speed / Proxy" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowBackup" style="@style/RowBox">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="导出设置" style="@style/RowTitle" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="规则、定时、AI 记忆与开关导出到 netproxy-settings.json" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowRestore" style="@style/RowBox">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="导入设置" style="@style/RowTitle" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="从 netproxy-settings.json 读回设置" style="@style/RowHint" />
+            </LinearLayout>
+
             <LinearLayout android:id="@+id/rowDirect" style="@style/RowBox">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="分应用直连" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="把指定包名加入或移出直连规则" style="@style/RowHint" />

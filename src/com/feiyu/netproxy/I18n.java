@@ -352,6 +352,20 @@ final class I18n {
         EN.put("先勾选要添加的应用", "Tick the apps to add first");
         EN.put("已加入 ", "Added ");
         EN.put(" 项", " items");
+        EN.put("节点面板", "Nodes");
+        EN.put("查看 Auto 组节点与延迟，点选切换 Speed / Proxy", "View Auto nodes and latency; tap to set Speed / Proxy");
+        EN.put("导出设置", "Export settings");
+        EN.put("规则、定时、AI 记忆与开关导出到 netproxy-settings.json", "Export rules, schedules, AI memory and switches to netproxy-settings.json");
+        EN.put("导入设置", "Import settings");
+        EN.put("从 netproxy-settings.json 读回设置", "Restore settings from netproxy-settings.json");
+        EN.put("会从 netproxy-settings.json 读回规则、定时、AI 记忆与开关，继续吗？",
+                "This restores rules, schedules, AI memory and switches from netproxy-settings.json. Continue?");
+        EN.put("读取节点列表…", "Loading nodes…");
+        EN.put("读不到节点列表（NetProxy 未运行或 API 不可用）", "Cannot read nodes (NetProxy not running or API unavailable)");
+        EN.put("当前 Speed=", "Current Speed=");
+        EN.put("切换节点", "Switching node");
+        EN.put("切换失败：", "Switch failed: ");
+        EN.put("设置已导入", "Settings imported");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

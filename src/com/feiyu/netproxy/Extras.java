@@ -484,4 +484,58 @@ final class Extras {
     static void clearSchedules(Context c) {
         p(c).edit().remove("schedules").commit();
     }
+
+    // ---------- 14. 设置导出 / 导入 ----------
+    static String exportSettings(Context c) {
+        try {
+            JSONObject o = new JSONObject();
+            o.put("type", "FeiyuNetProxySettings");
+            o.put("version", 1);
+            o.put("rulesText", rulesText(c));
+            o.put("schedules", schedules(c));
+            o.put("aiMemory", aiMemory(c));
+            o.put("devMode", devMode(c));
+            o.put("updateRepo", p(c).getString("updateRepo", ""));
+            o.put("autoDetect", Prefs.autoDetect(c));
+            o.put("autoNode", Prefs.autoNode(c));
+            o.put("logging", Prefs.logging(c));
+            o.put("aiLogs", Prefs.aiLogs(c));
+            o.put("aiSelfRepair", Prefs.aiSelfRepair(c));
+            File dir = new File("/sdcard/Download/DSH-Go");
+            if (!dir.exists()) dir.mkdirs();
+            File f = new File(dir, "netproxy-settings.json");
+            FileOutputStream out = new FileOutputStream(f);
+            out.write(o.toString(2).getBytes(StandardCharsets.UTF_8));
+            out.close();
+            return "设置已导出到 " + f.getAbsolutePath();
+        } catch (Exception e) {
+            return "导出失败：" + e.getMessage();
+        }
+    }
+
+    static String importSettings(Context c) {
+        try {
+            File f = new File("/sdcard/Download/DSH-Go/netproxy-settings.json");
+            if (!f.exists()) return "没找到 " + f.getAbsolutePath();
+            StringBuilder sb = new StringBuilder();
+            BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(f), StandardCharsets.UTF_8));
+            String line;
+            while ((line = r.readLine()) != null) sb.append(line).append('\n');
+            r.close();
+            JSONObject o = new JSONObject(sb.toString());
+            if (o.has("rulesText")) saveRules(c, o.optString("rulesText"));
+            if (o.has("schedules")) setSchedules(c, o.optString("schedules", "[]"));
+            if (o.has("aiMemory")) setAiMemory(c, o.optString("aiMemory", ""));
+            setDevMode(c, o.optBoolean("devMode", false));
+            p(c).edit().putString("updateRepo", o.optString("updateRepo", "")).commit();
+            if (o.has("autoDetect")) Prefs.setAutoDetect(c, o.optBoolean("autoDetect", true));
+            if (o.has("autoNode")) Prefs.setAutoNode(c, o.optBoolean("autoNode", true));
+            if (o.has("logging")) Prefs.setLogging(c, o.optBoolean("logging", true));
+            if (o.has("aiLogs")) Prefs.setAiLogs(c, o.optBoolean("aiLogs", true));
+            if (o.has("aiSelfRepair")) Prefs.setAiSelfRepair(c, o.optBoolean("aiSelfRepair", true));
+            return "设置已导入";
+        } catch (Exception e) {
+            return "导入失败：" + e.getMessage();
+        }
+    }
 }

@@ -296,6 +296,58 @@ public final class NetProxyCore {
     }
 
     /** 读 Auto 组里各节点的最近测速延迟，供延迟历史记录。 */
+    /** Auto 组的节点列表（tag + 最近测速延迟），供节点面板使用。 */
+    public JSONArray autoNodes() {
+        JSONArray out = new JSONArray();
+        try {
+            loadKeys();
+            JSONObject gd = groups();
+            JSONArray gs = gd.optJSONArray("groups");
+            if (gs == null) return out;
+            for (int i = 0; i < gs.length(); i++) {
+                JSONObject g = gs.optJSONObject(i);
+                if (g == null || !"Auto".equals(g.optString("tag"))) continue;
+                JSONArray items = g.optJSONArray("items");
+                if (items == null) break;
+                for (int j = 0; j < items.length(); j++) {
+                    JSONObject it = items.optJSONObject(j);
+                    if (it == null || !"vless".equals(it.optString("type"))) continue;
+                    JSONObject o = new JSONObject();
+                    o.put("tag", it.optString("tag", ""));
+                    o.put("delay", it.optInt("url_test_delay", 0));
+                    out.put(o);
+                }
+                break;
+            }
+        } catch (Exception ignored) {}
+        return out;
+    }
+
+    /** 把 Speed 组切到指定节点。 */
+    public String setSpeedNode(String tag) throws Exception {
+        loadKeys();
+        selectPolicy("Speed", tag);
+        return "Speed 已切到 " + tag;
+    }
+
+    /** 把 Proxy 组切到指定节点。 */
+    public String setProxyNode(String tag) throws Exception {
+        loadKeys();
+        selectPolicy("Proxy", tag);
+        return "Proxy 已切到 " + tag;
+    }
+
+    /** 当前 Proxy / Auto / Speed 的选择，格式 "proxy|auto|speed"。 */
+    public String currentSelection() {
+        try {
+            loadKeys();
+            JSONObject gd = groups();
+            return selected(gd, "Proxy") + "|" + selected(gd, "Auto") + "|" + selected(gd, "Speed");
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
     public JSONObject delays() {
         JSONObject out = new JSONObject();
         try {

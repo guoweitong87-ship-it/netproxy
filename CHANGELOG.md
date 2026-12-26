@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0 — 节点面板与设置备份
+- 更多功能新增「节点面板」：列出 Auto 组节点与实测延迟，点选即切 Speed 节点。
+- 新增「导出设置 / 导入设置」：规则、定时、AI 记忆、开发者模式、更新仓库与各开关导出到 Download/DSH-Go/netproxy-settings.json 并可读回。
+- NetProxyCore 新增 autoNodes、setSpeedNode、setProxyNode、currentSelection。
+
 ## 1.0.6 — 更多功能行箭头
 - 更多功能页所有可点行右侧加统一箭头（ic_chevron），标题撑满行宽，一眼能看出可点。
 

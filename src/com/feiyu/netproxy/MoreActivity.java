@@ -103,6 +103,27 @@ public class MoreActivity extends Activity {
         findViewById(R.id.rowPerms).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showPermsDialog(); }
         });
+        findViewById(R.id.rowNodes).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showNodePanel(); }
+        });
+        findViewById(R.id.rowBackup).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                run("导出设置", new Callable<String>() {
+                    @Override public String call() { return Extras.exportSettings(MoreActivity.this); }
+                });
+            }
+        });
+        findViewById(R.id.rowRestore).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                confirm("导入设置", "会从 netproxy-settings.json 读回规则、定时、AI 记忆与开关，继续吗？", new Runnable() {
+                    @Override public void run() {
+                        MoreActivity.this.run("导入设置", new Callable<String>() {
+                            @Override public String call() { return Extras.importSettings(MoreActivity.this); }
+                        });
+                    }
+                });
+            }
+        });
         txtDevMode = (TextView) findViewById(R.id.txtDevMode);
         rowEditNet = findViewById(R.id.rowEditNet);
         rowEditSing = findViewById(R.id.rowEditSing);
@@ -235,6 +256,61 @@ public class MoreActivity extends Activity {
         });
     }
 
+
+    private void showNodePanel() {
+        showResult(I18n.t(this, "读取节点列表…"));
+        exec.execute(new Runnable() {
+            @Override public void run() {
+                final NetProxyCore core = new NetProxyCore();
+                final org.json.JSONArray nodes = core.autoNodes();
+                final String cur = core.currentSelection();
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        final LinearLayout box = new LinearLayout(MoreActivity.this);
+                        box.setOrientation(LinearLayout.VERTICAL);
+                        String[] sel = (cur == null ? "" : cur).split("\\|", -1);
+                        String curSpeed = sel.length > 2 ? sel[2] : "";
+                        if (nodes.length() == 0) {
+                            showResult(I18n.t(MoreActivity.this, "读不到节点列表（NetProxy 未运行或 API 不可用）"));
+                            return;
+                        }
+                        final android.app.Dialog dlg = FeiyuDialog.withBody(MoreActivity.this, "节点面板",
+                                I18n.t(MoreActivity.this, "当前 Speed=") + (curSpeed.isEmpty() ? "—" : curSpeed), box,
+                                "关闭", new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface d, int w) { }
+                                }, null, null, null);
+                        for (int i = 0; i < nodes.length(); i++) {
+                            final org.json.JSONObject n = nodes.optJSONObject(i);
+                            if (n == null) continue;
+                            final String tag = n.optString("tag", "");
+                            int delay = n.optInt("delay", 0);
+                            TextView row = new TextView(MoreActivity.this);
+                            row.setText((tag.equals(curSpeed) ? "● " : "  ") + tag + "   " + (delay > 0 ? delay + "ms" : "—"));
+                            row.setTextColor(android.graphics.Color.parseColor(tag.equals(curSpeed) ? "#76EEFF" : "#F3F8FD"));
+                            row.setTextSize(13);
+                            row.setBackgroundResource(R.drawable.bg_row);
+                            row.setPadding(dp(12), dp(10), dp(12), dp(10));
+                            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                            lp.topMargin = dp(6);
+                            row.setOnClickListener(new View.OnClickListener() {
+                                @Override public void onClick(View v) {
+                                    dlg.dismiss();
+                                    MoreActivity.this.run("切换节点", new Callable<String>() {
+                                        @Override public String call() {
+                                            try { return core.setSpeedNode(tag); }
+                                            catch (Exception e) { return "切换失败：" + e.getMessage(); }
+                                        }
+                                    });
+                                }
+                            });
+                            box.addView(row, lp);
+                        }
+                    }
+                });
+            }
+        });
+    }
 
     private void showPermsDialog() {
         final TextView body = new TextView(this);
