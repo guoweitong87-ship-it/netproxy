@@ -47,6 +47,13 @@
 
 **未验证项**：不同厂商 ROM 的后台保活、临时 root、所有 NetProxy 版本的 API schema，均未逐机测试。遇到问题请附「最近输出」、Android 版本和 root 管理器型号。
 
+
+## 代理配置修复经验
+
+除 App 本身的功能外，项目前期的 NetProxy 实际排障与定点修复包括：IPv6 泄漏接管与 IPv6 自动测速组、DNS 劫持/DoH、Google Play 与 Google 服务分流、Auto 组里的 block 与到期/伪节点、管理 API 密钥热重载、`auto_start`、eBPF 预检、临时 root 下的守护启动、API 端口与节点质量、OEM 前台识别。
+
+App 内的「一键自修复」做的是安全动作：清除暂停标志、重启 NetProxy 核心、清理游戏暂停并拉起守护。IPv6、DNS、分流规则、Auto 组和节点列表这类配置层修复按具体日志定点处理，不在 APK 里自动改配置，以免破坏现有代理配置。
+
 ## 安全与密钥
 
 - APK 不内置 NetProxy 密钥，也不内置 AI Key。

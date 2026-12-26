@@ -1,5 +1,8 @@
 # Changelog
 
+## 5.4.1 — documentation
+- Add a section on prior NetProxy configuration repair work and clarify that one-click self-repair only performs safe runtime actions; config-layer fixes remain targeted.
+
 ## 5.4 — persistent AI chat
 - Save the last 80 user/assistant messages to app-private `files/ai_chat.json`; restore them when the butler screen opens.
 - Only the most recent 12 messages are sent to the model as context; each message is clipped to 8000 characters.
