@@ -82,7 +82,7 @@ final class LogPage {
         logSwitch = (Switch) findViewById(R.id.logSwitch);
         source = (RadioGroup) findViewById(R.id.logSource);
         logSwitch.setThumbTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.accent, getTheme())));
-        logSwitch.setTrackTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#263650")));
+        logSwitch.setTrackTintList(android.content.res.ColorStateList.valueOf(ThemeManager.color(host, R.color.stroke)));
         loggingOn = Prefs.logging(host);
         settingSwitch = true;
         logSwitch.setChecked(loggingOn);

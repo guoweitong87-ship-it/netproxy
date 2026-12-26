@@ -36,6 +36,10 @@ final class FeiyuDialog {
         return Color.parseColor(hex);
     }
 
+    private static int color(Context c, int resId) {
+        return c.getResources().getColor(resId, c.getTheme());
+    }
+
     static Dialog confirm(final Activity a, String title, String message, String okText, final Runnable onOk) {
         return build(a, title, message, null, okText, new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface d, int w) { onOk.run(); }
@@ -87,8 +91,8 @@ final class FeiyuDialog {
         EditText et = new EditText(a);
         et.setText(text == null ? "" : text);
         if (hint != null) et.setHint(hint);
-        et.setTextColor(color("#F3F8FD"));
-        et.setHintTextColor(color("#8BA1B7"));
+        et.setTextColor(color(a, R.color.text));
+        et.setHintTextColor(color(a, R.color.muted));
         et.setTextSize(13);
         et.setBackgroundResource(R.drawable.bg_input);
         int p = dp(a, 12);
@@ -101,11 +105,11 @@ final class FeiyuDialog {
         return et;
     }
 
-    private static TextView label(Context c, String text, int sp, String hex, boolean medium) {
+    private static TextView label(Context c, String text, int sp, int colorValue, boolean medium) {
         TextView tv = new TextView(c);
         tv.setText(text);
         tv.setTextSize(sp);
-        tv.setTextColor(color(hex));
+        tv.setTextColor(colorValue);
         if (medium) tv.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
         tv.setLineSpacing(dp(c, 2), 1f);
         return tv;
@@ -116,7 +120,7 @@ final class FeiyuDialog {
         b.setText(text);
         b.setAllCaps(false);
         b.setTextSize(13);
-        b.setTextColor(primary ? color("#031015") : color("#E8F6FF"));
+        b.setTextColor(color(c, primary ? R.color.buttonText : R.color.text));
         b.setBackgroundResource(primary ? R.drawable.bg_button_primary : R.drawable.bg_button_secondary);
         b.setMinHeight(dp(c, 42));
         b.setMinimumHeight(dp(c, 42));
@@ -146,18 +150,18 @@ final class FeiyuDialog {
         View dot = new View(a);
         GradientDrawable dotBg = new GradientDrawable();
         dotBg.setShape(GradientDrawable.OVAL);
-        dotBg.setColor(color("#6FE8FF"));
+        dotBg.setColor(ThemeManager.accent(a));
         dot.setBackground(dotBg);
         LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams(dp(a, 8), dp(a, 8));
         dotLp.rightMargin = dp(a, 8);
         titleRow.addView(dot, dotLp);
-        titleRow.addView(label(a, title, 17, "#EFF6FC", true));
+        titleRow.addView(label(a, title, 17, color(a, R.color.text), true));
         root.addView(titleRow);
 
         LinearLayout content = new LinearLayout(a);
         content.setOrientation(LinearLayout.VERTICAL);
         if (message != null && !message.isEmpty()) {
-            TextView msg = label(a, message, 13, "#9FB4C8", false);
+            TextView msg = label(a, message, 13, color(a, R.color.muted), false);
             msg.setPadding(0, dp(a, 10), 0, 0);
             content.addView(msg);
         }

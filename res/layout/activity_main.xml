@@ -31,7 +31,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="ABYSS / NETPROXY"
-                android:textColor="@color/accent"
+                android:textColor="?attr/accentColor"
                 android:textSize="10sp"
                 android:letterSpacing="0.22"
                 android:fontFamily="monospace" />
@@ -110,8 +110,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="NETPROXY · CONTROL"
-                    android:textColor="@color/accent"
+                    android:text="DAFEIYU · NETPROXY"
+                    android:textColor="?attr/accentColor"
                     android:textSize="10sp"
                     android:letterSpacing="0.18"
                     android:fontFamily="monospace" />
@@ -136,7 +136,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="深海巡航 · 游戏模式 · 自动选路"
+                    android:text="大肥鱼 × 鲸鱼娘 · 深海巡航 · 自动选路"
                     android:textColor="@color/muted"
                     android:textSize="12sp"
                     android:letterSpacing="0.04" />
@@ -164,7 +164,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="9dp"
-                    android:text="鲸鱼娘 · 溟月   ·   点击看形象署名"
+                    android:text="大肥鱼 × 鲸鱼娘 · 溟月   ·   点击看署名"
                     android:textColor="@color/muted"
                     android:textSize="10sp" />
             </LinearLayout>
@@ -422,7 +422,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:gravity="center"
-            android:text="本地控制 · 不上传数据 · 鲸鱼娘署名"
+            android:text="大肥鱼 × 鲸鱼娘 · 本地控制 · 不上传数据"
             android:textColor="@color/muted"
             android:textSize="11sp"
             android:letterSpacing="0.03"

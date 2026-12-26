@@ -54,7 +54,7 @@ final class NodePanel {
                             int delay = n.optInt("delay", 0);
                             TextView row = new TextView(a);
                             row.setText((tag.equals(curSpeed) ? "● " : "  ") + tag + "   " + (delay > 0 ? delay + "ms" : "—"));
-                            row.setTextColor(Color.parseColor(tag.equals(curSpeed) ? "#76EEFF" : "#F3F8FD"));
+                            row.setTextColor(ThemeManager.color(a, tag.equals(curSpeed) ? R.color.accent : R.color.text));
                             row.setTextSize(13);
                             row.setBackgroundResource(R.drawable.bg_row);
                             row.setPadding(pad, dp(a, 10), pad, dp(a, 10));
@@ -80,7 +80,7 @@ final class NodePanel {
         opts.setOrientation(LinearLayout.VERTICAL);
         TextView t1 = new TextView(a);
         t1.setText(I18n.t(a, "设为 Speed 节点"));
-        t1.setTextColor(Color.parseColor("#76EEFF"));
+        t1.setTextColor(ThemeManager.accent(a));
         t1.setTextSize(14);
         t1.setBackgroundResource(R.drawable.bg_row);
         int pad = dp(a, 12);
@@ -90,7 +90,7 @@ final class NodePanel {
         lp.topMargin = dp(a, 8);
         TextView t2 = new TextView(a);
         t2.setText(I18n.t(a, "设为 Proxy 节点"));
-        t2.setTextColor(Color.parseColor("#F3F8FD"));
+        t2.setTextColor(ThemeManager.color(a, R.color.text));
         t2.setTextSize(14);
         t2.setBackgroundResource(R.drawable.bg_row);
         t2.setPadding(pad, pad, pad, pad);

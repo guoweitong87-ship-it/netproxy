@@ -8,6 +8,7 @@
     <item name="android:windowLightStatusBar">false</item>
     <item name="android:windowActionModeOverlay">true</item>
     <item name="android:alertDialogTheme">@android:style/Theme.Material.Dialog</item>
+    <item name="accentColor">@color/accent</item>
   </style>
 
   <style name="Overline" parent="">
@@ -113,4 +114,8 @@
     <item name="android:background">@drawable/bg_tile</item>
     <item name="android:padding">12dp</item>
   </style>
+  <style name="ThemeAccent_Cyan" parent=""><item name="accentColor">@color/accentCyan</item></style>
+  <style name="ThemeAccent_Purple" parent=""><item name="accentColor">@color/accentPurple</item></style>
+  <style name="ThemeAccent_Pink" parent=""><item name="accentColor">@color/accentPink</item></style>
+  <style name="ThemeAccent_Green" parent=""><item name="accentColor">@color/accentGreen</item></style>
 </resources>

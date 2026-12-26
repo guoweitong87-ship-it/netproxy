@@ -1,20 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="bg">#05070A</color>
-  <color name="surface">#0B1016</color>
-  <color name="surface2">#080C11</color>
-  <color name="stroke">#1C2733</color>
-  <color name="text">#F2F6FA</color>
-  <color name="muted">#7F8C9B</color>
-  <color name="accent">#00E5FF</color>
-  <color name="accent2">#7B7CFF</color>
-  <color name="accentDark">#042E36</color>
-  <color name="buttonText">#041015</color>
-  <color name="danger">#FF4D6D</color>
-  <color name="dangerText">#FFD5DD</color>
-  <color name="good">#3DF5A8</color>
-  <color name="warn">#FFC857</color>
+  <!-- 白天模式 -->
+  <color name="bg">#EEF3F8</color>
+  <color name="surface">#FFFFFF</color>
+  <color name="surface2">#E7EEF6</color>
+  <color name="stroke">#C9D6E3</color>
+  <color name="text">#0E1720</color>
+  <color name="muted">#566779</color>
+  <color name="accent">#0088CC</color>
+  <color name="accent2">#5B5BF5</color>
+  <color name="accentDark">#D2F1FA</color>
+  <color name="buttonText">#FFFFFF</color>
+  <color name="danger">#D02B45</color>
+  <color name="dangerText">#7A1424</color>
+  <color name="good">#0E9F6E</color>
+  <color name="warn">#B26A00</color>
   <color name="white">#FFFFFF</color>
-  <color name="tile">#0B1219</color>
-  <color name="tileStroke">#243442</color>
+  <color name="tile">#FFFFFF</color>
+  <color name="tileStroke">#C9D6E3</color>
+
+  <color name="accentCyan">#0088CC</color>
+  <color name="accentPurple">#6D4AE0</color>
+  <color name="accentPink">#D6337A</color>
+  <color name="accentGreen">#0E9F6E</color>
+
+  <color name="pageTop">#EAF2F9</color>
+  <color name="pageMid">#F1F6FB</color>
+  <color name="pageEnd">#F8FBFE</color>
+  <color name="pageGlow">#2200A6E0</color>
+  <color name="pageGlowMid">#0A00A6E0</color>
+
+  <color name="cardStart">#FFFFFF</color>
+  <color name="cardCenter">#F9FCFF</color>
+  <color name="cardEnd">#EEF4FA</color>
+  <color name="cardTop1">#990088CC</color>
+  <color name="cardTop2">#220088CC</color>
+  <color name="cardStroke">#CCD9E5</color>
+
+  <color name="rowSolid">#FFFFFF</color>
+  <color name="rowStroke">#D3DFEA</color>
+  <color name="inputSolid">#F3F7FB</color>
+  <color name="btnSecSolid">#FFFFFF</color>
+  <color name="btnSecStroke">#C4D3E1</color>
+  <color name="btnDangerSolid">#FFECEF</color>
+  <color name="btnDangerStroke">#E7A8B4</color>
+  <color name="dialogStart">#FFFFFF</color>
+  <color name="dialogCenter">#F5FAFF</color>
+  <color name="dialogEnd">#EAF1F8</color>
+  <color name="dialogStroke">#C9D8E6</color>
+  <color name="headerStart">#F7FBFF</color>
+  <color name="headerEnd">#E9F1F8</color>
+  <color name="chipSolid">#E9F2FA</color>
+  <color name="chipStroke">#B9CCDD</color>
+  <color name="circleSolid">#E8F1F9</color>
+  <color name="circleStroke">#B9CCDD</color>
+  <color name="heroStart">#CFE8FA</color>
+  <color name="heroCenter">#E1F0FB</color>
+  <color name="heroEnd">#F0F8FE</color>
+  <color name="heroStroke">#9CC4DD</color>
+  <color name="fadeStart">#E6F4FA</color>
+  <color name="fadeCenter">#99F4FA</color>
+  <color name="fadeEnd">#00F4FA</color>
+  <color name="listDivider">#D5E1EC</color>
+  <color name="listPressed">#E2EEF8</color>
 </resources>

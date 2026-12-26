@@ -492,8 +492,22 @@ final class I18n {
         EN.put("节点选择", "Nodes");
         EN.put("首页", "Home");
         EN.put("更多", "More");
-        EN.put("管家", "Butler");
+        EN.put("大肥鱼", "Dafeiyu");
         EN.put("日志", "Logs");
+        EN.put("外观与主题", "Appearance & theme");
+        EN.put("日夜模式与主题色", "Light/dark mode and accent colour");
+        EN.put("显示模式", "Display mode");
+        EN.put("跟随系统", "Follow system");
+        EN.put("白天", "Light");
+        EN.put("夜间", "Dark");
+        EN.put("主题色", "Accent colour");
+        EN.put("青", "Cyan");
+        EN.put("紫", "Purple");
+        EN.put("粉", "Pink");
+        EN.put("绿", "Green");
+        EN.put("大肥鱼 · 管家", "Dafeiyu · Butler");
+        EN.put("大肥鱼在线。点右上角「设置」接入模型后，就能直接使唤我。",
+                "Dafeiyu online. Tap Settings at the top right to connect a model, then just ask.");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

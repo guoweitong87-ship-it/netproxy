@@ -121,6 +121,9 @@ final class MorePage {
         findViewById(R.id.rowKernel).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showKernelDialog(); }
         });
+        findViewById(R.id.rowTheme).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showThemeDialog(); }
+        });
         findViewById(R.id.rowPerms).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showPermsDialog(); }
         });
@@ -194,7 +197,7 @@ final class MorePage {
         int[] ids = new int[] {
             R.id.rowRules, R.id.rowDirect, R.id.rowDelays, R.id.rowRollback,
             R.id.rowDiffNet, R.id.rowDiffSing, R.id.rowExport, R.id.rowImport,
-            R.id.rowCache, R.id.rowVersion, R.id.rowUpdate, R.id.rowPerms, R.id.rowKernel,
+            R.id.rowCache, R.id.rowVersion, R.id.rowUpdate, R.id.rowPerms, R.id.rowKernel, R.id.rowTheme,
             R.id.rowDevMode, R.id.rowEditNet, R.id.rowEditSing, R.id.rowDevRules,
             R.id.rowDevSchedules, R.id.rowDevDelays
         };
@@ -286,7 +289,7 @@ final class MorePage {
     private void showKernelDialog() {
         final TextView body = new TextView(host);
         body.setText(I18n.t(host, "正在检查内核版本…"));
-        body.setTextColor(android.graphics.Color.parseColor("#F3F8FD"));
+        body.setTextColor(ThemeManager.color(host, R.color.text));
         body.setTextSize(13);
         body.setLineSpacing(dp(3), 1f);
         body.setPadding(0, dp(6), 0, 0);
@@ -313,6 +316,65 @@ final class MorePage {
         });
     }
 
+    private void showThemeDialog() {
+        LinearLayout box = new LinearLayout(host);
+        box.setOrientation(LinearLayout.VERTICAL);
+        TextView modeLabel = new TextView(host);
+        modeLabel.setText(I18n.t(host, "显示模式"));
+        modeLabel.setTextSize(12);
+        modeLabel.setTextColor(ThemeManager.color(host, R.color.muted));
+        box.addView(modeLabel);
+        String[] modeKeys = new String[] { "auto", "light", "dark" };
+        String[] modeNames = new String[] { "跟随系统", "白天", "夜间" };
+        String curMode = ThemeManager.mode(host);
+        for (int i = 0; i < modeKeys.length; i++) {
+            final String key = modeKeys[i];
+            TextView row = themeRow((curMode.equals(key) ? "● " : "○ ") + I18n.t(host, modeNames[i]), curMode.equals(key));
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    ThemeManager.setMode(host, key);
+                    host.recreate();
+                }
+            });
+            box.addView(row);
+        }
+        TextView accentLabel = new TextView(host);
+        accentLabel.setText(I18n.t(host, "主题色"));
+        accentLabel.setTextSize(12);
+        accentLabel.setTextColor(ThemeManager.color(host, R.color.muted));
+        accentLabel.setPadding(0, dp(12), 0, 0);
+        box.addView(accentLabel);
+        String[] accKeys = new String[] { "cyan", "purple", "pink", "green" };
+        String[] accNames = new String[] { "青", "紫", "粉", "绿" };
+        String curAcc = ThemeManager.accentKey(host);
+        for (int i = 0; i < accKeys.length; i++) {
+            final String key = accKeys[i];
+            TextView row = themeRow((curAcc.equals(key) ? "● " : "○ ") + I18n.t(host, accNames[i]), curAcc.equals(key));
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    ThemeManager.setAccent(host, key);
+                    host.recreate();
+                }
+            });
+            box.addView(row);
+        }
+        FeiyuDialog.infoWithBody(host, "外观与主题", box);
+    }
+
+    private TextView themeRow(String text, boolean selected) {
+        TextView row = new TextView(host);
+        row.setText(text);
+        row.setTextSize(14);
+        row.setTextColor(selected ? ThemeManager.accent(host) : ThemeManager.color(host, R.color.text));
+        row.setBackgroundResource(R.drawable.bg_row);
+        row.setPadding(dp(12), dp(11), dp(12), dp(11));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(6);
+        row.setLayoutParams(lp);
+        return row;
+    }
+
     private void showPermsDialog() {
         LinearLayout box = new LinearLayout(host);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -320,7 +382,7 @@ final class MorePage {
         box.setPadding(0, pad, 0, 0);
         TextView body = new TextView(host);
         body.setText(I18n.tr(host, Perms.status(host)));
-        body.setTextColor(android.graphics.Color.parseColor("#F3F8FD"));
+        body.setTextColor(ThemeManager.color(host, R.color.text));
         body.setTextSize(13);
         body.setLineSpacing(dp(3), 1f);
         box.addView(body);
@@ -328,7 +390,7 @@ final class MorePage {
         final boolean notifOk = Perms.notifGranted(host);
         TextView row1 = new TextView(host);
         row1.setText(notifOk ? I18n.t(host, "通知权限已授权") : I18n.t(host, "请求通知权限"));
-        row1.setTextColor(android.graphics.Color.parseColor(notifOk ? "#8BA1B7" : "#76EEFF"));
+        row1.setTextColor(ThemeManager.color(host, notifOk ? R.color.muted : R.color.accent));
         row1.setTextSize(13);
         row1.setBackgroundResource(R.drawable.bg_row);
         row1.setPadding(dp(12), dp(11), dp(12), dp(11));
@@ -345,7 +407,7 @@ final class MorePage {
         final boolean rootOk = Perms.rootGranted();
         TextView row2 = new TextView(host);
         row2.setText(rootOk ? I18n.t(host, "root 已授权") : I18n.t(host, "请求 root 授权"));
-        row2.setTextColor(android.graphics.Color.parseColor(rootOk ? "#8BA1B7" : "#76EEFF"));
+        row2.setTextColor(ThemeManager.color(host, rootOk ? R.color.muted : R.color.accent));
         row2.setTextSize(13);
         row2.setBackgroundResource(R.drawable.bg_row);
         row2.setPadding(dp(12), dp(11), dp(12), dp(11));
@@ -392,14 +454,22 @@ final class MorePage {
             versionHint.setText(sn.isEmpty()
                     ? (en ? "Script v" + (sv.isEmpty() ? "unknown" : sv) : "后台脚本 v" + (sv.isEmpty() ? "未知" : sv))
                     : I18n.tr(host, sn));
-            versionHint.setTextColor(android.graphics.Color.parseColor(sn.isEmpty() ? "#8BA1B7" : "#FFC66D"));
+            versionHint.setTextColor(ThemeManager.color(host, sn.isEmpty() ? R.color.muted : R.color.warn));
+            android.widget.TextView th = findViewById(R.id.txtThemeHint);
+            if (th != null) {
+                String md = ThemeManager.mode(host);
+                String modeName = "auto".equals(md) ? I18n.t(host, "跟随系统") : ("light".equals(md) ? I18n.t(host, "白天") : I18n.t(host, "夜间"));
+                String ak = ThemeManager.accentKey(host);
+                String accentName = "purple".equals(ak) ? I18n.t(host, "紫") : ("pink".equals(ak) ? I18n.t(host, "粉") : ("green".equals(ak) ? I18n.t(host, "绿") : I18n.t(host, "青")));
+                th.setText(modeName + " · " + accentName);
+            }
             android.widget.TextView kh = findViewById(R.id.txtKernelHint);
             if (kh != null) {
                 String kn = Extras.kernelNotice(host);
                 kh.setText(kn.isEmpty()
                         ? I18n.t(host, "检查 NetProxy 内核是否有新版本")
                         : I18n.tr(host, kn));
-                kh.setTextColor(android.graphics.Color.parseColor(kn.isEmpty() ? "#8BA1B7" : "#FFC66D"));
+                kh.setTextColor(ThemeManager.color(host, kn.isEmpty() ? R.color.muted : R.color.warn));
             }
             String repo = Extras.p(host).getString("updateRepo", "");
             updateHint.setText(repo.isEmpty()
@@ -447,8 +517,8 @@ final class MorePage {
 
     private EditText styledInput(String text, String hint) {
         EditText et = new EditText(host);
-        et.setTextColor(Color.parseColor("#F3F8FD"));
-        et.setHintTextColor(Color.parseColor("#8BA1B7"));
+        et.setTextColor(ThemeManager.color(host, R.color.text));
+        et.setHintTextColor(ThemeManager.color(host, R.color.muted));
         et.setTextSize(13);
         et.setBackgroundResource(R.drawable.bg_input);
         int pad = dp(12);
@@ -465,7 +535,7 @@ final class MorePage {
         box.setPadding(pad, dp(6), pad, dp(4));
         TextView hint = new TextView(host);
         hint.setText(I18n.t(host, "enabled=1 开启；动作 proxy_on / proxy_off / game_on / game_off / 留空"));
-        hint.setTextColor(Color.parseColor("#8BA1B7"));
+        hint.setTextColor(ThemeManager.color(host, R.color.muted));
         hint.setTextSize(12);
         box.addView(hint);
         final EditText et = styledInput(Extras.rulesText(host), "enabled=1\nwifi=proxy_on\ncell=none");
@@ -503,7 +573,7 @@ final class MorePage {
         TextView hint = new TextView(host);
         String cur = Extras.directApps(host);
         hint.setText("当前直连：" + (cur.isEmpty() || "[]".equals(cur) ? "（无）" : cur) + "\n改动会先备份 .bak 再重启 NetProxy");
-        hint.setTextColor(Color.parseColor("#8BA1B7"));
+        hint.setTextColor(ThemeManager.color(host, R.color.muted));
         hint.setTextSize(12);
         box.addView(hint);
         final EditText et = styledInput("", "包名，如 com.example.app");
@@ -539,7 +609,7 @@ final class MorePage {
         box.setPadding(pad, dp(6), pad, dp(4));
         TextView hint = new TextView(host);
         hint.setText(I18n.t(host, "填 GitHub 仓库 owner/repo，从 Releases 取最新版本号"));
-        hint.setTextColor(Color.parseColor("#8BA1B7"));
+        hint.setTextColor(ThemeManager.color(host, R.color.muted));
         hint.setTextSize(12);
         box.addView(hint);
         final EditText et = styledInput(Extras.p(host).getString("updateRepo", ""), "owner/repo");

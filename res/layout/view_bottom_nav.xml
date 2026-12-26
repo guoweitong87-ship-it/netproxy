@@ -52,7 +52,7 @@
         android:focusable="true"
         android:foreground="?android:attr/selectableItemBackground">
         <ImageView android:id="@+id/navChatIcon" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_nav_chat" android:contentDescription="管家" />
-        <TextView android:id="@+id/navChatText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="管家" android:textColor="@color/muted" android:textSize="10sp" />
+        <TextView android:id="@+id/navChatText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="大肥鱼" android:textColor="@color/muted" android:textSize="10sp" />
     </LinearLayout>
 
     <LinearLayout

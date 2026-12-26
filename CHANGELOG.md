@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.0 — 主题系统、日夜模式、大肥鱼
+- 新增 ThemeManager：模式自动/白天/夜间（attachBaseContext 切换 uiMode，资源 values / values-night 两套色板），强调色四选（青/紫/粉/绿，自定义 attr accentColor + ThemeAccent_* overlay）。
+- colors 全部 token 化（page/card/row/input/button/dialog/header/chip/hero 等），drawable 全改引用 token；Java 硬编码色值改走资源/主题色。
+- 「更多功能 → 外观与主题」：显示模式与主题色选择，切后即时 recreate；提示行显示当前模式与色。
+- 大肥鱼元素：首页 hero「DAFEIYU · NETPROXY」「大肥鱼 × 鲸鱼娘」、署名、管家页标题与欢迎语、AI 提示词、底部导航「大肥鱼」。
+
 ## 2.8.0 — 管家页滑不动修复 + Abyss Neon 主题
 - 修 PagerLayout.hasHScroll：之前只要页面里有 HorizontalScrollView 就吞掉整页横滑（所以管家页滑不动），改为只有触点真正落在横向滚动区内才放行。
 - 视觉换到 Abyss Neon：近黑底 #05070A、霓虹青 #00E5FF、紫蓝 #7B7CFF；圆角收紧（卡片 12dp / 行 8dp / 按钮 8dp / 弹窗 16dp），卡片顶部加 2dp 青色渐隐线，overlines 与 RowLabel 改等宽字体、字距加大。

@@ -28,14 +28,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="ABYSS / BUTLER"
-                android:textColor="@color/accent"
+                android:textColor="?attr/accentColor"
                 android:textSize="9sp"
                 android:letterSpacing="0.2"
                 android:fontFamily="monospace" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="鲸鱼娘 · 管家"
+                android:text="大肥鱼 · 管家"
                 android:textColor="@color/text"
                 android:textSize="17sp"
                 android:fontFamily="sans-serif-medium" />
@@ -57,7 +57,7 @@
             android:paddingLeft="12dp"
             android:paddingRight="4dp"
             android:text="设置"
-            android:textColor="@color/accent"
+            android:textColor="?attr/accentColor"
             android:textSize="13sp" />
     </LinearLayout>
 
@@ -95,7 +95,7 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
                 android:text="现在状态"
-                android:textColor="@color/accent"
+                android:textColor="?attr/accentColor"
                 android:textSize="12sp" />
             <TextView
                 android:id="@+id/chipGame"
@@ -108,7 +108,7 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
                 android:text="开游戏模式"
-                android:textColor="@color/accent"
+                android:textColor="?attr/accentColor"
                 android:textSize="12sp" />
             <TextView
                 android:id="@+id/chipProxy"
@@ -121,7 +121,7 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
                 android:text="关代理"
-                android:textColor="@color/accent"
+                android:textColor="?attr/accentColor"
                 android:textSize="12sp" />
             <TextView
                 android:id="@+id/chipOptimize"
@@ -134,7 +134,7 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
                 android:text="一键最优"
-                android:textColor="@color/accent"
+                android:textColor="?attr/accentColor"
                 android:textSize="12sp" />
             <TextView
                 android:id="@+id/chipLogs"
@@ -147,7 +147,7 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
                 android:text="看日志"
-                android:textColor="@color/accent"
+                android:textColor="?attr/accentColor"
                 android:textSize="12sp" />
         </LinearLayout>
     </HorizontalScrollView>
@@ -168,7 +168,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/bg_input"
-            android:hint="对鲸鱼娘说…"
+            android:hint="对大肥鱼说…"
             android:inputType="textMultiLine"
             android:maxLines="4"
             android:minHeight="48dp"

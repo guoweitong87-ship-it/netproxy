@@ -40,7 +40,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="ABYSS / SETTINGS"
-            android:textColor="@color/accent"
+            android:textColor="?attr/accentColor"
             android:textSize="10sp"
             android:letterSpacing="0.22"
             android:fontFamily="monospace" />
@@ -169,6 +169,11 @@
             <LinearLayout android:id="@+id/rowKernel" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="内核版本" style="@style/RowTitle" />
                 <TextView android:id="@+id/txtKernelHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="检查 NetProxy 内核是否有新版本" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowTheme" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="外观与主题" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtThemeHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="日夜模式与主题色" style="@style/RowHint" />
             </LinearLayout>
 
             <LinearLayout android:id="@+id/rowUpdate" style="@style/RowItem">

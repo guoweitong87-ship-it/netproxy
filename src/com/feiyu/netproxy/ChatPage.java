@@ -115,7 +115,7 @@ final class ChatPage {
         I18n.localize(host);
         loadHistory();
         if (history.length() == 0) {
-            addBubble(I18n.t(host, "鲸鱼娘在线。点右上角「设置」接入模型后，就能直接使唤我。"), false);
+            addBubble(I18n.t(host, "大肥鱼在线。点右上角「设置」接入模型后，就能直接使唤我。"), false);
         } else {
             for (int i = 0; i < history.length(); i++) {
                 JSONObject m = history.optJSONObject(i);
@@ -297,7 +297,7 @@ final class ChatPage {
     private String systemPrompt() {
         NetProxyCore.State s = core.readState();
         String service = s.serviceState.isEmpty() ? "未知" : s.serviceState;
-        String base = "你是鲸鱼娘·溟月，鲸鱼代理 App 的管家。性格冷淡、话少、有点害羞，不卖萌，用中文，回答不超过40字。\n"
+        String base = "你是大肥鱼，鲸鱼代理 App 的管家。性格冷淡、话少、有点害羞，不卖萌，用中文，回答不超过40字。\n"
                 + "当前网络状态：服务=" + service + "；暂停=" + (s.paused ? "是" : "否")
                 + "；出口节点=" + (s.proxy.isEmpty() ? "未知" : s.proxy)
                 + "；Auto=" + (s.auto.isEmpty() ? "未知" : s.auto)
@@ -558,7 +558,7 @@ final class ChatPage {
                             for (final String p : preset) {
                                 TextView t = new TextView(host);
                                 t.setText(p);
-                                t.setTextColor(col(R.color.accent));
+                                t.setTextColor(ThemeManager.accent(host));
                                 t.setTextSize(14);
                                 t.setPadding(0, dp(10), 0, dp(2));
                                 t.setOnClickListener(new View.OnClickListener() {
@@ -618,7 +618,7 @@ final class ChatPage {
         box.addView(key);
         TextView pickModel = new TextView(host);
         pickModel.setText("▾ 选择模型（自动获取，也可手动改上面的输入框）");
-        pickModel.setTextColor(col(R.color.accent));
+        pickModel.setTextColor(ThemeManager.accent(host));
         pickModel.setTextSize(12);
         pickModel.setPadding(0, dp(6), 0, dp(2));
         pickModel.setOnClickListener(new View.OnClickListener() {

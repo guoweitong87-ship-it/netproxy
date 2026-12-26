@@ -89,9 +89,14 @@ public class MainActivity extends Activity {
             "sh /data/adb/game-auto.sh lite 2>&1; echo; " +
             "echo '--- 游戏列表 ---'; cat /data/adb/game-mode-games.txt 2>/dev/null";
 
+    @Override protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(ThemeManager.wrap(base));
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ThemeManager.apply(this);
         packDir = new File(getFilesDir(), "pack");
         core = new NetProxyCore();
         setContentView(R.layout.activity_pager);
@@ -130,14 +135,14 @@ public class MainActivity extends Activity {
         editPkg = findViewById(R.id.editPkg);
         listGames = findViewById(R.id.listGames);
 
-        switchGame.setThumbTintList(ColorStateList.valueOf(col(R.color.accent)));
-        switchGame.setTrackTintList(ColorStateList.valueOf(Color.parseColor("#263650")));
-        switchAutoDetect.setThumbTintList(ColorStateList.valueOf(col(R.color.accent)));
-        switchAutoDetect.setTrackTintList(ColorStateList.valueOf(Color.parseColor("#263650")));
-        switchAutoNode.setThumbTintList(ColorStateList.valueOf(col(R.color.accent)));
-        switchAutoNode.setTrackTintList(ColorStateList.valueOf(Color.parseColor("#263650")));
-        switchLog.setThumbTintList(ColorStateList.valueOf(col(R.color.accent)));
-        switchLog.setTrackTintList(ColorStateList.valueOf(Color.parseColor("#263650")));
+        switchGame.setThumbTintList(ColorStateList.valueOf(ThemeManager.accent(MainActivity.this)));
+        switchGame.setTrackTintList(ColorStateList.valueOf(col(R.color.stroke)));
+        switchAutoDetect.setThumbTintList(ColorStateList.valueOf(ThemeManager.accent(MainActivity.this)));
+        switchAutoDetect.setTrackTintList(ColorStateList.valueOf(col(R.color.stroke)));
+        switchAutoNode.setThumbTintList(ColorStateList.valueOf(ThemeManager.accent(MainActivity.this)));
+        switchAutoNode.setTrackTintList(ColorStateList.valueOf(col(R.color.stroke)));
+        switchLog.setThumbTintList(ColorStateList.valueOf(ThemeManager.accent(MainActivity.this)));
+        switchLog.setTrackTintList(ColorStateList.valueOf(col(R.color.stroke)));
         switchAutoDetect.setChecked(Prefs.autoDetect(this));
         switchAutoNode.setChecked(Prefs.autoNode(this));
         switchLog.setChecked(Prefs.logging(this));
@@ -263,7 +268,7 @@ public class MainActivity extends Activity {
         maybeCheckKernel();
         try {
             String v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-            txtCredit.setText("本地控制 · 不上传数据 · 鲸鱼娘署名 · v" + v);
+            txtCredit.setText("大肥鱼 × 鲸鱼娘 · 本地控制 · 不上传数据 · v" + v);
         } catch (Exception ignored) {}
         I18n.localize(this);
         morePage = new MorePage(this, moreRoot);
@@ -321,7 +326,7 @@ public class MainActivity extends Activity {
             "12. 守护掉线会发通知并尝试自动拉起；状态读不到时到「更多功能 → 状态缓存」看上次成功状态与时间。",
             "13. 「更多功能 → 内核版本」可检查 NetProxy 内核有没有新版；启动时每 12 小时自动查一次，有新版会在首页横幅提示并发通知。"
         };
-        int accent = col(R.color.accent);
+        int accent = ThemeManager.accent(MainActivity.this);
         int muted = col(R.color.muted);
         // 折叠：默认只显示前 2 条，点「展开全部」看其余
         final boolean[] expanded = new boolean[] { false };
@@ -563,7 +568,7 @@ public class MainActivity extends Activity {
             tabs[i] = tab;
             filterRow.addView(tab, lp);
         }
-        tabs[0].setTextColor(col(R.color.accent));
+        tabs[0].setTextColor(ThemeManager.accent(MainActivity.this));
         tabs[1].setTextColor(col(R.color.muted));
         search.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s2, int st, int c, int a) {}
@@ -833,7 +838,7 @@ public class MainActivity extends Activity {
         else txtForeground.setText(join(fg, " · "));
 
         txtGameState.setText(active ? "已开启 · 节点已固定" : (isPaused ? "代理已手动暂停" : "已关闭 · 跟随 Auto"));
-        txtGameState.setTextColor(active ? col(R.color.accent) : col(R.color.muted));
+        txtGameState.setTextColor(active ? ThemeManager.accent(MainActivity.this) : col(R.color.muted));
 
         String mood;
         if (!"running".equals(daemon)) {

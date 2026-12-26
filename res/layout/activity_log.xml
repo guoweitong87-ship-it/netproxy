@@ -26,7 +26,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="ABYSS / LOGS"
-                android:textColor="@color/accent"
+                android:textColor="?attr/accentColor"
                 android:textSize="9sp"
                 android:letterSpacing="0.2"
                 android:fontFamily="monospace" />
@@ -75,9 +75,9 @@
         android:paddingLeft="18dp"
         android:paddingRight="18dp"
         android:paddingTop="10dp">
-        <RadioButton android:id="@+id/radioGame" android:layout_width="wrap_content" android:layout_height="wrap_content" android:buttonTint="@color/accent" android:text="游戏模式" android:textColor="@color/text" android:textSize="13sp" />
-        <RadioButton android:id="@+id/radioGuard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="18dp" android:buttonTint="@color/accent" android:text="代理守护" android:textColor="@color/text" android:textSize="13sp" />
-        <RadioButton android:id="@+id/radioApp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="18dp" android:buttonTint="@color/accent" android:text="应用记录" android:textColor="@color/text" android:textSize="13sp" />
+        <RadioButton android:id="@+id/radioGame" android:layout_width="wrap_content" android:layout_height="wrap_content" android:buttonTint="?attr/accentColor" android:text="游戏模式" android:textColor="@color/text" android:textSize="13sp" />
+        <RadioButton android:id="@+id/radioGuard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="18dp" android:buttonTint="?attr/accentColor" android:text="代理守护" android:textColor="@color/text" android:textSize="13sp" />
+        <RadioButton android:id="@+id/radioApp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="18dp" android:buttonTint="?attr/accentColor" android:text="应用记录" android:textColor="@color/text" android:textSize="13sp" />
     </RadioGroup>
 
     <EditText
@@ -108,7 +108,7 @@
             android:id="@+id/checkErrors"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:buttonTint="@color/accent"
+            android:buttonTint="?attr/accentColor"
             android:text="只看异常"
             android:textColor="@color/muted"
             android:textSize="12sp" />
