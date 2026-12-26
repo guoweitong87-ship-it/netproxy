@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="bg">#040A12</color>
-  <color name="surface">#0A1522</color>
-  <color name="surface2">#07111C</color>
-  <color name="stroke">#1A2E43</color>
-  <color name="text">#EFF6FC</color>
-  <color name="muted">#8398AD</color>
-  <color name="accent">#6FE8FF</color>
-  <color name="accent2">#7C7BFF</color>
-  <color name="accentDark">#07303A</color>
-  <color name="buttonText">#041318</color>
-  <color name="danger">#FF7A93</color>
-  <color name="dangerText">#FFD1DA</color>
-  <color name="good">#57E3A6</color>
-  <color name="warn">#FFC66D</color>
+  <color name="bg">#05070A</color>
+  <color name="surface">#0B1016</color>
+  <color name="surface2">#080C11</color>
+  <color name="stroke">#1C2733</color>
+  <color name="text">#F2F6FA</color>
+  <color name="muted">#7F8C9B</color>
+  <color name="accent">#00E5FF</color>
+  <color name="accent2">#7B7CFF</color>
+  <color name="accentDark">#042E36</color>
+  <color name="buttonText">#041015</color>
+  <color name="danger">#FF4D6D</color>
+  <color name="dangerText">#FFD5DD</color>
+  <color name="good">#3DF5A8</color>
+  <color name="warn">#FFC857</color>
   <color name="white">#FFFFFF</color>
-  <color name="tile">#0C1A2A</color>
-  <color name="tileStroke">#223C57</color>
+  <color name="tile">#0B1219</color>
+  <color name="tileStroke">#243442</color>
 </resources>

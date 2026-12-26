@@ -178,14 +178,14 @@ public class PagerLayout extends ViewGroup {
     }
 
     private boolean hasHScroll(View v, float x, float y) {
+        if (x < 0 || y < 0 || x > v.getWidth() || y > v.getHeight()) return false;
+        if (v instanceof android.widget.HorizontalScrollView) return true;
         if (!(v instanceof ViewGroup)) return false;
         ViewGroup g = (ViewGroup) v;
-        if (x < 0 || y < 0 || x > g.getWidth() || y > g.getHeight()) return false;
         for (int i = g.getChildCount() - 1; i >= 0; i--) {
             View c = g.getChildAt(i);
             if (c.getVisibility() != View.VISIBLE) continue;
-            if (c instanceof android.widget.HorizontalScrollView) return true;
-            if (hasHScroll(c, x + g.getScrollX() - c.getLeft(), y + g.getScrollY() - c.getTop())) return true;
+            if (hasHScroll(c, x - c.getLeft() + g.getScrollX(), y - c.getTop() + g.getScrollY())) return true;
         }
         return false;
     }

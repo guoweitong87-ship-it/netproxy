@@ -43,7 +43,7 @@
             android:textColor="@color/accent"
             android:textSize="10sp"
             android:letterSpacing="0.22"
-            android:fontFamily="sans-serif-medium" />
+            android:fontFamily="monospace" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

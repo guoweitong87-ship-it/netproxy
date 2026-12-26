@@ -13,8 +13,8 @@
   <style name="Overline" parent="">
     <item name="android:textColor">@color/accent</item>
     <item name="android:textSize">10sp</item>
-    <item name="android:letterSpacing">0.22</item>
-    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="android:letterSpacing">0.28</item>
+    <item name="android:fontFamily">monospace</item>
   </style>
 
   <style name="BtnBase" parent="@android:style/Widget.Material.Button">
@@ -25,7 +25,7 @@
     <item name="android:paddingLeft">14dp</item>
     <item name="android:paddingRight">14dp</item>
     <item name="android:stateListAnimator">@null</item>
-    <item name="android:letterSpacing">0.03</item>
+    <item name="android:letterSpacing">0.08</item>
     <item name="android:fontFamily">sans-serif-medium</item>
     <item name="android:foreground">?android:attr/selectableItemBackground</item>
   </style>
@@ -50,9 +50,9 @@
   </style>
   <style name="RowLabel" parent="">
     <item name="android:textColor">@color/muted</item>
-    <item name="android:textSize">11sp</item>
-    <item name="android:letterSpacing">0.02</item>
-    <item name="android:fontFamily">sans-serif</item>
+    <item name="android:textSize">10sp</item>
+    <item name="android:letterSpacing">0.14</item>
+    <item name="android:fontFamily">monospace</item>
   </style>
   <style name="RowValue" parent="">
     <item name="android:textColor">@color/text</item>

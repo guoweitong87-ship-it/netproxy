@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.0 — 管家页滑不动修复 + Abyss Neon 主题
+- 修 PagerLayout.hasHScroll：之前只要页面里有 HorizontalScrollView 就吞掉整页横滑（所以管家页滑不动），改为只有触点真正落在横向滚动区内才放行。
+- 视觉换到 Abyss Neon：近黑底 #05070A、霓虹青 #00E5FF、紫蓝 #7B7CFF；圆角收紧（卡片 12dp / 行 8dp / 按钮 8dp / 弹窗 16dp），卡片顶部加 2dp 青色渐隐线，overlines 与 RowLabel 改等宽字体、字距加大。
+
 ## 2.7.0 — 去掉重复返回键，适配系统栏
 - 管家 / 日志 / 更多功能三页顶部的「‹」返回键与监听删除，切页统一走底部导航与滑动；头部左边距调整为 16dp。
 - activity_pager 根布局加 fitsSystemWindows，系统状态栏/导航栏不再压内容，底部导航条避开手势区。
