@@ -263,6 +263,12 @@ final class I18n {
         EN.put("否", "No");
         EN.put("开", "On");
         EN.put("关", "Off");
+        EN.put("8. 「更多功能」里有条件自动切换（WiFi/蜂窝、夜间时段、低电量）、分应用直连、节点延迟历史、游戏列表导出导入、一键回滚与配置对比、检查更新；规则保存后守护每 30 秒检查一次。",
+                "8. More features include condition rules (Wi-Fi/cellular, night window, low battery), per-app direct, delay history, game list export/import, rollback and config diff, update check; rules are checked every 30 s by the daemon.");
+        EN.put("9. 守护掉线会发通知并尝试自动拉起；状态读不到时到「更多功能 → 状态缓存」看上次成功状态与时间。装了新包要点一次「安装 / 更新后台组件」，后台脚本才会换新（脚本版本显示在「更多功能 → 脚本版本」）。",
+                "9. A notification fires if the guard stops, and it is restarted automatically when root is available; see the last good state in More → State cache when the API is unreadable. Tap Install/update components after upgrading so the scripts refresh (version shown in More → Script version).");
+        EN.put("10. AI 管家可以说「记住……」存偏好、说「23 点关代理」设定时；「一键回滚配置」会先把当前配置存为 .cur 再用 .bak 覆盖并重启 NetProxy。",
+                "10. Ask the butler to remember preferences or schedule actions like \"turn proxy off at 23:00\"; one-tap rollback saves the current files as .cur, restores .bak and restarts NetProxy.");
         EN.put("更多功能", "More");
         EN.put("自动化 · 配置与备份 · 系统", "Automation · Config & backup · System");
         EN.put("条件自动切换 · 分应用直连 · 延迟历史 · 导入导出 · 回滚与对比 · 更新检查",
