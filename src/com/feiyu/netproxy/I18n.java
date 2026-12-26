@@ -442,6 +442,33 @@ final class I18n {
         EN.put("操作失败：", "Action failed: ");
         EN.put("Proxy 已切到 ", "Proxy switched to ");
         EN.put("Speed 已切到 ", "Speed switched to ");
+        EN.put("展开全部（", "Show all (");
+        EN.put(" 条）", " tips)");
+        EN.put("收起提示", "Collapse tips");
+        EN.put("1. 首次启动先看权限检查，通知与 root 按需授权；之后随时可在「更多功能 → 权限管理」查看状态并重新申请。",
+                "1. On first launch check permissions: grant notifications and root as needed; revisit them anytime in More → Permissions.");
+        EN.put("2. 首次使用先点「安装 / 更新后台组件」；临时 root 重启后需要重新授权，装新包也要再点一次才会换脚本。",
+                "2. First use: tap Install / update components. Temporary root needs re-granting after reboot, and a new APK needs the button again to update scripts.");
+        EN.put("3. 关闭「自动识别游戏」后只认游戏列表；列表可输入包名，也可点「选择」从已安装应用多选添加，支持搜索与全部/仅游戏切换。",
+                "3. With Auto-detect off only the game list counts; type a package or tap Pick to multi-select installed apps, with search and All/Games filter.");
+        EN.put("4. 关闭「自动选择最快节点」后，Speed 节点在 NetProxy 里手选；Auto 仍由 URLTest 自动选。",
+                "4. With Auto-pick off, choose the Speed node manually in NetProxy; Auto still uses URLTest.");
+        EN.put("5. 『更多功能 → 节点面板』可看 Auto 组节点的实测延迟，点节点可设为 Speed 或 Proxy 节点，右上角可刷新。",
+                "5. More → Nodes shows measured latency for Auto nodes; tap a node to set it as Speed or Proxy, and refresh from the top right.");
+        EN.put("6. 「一键最优配置」先做安全配置修复，再把 Proxy 设为 Auto、Speed 设为最快节点并拉起守护；「配置修复」只做配置检查修复，写入前先备份 .bak。",
+                "6. One-tap optimal setup repairs the config, sets Proxy to Auto and Speed to the fastest node, then starts the guard; Config repair only checks and repairs, backing up .bak first.");
+        EN.put("7. 快捷设置里可添加「代理开关」「游戏模式」磁贴；桌面长按可添加鲸鱼代理小组件。",
+                "7. Add the Proxy and Game mode tiles in Quick settings; long-press the home screen to add the widget.");
+        EN.put("8. 「更多功能」里有条件自动切换（WiFi/蜂窝、夜间时段、低电量）、分应用直连、节点延迟历史、游戏列表导出导入、一键回滚与配置对比、检查更新；规则保存后守护每 30 秒检查一次。",
+                "8. More has condition rules (WiFi/cellular, night hours, low battery), per-app direct, delay history, game list import/export, rollback and config diff, update check; the guard checks every 30 seconds.");
+        EN.put("9. 「导出设置 / 导入设置」把规则、定时、AI 记忆、开发者模式与各开关写到 Download/DSH-Go/netproxy-settings.json，可随时读回。",
+                "9. Export / Import settings writes rules, schedules, AI memory, dev mode and switches to Download/DSH-Go/netproxy-settings.json and reads them back anytime.");
+        EN.put("10. AI 管家可说「记住……」存偏好、说「23 点关代理」设定时、列节点与切节点、增删游戏；权限分三级（模型设置里开关）：网络开关默认开，规则与列表、高级操作默认关，越权会被拒绝。",
+                "10. The AI butler can remember preferences, set schedules, list and switch nodes, add or remove games; three permission levels in model settings: network default on, rules/list and advanced default off, and out-of-scope actions are refused.");
+        EN.put("11. 关闭「保存运行日志」后守护不再写日志；日志页可把异常转发给 AI 管家；AI 对话与状态摘要会发给模型接口，Key 只存本机。",
+                "11. Turning off Save runtime logs stops the guard logging; the log page can forward errors to the AI butler; AI conversations and state summaries go to the model API, and the key stays on this device.");
+        EN.put("12. 守护掉线会发通知并尝试自动拉起；状态读不到时到「更多功能 → 状态缓存」看上次成功状态与时间。",
+                "12. If the guard drops it notifies and tries to restart; when state is unreadable, check the last good state and time in More → State cache.");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

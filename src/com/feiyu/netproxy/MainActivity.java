@@ -262,53 +262,85 @@ public class MainActivity extends Activity {
     }
 
     private void buildTips() {
-        LinearLayout box = (LinearLayout) findViewById(R.id.tipsBox);
+        final LinearLayout box = (LinearLayout) findViewById(R.id.tipsBox);
         if (box == null) return;
-        String[] tips = new String[] {
-            "1. 首次使用先点「安装 / 更新后台组件」；临时 root 重启后需要重新授权。",
-            "2. 关闭「自动识别游戏」后只认游戏列表；列表可输入包名，也可点「选择」从已安装应用添加。",
-            "3. 关闭「自动选择最快节点」后，Speed 节点在 NetProxy 里手选；Auto 仍由 URLTest 自动选。",
-            "4. 快捷设置里可添加「代理开关」「游戏模式」磁贴；桌面长按可添加鲸鱼代理小组件。",
-            "5. 关闭「保存运行日志」后守护不再写日志；日志页可把异常转发给 AI 管家，管家自修复默认开启；AI 对话与状态摘要会发给模型接口。",
-            "6. 「一键最优配置」先做安全配置修复，再把 Proxy 设为 Auto、Speed 设为最快节点并拉起守护；「配置修复」只做配置检查修复。",
-            "7. 配置修复写入前先备份 .bak；DNS、IPv6、分流规则只报告状态，不重置。日志页新增「应用记录」，可查看配置修复与最优配置动作。",
+        final String[] tips = new String[] {
+            "1. 首次启动先看权限检查，通知与 root 按需授权；之后随时可在「更多功能 → 权限管理」查看状态并重新申请。",
+            "2. 首次使用先点「安装 / 更新后台组件」；临时 root 重启后需要重新授权，装新包也要再点一次才会换脚本。",
+            "3. 关闭「自动识别游戏」后只认游戏列表；列表可输入包名，也可点「选择」从已安装应用多选添加，支持搜索与全部/仅游戏切换。",
+            "4. 关闭「自动选择最快节点」后，Speed 节点在 NetProxy 里手选；Auto 仍由 URLTest 自动选。",
+            "5. 『更多功能 → 节点面板』可看 Auto 组节点的实测延迟，点节点可设为 Speed 或 Proxy 节点，右上角可刷新。",
+            "6. 「一键最优配置」先做安全配置修复，再把 Proxy 设为 Auto、Speed 设为最快节点并拉起守护；「配置修复」只做配置检查修复，写入前先备份 .bak。",
+            "7. 快捷设置里可添加「代理开关」「游戏模式」磁贴；桌面长按可添加鲸鱼代理小组件。",
             "8. 「更多功能」里有条件自动切换（WiFi/蜂窝、夜间时段、低电量）、分应用直连、节点延迟历史、游戏列表导出导入、一键回滚与配置对比、检查更新；规则保存后守护每 30 秒检查一次。",
-            "9. 守护掉线会发通知并尝试自动拉起；状态读不到时到「更多功能 → 状态缓存」看上次成功状态与时间。装了新包要点一次「安装 / 更新后台组件」，后台脚本才会换新（脚本版本显示在「更多功能 → 脚本版本」）。",
-            "10. AI 管家可以说「记住……」存偏好、说「23 点关代理」设定时；「一键回滚配置」会先把当前配置存为 .cur 再用 .bak 覆盖并重启 NetProxy。"
+            "9. 「导出设置 / 导入设置」把规则、定时、AI 记忆、开发者模式与各开关写到 Download/DSH-Go/netproxy-settings.json，可随时读回。",
+            "10. AI 管家可说「记住……」存偏好、说「23 点关代理」设定时、列节点与切节点、增删游戏；权限分三级（模型设置里开关）：网络开关默认开，规则与列表、高级操作默认关，越权会被拒绝。",
+            "11. 关闭「保存运行日志」后守护不再写日志；日志页可把异常转发给 AI 管家；AI 对话与状态摘要会发给模型接口，Key 只存本机。",
+            "12. 守护掉线会发通知并尝试自动拉起；状态读不到时到「更多功能 → 状态缓存」看上次成功状态与时间。"
         };
         int accent = col(R.color.accent);
         int muted = col(R.color.muted);
-        for (int i = 0; i < tips.length; i++) {
-            String t = I18n.tr(this, tips[i]);
-            String body = t;
-            String num = String.valueOf(i + 1);
-            int dot = t.indexOf(". ");
-            if (dot > 0 && dot <= 3) {
-                num = t.substring(0, dot);
-                body = t.substring(dot + 2);
+        // 折叠：默认只显示前 2 条，点「展开全部」看其余
+        final boolean[] expanded = new boolean[] { false };
+        final Runnable rebuild = new Runnable() {
+            @Override public void run() {
+                box.removeAllViews();
+                int show = expanded[0] ? tips.length : Math.min(2, tips.length);
+                for (int i = 0; i < show; i++) {
+                    String t = I18n.tr(MainActivity.this, tips[i]);
+                    String body = t;
+                    String num = String.valueOf(i + 1);
+                    int dot = t.indexOf(". ");
+                    if (dot > 0 && dot <= 3) {
+                        num = t.substring(0, dot);
+                        body = t.substring(dot + 2);
+                    }
+                    TextView tv = new TextView(MainActivity.this);
+                    android.text.SpannableString ss = new android.text.SpannableString(num + "   " + body);
+                    int n = num.length();
+                    ss.setSpan(new android.text.style.ForegroundColorSpan(accent), 0, n, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    ss.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, n, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    ss.setSpan(new android.text.style.AbsoluteSizeSpan(13, true), 0, n, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    ss.setSpan(new android.text.style.ForegroundColorSpan(muted), n, ss.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    ss.setSpan(new android.text.style.AbsoluteSizeSpan(12, true), n, ss.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    tv.setText(ss);
+                    tv.setLineSpacing(dp(4), 1.15f);
+                    tv.setBackgroundResource(R.drawable.bg_row);
+                    tv.setPadding(dp(12), dp(10), dp(12), dp(10));
+                    tv.setSingleLine(false);
+                    tv.setMaxLines(Integer.MAX_VALUE);
+                    tv.setEllipsize(null);
+                    LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                    tlp.topMargin = dp(8);
+                    box.addView(tv, tlp);
+                }
+                if (tips.length > 2) {
+                    TextView toggle = new TextView(MainActivity.this);
+                    toggle.setText(expanded[0]
+                            ? I18n.t(MainActivity.this, "收起提示")
+                            : I18n.t(MainActivity.this, "展开全部（") + tips.length + I18n.t(MainActivity.this, " 条）"));
+                    toggle.setTextColor(accent);
+                    toggle.setTextSize(12);
+                    toggle.setGravity(android.view.Gravity.CENTER);
+                    toggle.setPadding(dp(10), dp(10), dp(10), dp(10));
+                    toggle.setBackgroundResource(R.drawable.bg_row);
+                    LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                    tlp.topMargin = dp(8);
+                    toggle.setOnClickListener(new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            expanded[0] = !expanded[0];
+                            run();
+                        }
+                    });
+                    box.addView(toggle, tlp);
+                }
             }
-            TextView tv = new TextView(this);
-            android.text.SpannableString ss = new android.text.SpannableString(num + "   " + body);
-            int n = num.length();
-            ss.setSpan(new android.text.style.ForegroundColorSpan(accent), 0, n, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ss.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, n, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ss.setSpan(new android.text.style.AbsoluteSizeSpan(13, true), 0, n, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ss.setSpan(new android.text.style.ForegroundColorSpan(muted), n, ss.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ss.setSpan(new android.text.style.AbsoluteSizeSpan(12, true), n, ss.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            tv.setText(ss);
-            tv.setLineSpacing(dp(4), 1.15f);
-            tv.setBackgroundResource(R.drawable.bg_row);
-            tv.setPadding(dp(12), dp(10), dp(12), dp(10));
-            // 不限制行数，让高度随内容自适应，避免折行后被裁掉
-            tv.setSingleLine(false);
-            tv.setMaxLines(Integer.MAX_VALUE);
-            tv.setEllipsize(null);
-            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            tlp.topMargin = dp(8);
-            box.addView(tv, tlp);
-        }
+        };
+        rebuild.run();
     }
+
 
     private void askPermissionsOnFirstRun() {
         if (Perms.firstRunDone(this)) return;
