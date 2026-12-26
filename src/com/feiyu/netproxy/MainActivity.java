@@ -275,41 +275,37 @@ public class MainActivity extends Activity {
             "10. AI 管家可以说「记住……」存偏好、说「23 点关代理」设定时；「一键回滚配置」会先把当前配置存为 .cur 再用 .bak 覆盖并重启 NetProxy。"
         };
         int accent = col(R.color.accent);
+        int muted = col(R.color.muted);
         for (int i = 0; i < tips.length; i++) {
             String t = I18n.tr(this, tips[i]);
             String body = t;
+            String num = String.valueOf(i + 1);
             int dot = t.indexOf(". ");
-            if (dot > 0 && dot <= 3) body = t.substring(dot + 2);
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            rlp.topMargin = dp(10);
-            row.setLayoutParams(rlp);
-            TextView badge = new TextView(this);
-            badge.setText(String.valueOf(i + 1));
-            badge.setTextSize(11);
-            badge.setTextColor(accent);
-            badge.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
-            badge.setGravity(Gravity.CENTER);
-            GradientDrawable g = new GradientDrawable();
-            g.setShape(GradientDrawable.OVAL);
-            g.setColor(Color.parseColor("#0C2534"));
-            g.setStroke(dp(1), Color.parseColor("#2A6E86"));
-            badge.setBackground(g);
-            row.addView(badge, new LinearLayout.LayoutParams(dp(26), dp(26)));
+            if (dot > 0 && dot <= 3) {
+                num = t.substring(0, dot);
+                body = t.substring(dot + 2);
+            }
             TextView tv = new TextView(this);
-            tv.setText(body);
-            tv.setTextSize(12);
-            tv.setTextColor(col(R.color.muted));
-            tv.setLineSpacing(dp(3), 1f);
-            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0,
-                    LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-            tlp.leftMargin = dp(10);
-            row.addView(tv, tlp);
-            box.addView(row);
+            android.text.SpannableString ss = new android.text.SpannableString(num + "   " + body);
+            int n = num.length();
+            ss.setSpan(new android.text.style.ForegroundColorSpan(accent), 0, n, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ss.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, n, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ss.setSpan(new android.text.style.AbsoluteSizeSpan(dp(13), true), 0, n, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ss.setSpan(new android.text.style.ForegroundColorSpan(muted), n, ss.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ss.setSpan(new android.text.style.AbsoluteSizeSpan(dp(12), true), n, ss.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            tv.setText(ss);
+            tv.setLineSpacing(dp(4), 1.15f);
+            tv.setBackgroundResource(R.drawable.bg_row);
+            tv.setPadding(dp(12), dp(10), dp(12), dp(10));
+            // 不限制行数，让高度随内容自适应，避免折行后被裁掉
+            tv.setSingleLine(false);
+            tv.setMaxLines(Integer.MAX_VALUE);
+            tv.setEllipsize(null);
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            tlp.topMargin = dp(8);
+            box.addView(tv, tlp);
         }
-        I18n.localize(this);
     }
 
     private void pickApp() {

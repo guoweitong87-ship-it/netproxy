@@ -144,24 +144,31 @@ final class FeiyuDialog {
         titleRow.addView(label(a, title, 17, "#F3F8FD", true));
         root.addView(titleRow);
 
+        LinearLayout content = new LinearLayout(a);
+        content.setOrientation(LinearLayout.VERTICAL);
         if (message != null && !message.isEmpty()) {
-            ScrollView sv = new ScrollView(a);
             TextView msg = label(a, message, 13, "#B9CBDB", false);
             msg.setPadding(0, dp(a, 10), 0, 0);
-            sv.addView(msg);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.weight = 0;
-            // 长文限高，可滚
-            sv.setLayoutParams(new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            root.addView(sv, lp);
+            content.addView(msg);
         }
         if (body != null) {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = dp(a, 12);
-            root.addView(body, lp);
+            content.addView(body, lp);
+        }
+        if (content.getChildCount() > 0) {
+            final int maxH = (int) (a.getResources().getDisplayMetrics().heightPixels * 0.55f);
+            ScrollView sv = new ScrollView(a) {
+                @Override protected void onMeasure(int widthSpec, int heightSpec) {
+                    super.onMeasure(widthSpec, MeasureSpec.makeMeasureSpec(maxH, MeasureSpec.AT_MOST));
+                }
+            };
+            sv.setFillViewport(false);
+            sv.addView(content);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            root.addView(sv, lp);
         }
 
         LinearLayout row = new LinearLayout(a);

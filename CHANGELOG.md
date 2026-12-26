@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.4 — text clipping fixes
+- 使用提示改成每条一个独立 TextView 卡片（编号加粗青色 + 正文），不再用横向权重布局，折行后不再被裁掉半个字。
+- 弹窗正文区域加最高 55% 屏高滚动，长确认文案、日志摘要在小屏/大字号下也不会被切掉。
+
 ## 7.3 — tips & dialog UI
 - 使用提示改为带编号圆角徽章的列表（10 条，深浅底 + 青色数字），不再是纯文字堆叠；英文同改。
 - 新增 FeiyuDialog：统一深海底色圆角卡片弹窗（标题圆点、正文、主/次按钮），替换 MainActivity、MoreActivity、LogActivity、ChatActivity 的默认 AlertDialog 提示、确认与输入框。
