@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.3 — 修白天模式游戏列表行黑底
+- bg_row_pressed 之前写死深色（夜间值），白天模式游戏列表行仍是深底配深字看不见；改为引用 @color token（listPressed / rowSolid / rowStroke）。
+- 更多列表箭头颜色改引用 @color/muted，不再写死灰色。
+
 ## 3.1.2 — 去掉卡片顶部蓝条、放大管家头像
 - bg_card 移除顶部 2dp 青色装饰线，只留渐变底与描边。
 - 管家页头部头像 40→56dp，助手气泡旁头像 26→34dp。
