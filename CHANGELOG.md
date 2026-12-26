@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.3 — English layout fixes
+- Correct singular/plural for game-list counts (`1 item`, not `1 items`).
+- Move Self-repair to its own row so Start guard / Refresh status no longer wrap in English.
+
 ## 5.2 — multilingual
 - Add EN / 中文 language button; persisted in app settings; default follows system language.
 - Runtime localisation of main UI, log viewer, butler UI, tiles and widget; AI gets an English reply instruction when English is active.

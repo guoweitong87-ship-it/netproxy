@@ -283,8 +283,14 @@ final class I18n {
         if (exact != null) return exact;
         if (s.startsWith("最后更新 ")) return "Updated " + s.substring(5);
         if (s.startsWith("本地控制 · 不上传数据 · 鲸鱼娘署名 · v")) return "Local control · No upload · Whale girl credit · v" + s.substring("本地控制 · 不上传数据 · 鲸鱼娘署名 · v".length());
-        if (s.matches("^[0-9]+ 个$")) return s.replace(" 个", " items");
-        if (s.matches("^[0-9]+ 条$")) return s.replace(" 条", " items");
+        if (s.matches("^[0-9]+ 个$")) {
+            int n = Integer.parseInt(s.substring(0, s.length() - 2));
+            return n + (n == 1 ? " item" : " items");
+        }
+        if (s.matches("^[0-9]+ 条$")) {
+            int n = Integer.parseInt(s.substring(0, s.length() - 2));
+            return n + (n == 1 ? " item" : " items");
+        }
         if (s.startsWith("显示 ") && s.endsWith(" 条")) return "Showing " + s.substring(3, s.length() - 2);
         if (s.startsWith("已执行：")) return "Done: " + tr(c, s.substring(4));
         if (s.startsWith("自修复失败：")) return "Repair failed: " + tr(c, s.substring(6));
