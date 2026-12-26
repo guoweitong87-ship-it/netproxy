@@ -401,34 +401,21 @@ public class MainActivity extends Activity {
         svLp.topMargin = dp(10);
         wrap.addView(sv, svLp);
 
-        final android.app.Dialog dlg = FeiyuDialog.withBody(this, "选择游戏 / 应用", null, wrap, "取消",
-                new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int w) { }
-                }, null, null, null);
         final java.util.LinkedHashSet<String> selected = new java.util.LinkedHashSet<String>();
-        final Button confirmBtn = new Button(this);
-        confirmBtn.setText(I18n.t(this, "确认添加（0）"));
-        confirmBtn.setAllCaps(false);
-        confirmBtn.setTextColor(col(R.color.buttonText));
-        confirmBtn.setBackgroundResource(R.drawable.bg_button_primary);
-        confirmBtn.setMinHeight(dp(42));
-        confirmBtn.setMinimumHeight(dp(42));
-        LinearLayout.LayoutParams cBlp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        cBlp.topMargin = dp(10);
-        confirmBtn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if (selected.isEmpty()) {
-                    toast(I18n.t(MainActivity.this, "先勾选要添加的应用"));
-                    return;
-                }
-                java.util.List<String> list = new ArrayList<String>(selected);
-                dlg.dismiss();
-                addGamePackagesAsync(list);
-            }
-        });
-
-        wrap.addView(confirmBtn, cBlp);
+        final android.app.Dialog dlg = FeiyuDialog.withBody(this, "选择游戏 / 应用", null, wrap,
+                "确认添加", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        if (selected.isEmpty()) {
+                            FeiyuDialog.keepOpen();
+                            toast(I18n.t(MainActivity.this, "先勾选要添加的应用"));
+                            return;
+                        }
+                        java.util.List<String> list = new ArrayList<String>(selected);
+                        addGamePackagesAsync(list);
+                    }
+                }, null, null, "取消");
+        final Button confirmBtn = (Button) dlg.getWindow().getDecorView().findViewWithTag("feiyu_ok");
+        if (confirmBtn != null) confirmBtn.setText(I18n.t(this, "确认添加（0）"));
 
         final boolean[] onlyGames = new boolean[] { false };
         final TextView[] tabs = new TextView[2];
@@ -462,7 +449,7 @@ public class MainActivity extends Activity {
                             if (selected.contains(pkg)) selected.remove(pkg);
                             else selected.add(pkg);
                             row.setText(rowText(selected.contains(pkg), fGame, fLabel, pkg));
-                            confirmBtn.setText(I18n.t(MainActivity.this, "确认添加（" + selected.size() + "）"));
+                            if (confirmBtn != null) confirmBtn.setText(I18n.t(MainActivity.this, "确认添加（" + selected.size() + "）"));
                         }
                     });
                     listBox.addView(row, lp);

@@ -23,6 +23,9 @@ import android.widget.TextView;
 
 /** 统一的提示 / 确认 / 输入弹窗：深海底色圆角卡片 + 青色主按钮，替换系统默认 AlertDialog 外观。 */
 final class FeiyuDialog {
+    private static boolean keepOpen = false;
+    /** 在确认回调里调用：空选等场景阻止弹窗自动关闭。 */
+    static void keepOpen() { keepOpen = true; }
     private FeiyuDialog() {}
 
     private static int dp(Context c, int v) {
@@ -197,8 +200,13 @@ final class FeiyuDialog {
         }
         if (okText != null && ok != null) {
             Button b = button(a, okText, true);
+            b.setTag("feiyu_ok");
             b.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { ok.onClick(d, 0); d.dismiss(); }
+                @Override public void onClick(View v) {
+                    keepOpen = false;
+                    ok.onClick(d, 0);
+                    if (!keepOpen) d.dismiss();
+                }
             });
             LinearLayout.LayoutParams lp = btnLp(a);
             lp.leftMargin = dp(a, 8);
