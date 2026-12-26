@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.5 — safe config repair
+- Add「配置修复」button beside Self-repair; AI action `config_repair`.
+- Repair auto_start=false, remove block from Auto, fill Auto fake-node exclude if empty, then restart NetProxy and start guard.
+- Report DNS DoH / strategy / IPv6 group state; do not reset DNS, IPv6 or routing rules.
+
 ## 5.5 — one-tap optimal setup
 - Add「一键最优配置」in the proxy card and AI action `optimize`.
 - Clears proxy pause, ensures service readiness, sets Proxy=Auto, picks the fastest measured Auto node for Speed, clears game lock/pause flags and starts the guard.
