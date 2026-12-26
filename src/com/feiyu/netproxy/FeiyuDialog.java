@@ -237,6 +237,15 @@ final class FeiyuDialog {
         }
         I18n.localize(a, root);
         d.show();
+        try {
+            root.setAlpha(0f);
+            root.setScaleX(0.94f);
+            root.setScaleY(0.94f);
+            root.animate().alpha(1f).scaleX(1f).scaleY(1f)
+                    .setDuration(220)
+                    .setInterpolator(new android.view.animation.DecelerateInterpolator())
+                    .start();
+        } catch (Exception ignored) {}
         return d;
     }
 

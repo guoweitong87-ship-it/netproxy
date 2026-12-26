@@ -21,7 +21,7 @@ public class PagerLayout extends ViewGroup {
     private int currentPage = 0;
     private int pageWidth = 0;
     private boolean downInHScroll = false;
-    private OnPageChangedListener listener;
+    private final java.util.List<OnPageChangedListener> listeners = new java.util.ArrayList<OnPageChangedListener>();
 
     public PagerLayout(Context c) { this(c, null); }
 
@@ -32,7 +32,7 @@ public class PagerLayout extends ViewGroup {
         setWillNotDraw(false);
     }
 
-    public void setOnPageChangedListener(OnPageChangedListener l) { listener = l; }
+    public void setOnPageChangedListener(OnPageChangedListener l) { if (l != null) listeners.add(l); }
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
         int width = MeasureSpec.getSize(widthSpec);
@@ -75,7 +75,7 @@ public class PagerLayout extends ViewGroup {
         } else {
             scrollTo(dest, 0);
         }
-        if (changed && listener != null) listener.onPageSelected(index);
+        if (changed) notifyPage(index);
     }
 
     @Override public void computeScroll() {
@@ -159,7 +159,7 @@ public class PagerLayout extends ViewGroup {
                     currentPage = page;
                     scroller.startScroll(getScrollX(), 0, page * width - getScrollX(), 0, 240);
                     invalidate();
-                    if (changed && listener != null) listener.onPageSelected(page);
+                    if (changed) notifyPage(page);
                 }
                 dragging = false;
                 if (tracker != null) { tracker.recycle(); tracker = null; }
@@ -191,5 +191,11 @@ public class PagerLayout extends ViewGroup {
             if (hasHScroll(c, x - c.getLeft() + g.getScrollX(), y - c.getTop() + g.getScrollY())) return true;
         }
         return false;
+    }
+
+    private void notifyPage(int index) {
+        for (OnPageChangedListener l : listeners) {
+            if (l != null) l.onPageSelected(index);
+        }
     }
 }

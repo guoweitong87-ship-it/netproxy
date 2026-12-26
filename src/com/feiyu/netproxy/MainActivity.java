@@ -301,6 +301,36 @@ public class MainActivity extends Activity {
         logPage = new LogPage(this, logRoot);
         NavBar.bindPager(this, pager);
         I18n.localize(this);
+        shownPages = new boolean[4];
+        pager.setOnPageChangedListener(new PagerLayout.OnPageChangedListener() {
+            @Override public void onPageSelected(int index) { animatePageIfNeeded(index); }
+        });
+        animatePageIfNeeded(0);
+        animateView(txtMood, 380);
+        animateView(pillStatus, 300);
+    }
+
+    private boolean[] shownPages;
+
+    private void animatePageIfNeeded(int index) {
+        if (shownPages == null || index < 0 || index >= shownPages.length) return;
+        if (shownPages[index]) return;
+        shownPages[index] = true;
+        if (pager == null) return;
+        View page = pager.getChildAt(index);
+        if (page == null) return;
+        page.setAlpha(0.85f);
+        page.setTranslationY(dp(16));
+        page.animate().alpha(1f).translationY(0f).setDuration(280)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+    }
+
+    private void animateView(View v, long delay) {
+        if (v == null) return;
+        v.setAlpha(0f);
+        v.setTranslationY(dp(10));
+        v.animate().alpha(1f).translationY(0f).setStartDelay(delay).setDuration(320)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
     }
 
     public void goHome() {
