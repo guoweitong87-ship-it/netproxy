@@ -231,7 +231,7 @@
 
             <TextView android:id="@+id/txtGameState" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="—" android:textColor="@color/muted" android:textSize="12sp" />
 
-            <TextView android:id="@+id/txtGameHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="自动识别游戏，进入后锁低延迟；大流量下载切最快节点，下载完自动切回。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="2dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="自动识别游戏，进入后锁低延迟；大流量下载切最快节点，下载完自动切回。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="2dp" />
 
             <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="14dp" android:background="@color/stroke" />
 
@@ -297,7 +297,7 @@
                 <TextView android:id="@+id/txtGameCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 个" android:textColor="@color/muted" android:textSize="12sp" />
             </LinearLayout>
 
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="系统分类自动识别；已识别游戏无需配置" android:textColor="@color/muted" android:textSize="12sp" />
+            <TextView android:id="@+id/txtGameHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="系统分类自动识别；已识别游戏无需配置" android:textColor="@color/muted" android:textSize="12sp" />
 
             <LinearLayout android:id="@+id/listGames" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="4dp" />
 

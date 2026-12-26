@@ -319,6 +319,11 @@ final class I18n {
         EN.put("没拿到列表", "Could not load the list");
         EN.put("可先用下面的常用模型，或手动填上面的输入框", "Use a common model below, or type in the field above");
         EN.put("先填接口地址与 API Key", "Fill in the base URL and API Key first");
+        EN.put("关闭后只认下方游戏列表", "When off, only the game list below is used");
+        EN.put("关闭后 Speed 节点在 NetProxy 里手选", "When off, pick the Speed node manually in NetProxy");
+        EN.put("待检测", "Checking");
+        EN.put("条件自动切换 · 分应用直连 · 延迟历史 · 导入导出 · 回滚与对比 · 更新检查 · 开发者",
+                "Condition rules · Per-app direct · Delay history · Import/export · Rollback & diff · Update check · Developer");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");
