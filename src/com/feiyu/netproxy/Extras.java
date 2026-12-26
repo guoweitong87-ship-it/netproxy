@@ -324,6 +324,98 @@ final class Extras {
         }
     }
 
+    // ---------- 9.1 内核版本更新提醒 ----------
+    static String kernelCurrent(Context c) {
+        return p(c).getString("kernelCurrent", "");
+    }
+
+    static String kernelLatestTag(Context c) {
+        return p(c).getString("kernelLatest", "");
+    }
+
+    static String kernelNotice(Context c) {
+        return p(c).getString("kernelNotice", "");
+    }
+
+    static long kernelCheckedAt(Context c) {
+        try { return Long.parseLong(p(c).getString("kernelCheckedAt", "0")); }
+        catch (Exception e) { return 0; }
+    }
+
+    static boolean needKernelCheck(Context c, long intervalMs) {
+        long last = kernelCheckedAt(c);
+        return System.currentTimeMillis() - last > intervalMs;
+    }
+
+    private static int[] verParts(String v) {
+        if (v == null) return new int[0];
+        String s = v.trim().replaceAll("^[vV]", "");
+        int sp = s.indexOf(' ');
+        if (sp > 0) s = s.substring(0, sp);
+        String[] raw = s.split("[^0-9]+");
+        int[] out = new int[Math.min(raw.length, 4)];
+        for (int i = 0; i < out.length; i++) {
+            try { out[i] = Integer.parseInt(raw[i]); } catch (Exception e) { out[i] = 0; }
+        }
+        return out;
+    }
+
+    private static int compareVer(String a, String b) {
+        int[] x = verParts(a), y = verParts(b);
+        int n = Math.max(x.length, y.length);
+        for (int i = 0; i < n; i++) {
+            int xi = i < x.length ? x[i] : 0;
+            int yi = i < y.length ? y[i] : 0;
+            if (xi != yi) return xi < yi ? -1 : 1;
+        }
+        return 0;
+    }
+
+    /** 检查内核是否有新版；notify=true 且首次发现该版本时发通知。返回给界面/用户看的说明。 */
+    static String checkKernelUpdate(Context c, boolean notify) {
+        String cur = new NetProxyCore().kernelVersion();
+        p(c).edit().putString("kernelCheckedAt", String.valueOf(System.currentTimeMillis())).commit();
+        if (cur.isEmpty()) return "读不到当前内核版本（NetProxy 未运行或找不到内核）";
+        String low = cur.toLowerCase();
+        String repo = (low.contains("mihomo") || low.contains("meta")) ? "MetaCubeX/mihomo" : "SagerNet/sing-box";
+        try {
+            HttpURLConnection hc = (HttpURLConnection) new URL("https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
+            hc.setConnectTimeout(8000);
+            hc.setReadTimeout(12000);
+            hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
+            int code = hc.getResponseCode();
+            InputStream in = code >= 400 ? hc.getErrorStream() : hc.getInputStream();
+            StringBuilder sb = new StringBuilder();
+            if (in != null) {
+                BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+                String line;
+                while ((line = r.readLine()) != null) sb.append(line).append('\n');
+                r.close();
+            }
+            hc.disconnect();
+            if (code >= 400) return "检查失败：HTTP " + code;
+            JSONObject j = new JSONObject(sb.toString());
+            String tag = j.optString("tag_name", "").trim();
+            if (tag.isEmpty()) return "检查失败：没拿到最新版本号";
+            p(c).edit().putString("kernelLatest", tag).putString("kernelCurrent", cur).commit();
+            boolean newer = compareVer(tag, cur) > 0;
+            if (newer) {
+                String notice = "内核有新版 " + tag + "（当前 " + cur + "）";
+                p(c).edit().putString("kernelNotice", notice).commit();
+                String notified = p(c).getString("kernelNotified", "");
+                if (notify && !tag.equals(notified)) {
+                    notifyGuard(c, "代理内核有更新", "已有 " + tag + "，当前 " + cur);
+                    p(c).edit().putString("kernelNotified", tag).commit();
+                }
+                return notice;
+            }
+            p(c).edit().putString("kernelNotice", "").commit();
+            return "内核已是最新（" + tag + "）";
+        } catch (Exception e) {
+            return "检查失败：" + e.getMessage();
+        }
+    }
+
     // ---------- 10. AI 记忆 ----------
     static String aiMemory(Context c) {
         return c.getSharedPreferences("ai", Context.MODE_PRIVATE).getString("memory", "");

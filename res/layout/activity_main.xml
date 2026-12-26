@@ -172,6 +172,22 @@
             android:layout_marginTop="12dp"
             android:text="✦ 鲸鱼娘 · AI 管家" />
 
+        <TextView
+            android:id="@+id/txtKernelNotice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:visibility="gone"
+            android:background="@drawable/bg_row"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:paddingTop="11dp"
+            android:paddingBottom="11dp"
+            android:textColor="@color/warn"
+            android:textSize="12sp"
+            android:clickable="true"
+            android:focusable="true" />
+
         <!-- 运行状态 -->
         <LinearLayout
             android:layout_width="match_parent"

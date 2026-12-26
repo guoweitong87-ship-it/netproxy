@@ -54,6 +54,7 @@ public class MainActivity extends Activity {
         put("com.gaijingames.wtm", "War Thunder Mobile");
     }};
 
+    private TextView txtKernelNotice;
     private TextView pillStatus, txtUpdated, txtService, txtExit, txtDaemon, txtPaused,
             txtForeground, txtGameState, txtGameCount, txtOutput, txtMood, txtCredit, txtGameHint, txtRoot, txtLang;
     private Switch switchLog;
@@ -200,6 +201,10 @@ public class MainActivity extends Activity {
         findViewById(R.id.btnMore).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, MoreActivity.class)); }
         });
+        txtKernelNotice = findViewById(R.id.txtKernelNotice);
+        txtKernelNotice.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, MoreActivity.class)); }
+        });
         txtLang.setText(I18n.isEnglish(this) ? "中文" : "EN");
         findViewById(R.id.txtLang).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showLanguageDialog(); }
@@ -242,6 +247,7 @@ public class MainActivity extends Activity {
         buildTips();
         checkRootOnStart();
         askPermissionsOnFirstRun();
+        maybeCheckKernel();
         try {
             String v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
             txtCredit.setText("本地控制 · 不上传数据 · 鲸鱼娘署名 · v" + v);
@@ -276,7 +282,8 @@ public class MainActivity extends Activity {
             "9. 「导出设置 / 导入设置」把规则、定时、AI 记忆、开发者模式与各开关写到 Download/FeiyuNetProxy/netproxy-settings.json，可随时读回。",
             "10. AI 管家可说「记住……」存偏好、说「23 点关代理」设定时、列节点与切节点、增删游戏；权限分三级（模型设置里开关）：网络开关默认开，规则与列表、高级操作默认关，越权会被拒绝。",
             "11. 关闭「保存运行日志」后守护不再写日志；日志页可把异常转发给 AI 管家；AI 对话与状态摘要会发给模型接口，Key 只存本机。",
-            "12. 守护掉线会发通知并尝试自动拉起；状态读不到时到「更多功能 → 状态缓存」看上次成功状态与时间。"
+            "12. 守护掉线会发通知并尝试自动拉起；状态读不到时到「更多功能 → 状态缓存」看上次成功状态与时间。",
+            "13. 「更多功能 → 内核版本」可检查 NetProxy 内核有没有新版；启动时每 12 小时自动查一次，有新版会在首页横幅提示并发通知。"
         };
         int accent = col(R.color.accent);
         int muted = col(R.color.muted);
@@ -558,6 +565,32 @@ public class MainActivity extends Activity {
                 });
             }
         });
+    }
+
+    private void maybeCheckKernel() {
+        if (!Extras.needKernelCheck(this, 12L * 3600L * 1000L)) {
+            showKernelNotice();
+            return;
+        }
+        exec.execute(new Runnable() {
+            @Override public void run() {
+                Extras.checkKernelUpdate(MainActivity.this, true);
+                runOnUiThread(new Runnable() {
+                    @Override public void run() { showKernelNotice(); }
+                });
+            }
+        });
+    }
+
+    private void showKernelNotice() {
+        if (txtKernelNotice == null) return;
+        String n = Extras.kernelNotice(this);
+        if (n == null || n.isEmpty()) {
+            txtKernelNotice.setVisibility(View.GONE);
+        } else {
+            txtKernelNotice.setVisibility(View.VISIBLE);
+            txtKernelNotice.setText(I18n.tr(this, n) + I18n.t(this, " · 点此查看"));
+        }
     }
 
     private void showCredits() {

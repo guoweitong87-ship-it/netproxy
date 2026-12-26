@@ -100,6 +100,9 @@ public class MoreActivity extends Activity {
         findViewById(R.id.rowUpdate).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { checkUpdateDialog(); }
         });
+        findViewById(R.id.rowKernel).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showKernelDialog(); }
+        });
         findViewById(R.id.rowPerms).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showPermsDialog(); }
         });
@@ -172,7 +175,7 @@ public class MoreActivity extends Activity {
         int[] ids = new int[] {
             R.id.rowRules, R.id.rowDirect, R.id.rowDelays, R.id.rowRollback,
             R.id.rowDiffNet, R.id.rowDiffSing, R.id.rowExport, R.id.rowImport,
-            R.id.rowCache, R.id.rowVersion, R.id.rowUpdate, R.id.rowPerms,
+            R.id.rowCache, R.id.rowVersion, R.id.rowUpdate, R.id.rowPerms, R.id.rowKernel,
             R.id.rowDevMode, R.id.rowEditNet, R.id.rowEditSing, R.id.rowDevRules,
             R.id.rowDevSchedules, R.id.rowDevDelays
         };
@@ -352,6 +355,36 @@ public class MoreActivity extends Activity {
         });
     }
 
+    private void showKernelDialog() {
+        final TextView body = new TextView(this);
+        body.setText(I18n.t(this, "正在检查内核版本…"));
+        body.setTextColor(android.graphics.Color.parseColor("#F3F8FD"));
+        body.setTextSize(13);
+        body.setLineSpacing(dp(3), 1f);
+        body.setPadding(0, dp(6), 0, 0);
+        final android.app.Dialog dlg = FeiyuDialog.withBody(this, "内核版本", null, body,
+                "重新检查", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) { showKernelDialog(); }
+                }, null, null, "关闭");
+        exec.execute(new Runnable() {
+            @Override public void run() {
+                final String report = Extras.checkKernelUpdate(MoreActivity.this, false);
+                final String cur = Extras.kernelCurrent(MoreActivity.this);
+                final String latest = Extras.kernelLatestTag(MoreActivity.this);
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        StringBuilder sb = new StringBuilder();
+                        sb.append(I18n.t(MoreActivity.this, "当前内核：")).append(cur.isEmpty() ? I18n.t(MoreActivity.this, "未知") : cur).append("\n");
+                        sb.append(I18n.t(MoreActivity.this, "最新版本：")).append(latest.isEmpty() ? I18n.t(MoreActivity.this, "未知") : latest).append("\n");
+                        sb.append(I18n.tr(MoreActivity.this, report));
+                        body.setText(sb.toString());
+                        refreshHints();
+                    }
+                });
+            }
+        });
+    }
+
     private void showPermsDialog() {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -429,6 +462,14 @@ public class MoreActivity extends Activity {
                     : (en ? "Last " + at + ": " + Extras.cachedState(this) : "上次 " + at + "：" + Extras.cachedState(this)));
             String sv = Extras.scriptVersion(this);
             versionHint.setText(en ? "Script v" + (sv.isEmpty() ? "unknown" : sv) : "后台脚本 v" + (sv.isEmpty() ? "未知" : sv));
+            android.widget.TextView kh = findViewById(R.id.txtKernelHint);
+            if (kh != null) {
+                String kn = Extras.kernelNotice(this);
+                kh.setText(kn.isEmpty()
+                        ? I18n.t(this, "检查 NetProxy 内核是否有新版本")
+                        : I18n.tr(this, kn));
+                kh.setTextColor(android.graphics.Color.parseColor(kn.isEmpty() ? "#8BA1B7" : "#FFC66D"));
+            }
             String repo = Extras.p(this).getString("updateRepo", "");
             updateHint.setText(repo.isEmpty()
                     ? (en ? "Check the latest version on GitHub Releases (tap to set repo)" : "从 GitHub Releases 取最新版本号（点击填仓库）")

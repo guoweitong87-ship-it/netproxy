@@ -469,6 +469,20 @@ final class I18n {
                 "11. Turning off Save runtime logs stops the guard logging; the log page can forward errors to the AI butler; AI conversations and state summaries go to the model API, and the key stays on this device.");
         EN.put("12. 守护掉线会发通知并尝试自动拉起；状态读不到时到「更多功能 → 状态缓存」看上次成功状态与时间。",
                 "12. If the guard drops it notifies and tries to restart; when state is unreadable, check the last good state and time in More → State cache.");
+        EN.put("内核版本", "Kernel version");
+        EN.put("检查 NetProxy 内核是否有新版本", "Check whether the NetProxy kernel has a new version");
+        EN.put("正在检查内核版本…", "Checking kernel version…");
+        EN.put("当前内核：", "Current kernel: ");
+        EN.put("最新版本：", "Latest: ");
+        EN.put("未知", "unknown");
+        EN.put("重新检查", "Re-check");
+        EN.put(" · 点此查看", " · tap to view");
+        EN.put("读不到当前内核版本（NetProxy 未运行或找不到内核）", "Cannot read current kernel version (NetProxy not running or kernel not found)");
+        EN.put("检查失败：没拿到最新版本号", "Check failed: no latest version tag");
+        EN.put("内核已是最新（", "Kernel is up to date (");
+        EN.put("检查失败：", "Check failed: ");
+        EN.put("13. 「更多功能 → 内核版本」可检查 NetProxy 内核有没有新版；启动时每 12 小时自动查一次，有新版会在首页横幅提示并发通知。",
+                "13. More → Kernel version checks for a newer NetProxy kernel; it checks once every 12 hours on launch and shows a home banner plus a notification when an update exists.");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");
@@ -686,6 +700,8 @@ final class I18n {
         if (s.startsWith("已移出直连：")) return "Removed from direct: " + s.substring(7);
         if (s.startsWith("没找到 ")) return "Not found: " + s.substring(4);
         if (s.startsWith("已设定时 ")) return "Scheduled " + s.substring(6);
+        if (s.startsWith("内核有新版 ")) return "Kernel update: " + s.substring(6);
+        if (s.startsWith("内核已是最新（")) return "Kernel up to date (" + s.substring(8);
         if (s.startsWith("服务=")) return "Service=" + s.substring(3);
         if (s.startsWith("出口节点=")) return "Exit node=" + s.substring(5);
         if (s.startsWith("导出节点=")) return "Exit node=" + s.substring(5);

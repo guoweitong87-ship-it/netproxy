@@ -297,6 +297,60 @@ public final class NetProxyCore {
     }
 
     /** 读 Auto 组里各节点的最近测速延迟，供延迟历史记录。 */
+    /** 读取本机 NetProxy 内核版本（API 字段 → clash /version → root 探测二进制）。 */
+    public String kernelVersion() {
+        try {
+            loadKeys();
+            JSONObject svc = http(apiBase + "/service", "GET", apiKey, null);
+            JSONObject d = svc.optJSONObject("data");
+            if (d != null) {
+                String[] keys = new String[] { "kernel_version", "singbox_version", "core_version", "version" };
+                for (String k : keys) {
+                    String v = d.optString(k, "").trim();
+                    if (!v.isEmpty()) return v;
+                }
+            }
+        } catch (Exception ignored) {}
+        try {
+            loadKeys();
+            JSONObject v = getRaw(clashBase + "/version", clashKey);
+            String ver = v.optString("version", "").trim();
+            if (!ver.isEmpty()) {
+                String meta = v.optString("meta", "").trim();
+                return meta.isEmpty() ? ver : (ver + " " + meta);
+            }
+        } catch (Exception ignored) {}
+        try {
+            String out = root("for b in /data/adb/netproxy/sing-box /data/adb/netproxy/bin/sing-box /data/adb/netproxy/core/sing-box /data/adb/netproxy/binaries/sing-box; do [ -x \"$b\" ] && \"$b\" version 2>/dev/null | head -2 && break; done; which sing-box 2>/dev/null");
+            for (String line : out.split("\n")) {
+                String t = line.trim();
+                if (t.startsWith("sing-box version ")) return t.substring("sing-box version ".length()).trim();
+                if (t.startsWith("sing-box ")) return t.substring("sing-box ".length()).trim();
+            }
+        } catch (Exception ignored) {}
+        return "";
+    }
+
+    private JSONObject getRaw(String url, String token) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setConnectTimeout(6000);
+        c.setReadTimeout(9000);
+        c.setRequestMethod("GET");
+        if (token != null && !token.isEmpty()) c.setRequestProperty("Authorization", "Bearer " + token);
+        int code = c.getResponseCode();
+        StringBuilder sb = new StringBuilder();
+        java.io.InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
+        if (in != null) {
+            BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            String line;
+            while ((line = r.readLine()) != null) sb.append(line).append('\n');
+            r.close();
+        }
+        c.disconnect();
+        if (code >= 400) throw new Exception("HTTP " + code);
+        return new JSONObject(sb.toString());
+    }
+
     /** Auto 组的节点列表（tag + 最近测速延迟），供节点面板使用。 */
     public JSONArray autoNodes() {
         JSONArray out = new JSONArray();

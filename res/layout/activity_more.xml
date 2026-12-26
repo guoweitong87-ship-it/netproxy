@@ -169,6 +169,11 @@
                 <TextView android:id="@+id/txtPermsHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="查看通知、root 与采集权限并重新申请" style="@style/RowHint" />
             </LinearLayout>
 
+            <LinearLayout android:id="@+id/rowKernel" style="@style/RowBox">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="内核版本" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtKernelHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="检查 NetProxy 内核是否有新版本" style="@style/RowHint" />
+            </LinearLayout>
+
             <LinearLayout android:id="@+id/rowUpdate" style="@style/RowBox">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="检查更新" style="@style/RowTitle" />
                 <TextView android:id="@+id/txtUpdateHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="从 GitHub Releases 取最新版本号" style="@style/RowHint" />
