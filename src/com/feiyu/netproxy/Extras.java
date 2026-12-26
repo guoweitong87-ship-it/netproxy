@@ -347,28 +347,92 @@ final class Extras {
         return System.currentTimeMillis() - last > intervalMs;
     }
 
-    private static int[] verParts(String v) {
+    private static int[] verNums(String v) {
         if (v == null) return new int[0];
-        String s = v.trim().replaceAll("^[vV]", "");
-        int sp = s.indexOf(' ');
-        if (sp > 0) s = s.substring(0, sp);
-        String[] raw = s.split("[^0-9]+");
-        int[] out = new int[Math.min(raw.length, 4)];
-        for (int i = 0; i < out.length; i++) {
-            try { out[i] = Integer.parseInt(raw[i]); } catch (Exception e) { out[i] = 0; }
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("(\\d+)(?:\\.(\\d+))?(?:\\.(\\d+))?").matcher(v);
+        if (!m.find()) return new int[0];
+        int[] out = new int[3];
+        for (int i = 1; i <= 3; i++) {
+            String g = m.group(i);
+            try { out[i - 1] = g == null ? 0 : Integer.parseInt(g); } catch (Exception e) { out[i - 1] = 0; }
         }
         return out;
     }
 
-    private static int compareVer(String a, String b) {
-        int[] x = verParts(a), y = verParts(b);
-        int n = Math.max(x.length, y.length);
-        for (int i = 0; i < n; i++) {
+    private static String verPre(String v) {
+        if (v == null) return "";
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("\\d+(?:\\.\\d+)?(?:\\.\\d+)?-([0-9A-Za-z.\\-]+)").matcher(v);
+        return m.find() ? m.group(1).toLowerCase() : "";
+    }
+
+    /** semver 式比较：先比主版本，同版本时预发布版（-beta/-rc）小于正式版。 */
+    static int compareVer(String a, String b) {
+        int[] x = verNums(a), y = verNums(b);
+        for (int i = 0; i < 3; i++) {
             int xi = i < x.length ? x[i] : 0;
             int yi = i < y.length ? y[i] : 0;
             if (xi != yi) return xi < yi ? -1 : 1;
         }
+        String px = verPre(a), py = verPre(b);
+        boolean bx = !px.isEmpty(), by = !py.isEmpty();
+        if (bx != by) return bx ? -1 : 1;
+        if (!bx) return 0;
+        String[] xs = px.split("\\."), ys = py.split("\\.");
+        for (int i = 0; i < Math.max(xs.length, ys.length); i++) {
+            String xi = i < xs.length ? xs[i] : "";
+            String yi = i < ys.length ? ys[i] : "";
+            boolean xn = xi.matches("\\d+"), yn = yi.matches("\\d+");
+            if (xn && yn) {
+                int c = Integer.compare(Integer.parseInt(xi), Integer.parseInt(yi));
+                if (c != 0) return c;
+            } else {
+                int c = xi.compareTo(yi);
+                if (c != 0) return c < 0 ? -1 : 1;
+            }
+        }
         return 0;
+    }
+
+    // ---------- 9.2 后台组件（脚本）版本提醒 ----------
+    static String bundledScriptVersion(Context c) {
+        try {
+            java.io.InputStream in = c.getAssets().open("game-auto.sh");
+            BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            String line;
+            while ((line = r.readLine()) != null) {
+                line = line.trim();
+                if (line.startsWith("SCRIPT_VERSION=")) {
+                    r.close();
+                    return line.substring("SCRIPT_VERSION=".length()).trim().replace("\"", "");
+                }
+            }
+            r.close();
+        } catch (Exception ignored) {}
+        return "";
+    }
+
+    static String scriptNotice(Context c) {
+        String bundled = bundledScriptVersion(c);
+        String installed = scriptVersion(c);
+        if (bundled.isEmpty() || installed.isEmpty()) return "";
+        if (compareVer(bundled, installed) > 0) {
+            return "后台组件有新版本 v" + bundled + "（当前 v" + installed + "）· 点「安装 / 更新后台组件」";
+        }
+        return "";
+    }
+
+    static void notifyScriptIfNeeded(Context c) {
+        String bundled = bundledScriptVersion(c);
+        String installed = scriptVersion(c);
+        if (bundled.isEmpty() || installed.isEmpty()) return;
+        if (compareVer(bundled, installed) <= 0) return;
+        String notified = p(c).getString("scriptNotified", "");
+        if (!bundled.equals(notified)) {
+            notifyGuard(c, "后台组件有更新", "脚本 v" + bundled + "（当前 v" + installed + "），去点一次「安装 / 更新后台组件」");
+            p(c).edit().putString("scriptNotified", bundled).commit();
+        }
     }
 
     /** 检查内核是否有新版；notify=true 且首次发现该版本时发通知。返回给界面/用户看的说明。 */
@@ -410,6 +474,8 @@ final class Extras {
                 return notice;
             }
             p(c).edit().putString("kernelNotice", "").commit();
+            int cmp = compareVer(cur, tag);
+            if (cmp > 0) return "当前内核比最新发布还新（" + cur + "），无需更新";
             return "内核已是最新（" + tag + "）";
         } catch (Exception e) {
             return "检查失败：" + e.getMessage();

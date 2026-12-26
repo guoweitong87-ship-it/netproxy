@@ -569,27 +569,34 @@ public class MainActivity extends Activity {
 
     private void maybeCheckKernel() {
         if (!Extras.needKernelCheck(this, 12L * 3600L * 1000L)) {
-            showKernelNotice();
+            showNotices();
             return;
         }
         exec.execute(new Runnable() {
             @Override public void run() {
                 Extras.checkKernelUpdate(MainActivity.this, true);
                 runOnUiThread(new Runnable() {
-                    @Override public void run() { showKernelNotice(); }
+                    @Override public void run() { showNotices(); }
                 });
             }
         });
     }
 
-    private void showKernelNotice() {
+    private void showNotices() {
         if (txtKernelNotice == null) return;
         String n = Extras.kernelNotice(this);
-        if (n == null || n.isEmpty()) {
+        String sn = Extras.scriptNotice(this);
+        StringBuilder sb = new StringBuilder();
+        if (n != null && !n.isEmpty()) sb.append(I18n.tr(this, n));
+        if (sn != null && !sn.isEmpty()) {
+            if (sb.length() > 0) sb.append("\n");
+            sb.append(I18n.tr(this, sn));
+        }
+        if (sb.length() == 0) {
             txtKernelNotice.setVisibility(View.GONE);
         } else {
             txtKernelNotice.setVisibility(View.VISIBLE);
-            txtKernelNotice.setText(I18n.tr(this, n) + I18n.t(this, " · 点此查看"));
+            txtKernelNotice.setText(sb.toString());
         }
     }
 
@@ -706,6 +713,8 @@ public class MainActivity extends Activity {
             String l = raw.trim();
             if (l.startsWith("script=")) Extras.setScriptVersion(this, l.substring(7).trim());
         }
+        try { Extras.notifyScriptIfNeeded(this); } catch (Exception ignored) {}
+        showNotices();
         // 状态缓存：成功读到服务状态就存
         if (!state.isEmpty() || !proxy.isEmpty()) {
             if (I18n.isEnglish(this)) {

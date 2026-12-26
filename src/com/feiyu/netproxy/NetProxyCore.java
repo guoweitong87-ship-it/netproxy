@@ -324,8 +324,13 @@ public final class NetProxyCore {
             String out = root("for b in /data/adb/netproxy/sing-box /data/adb/netproxy/bin/sing-box /data/adb/netproxy/core/sing-box /data/adb/netproxy/binaries/sing-box; do [ -x \"$b\" ] && \"$b\" version 2>/dev/null | head -2 && break; done; which sing-box 2>/dev/null");
             for (String line : out.split("\n")) {
                 String t = line.trim();
-                if (t.startsWith("sing-box version ")) return t.substring("sing-box version ".length()).trim();
-                if (t.startsWith("sing-box ")) return t.substring("sing-box ".length()).trim();
+                if (t.isEmpty()) continue;
+                java.util.regex.Matcher m = java.util.regex.Pattern
+                        .compile("(\\d+\\.\\d+(?:\\.\\d+)?(?:-[A-Za-z0-9.\\-]+)?)").matcher(t);
+                if (m.find()) {
+                    String ver = m.group(1);
+                    return t.toLowerCase().contains("mihomo") ? ("mihomo " + ver) : ver;
+                }
             }
         } catch (Exception ignored) {}
         return "";

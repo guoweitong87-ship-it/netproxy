@@ -461,7 +461,11 @@ public class MoreActivity extends Activity {
                     ? (en ? "No cache yet (recorded after a successful status refresh)" : "暂无缓存（状态刷新成功后自动记录）")
                     : (en ? "Last " + at + ": " + Extras.cachedState(this) : "上次 " + at + "：" + Extras.cachedState(this)));
             String sv = Extras.scriptVersion(this);
-            versionHint.setText(en ? "Script v" + (sv.isEmpty() ? "unknown" : sv) : "后台脚本 v" + (sv.isEmpty() ? "未知" : sv));
+            String sn = Extras.scriptNotice(this);
+            versionHint.setText(sn.isEmpty()
+                    ? (en ? "Script v" + (sv.isEmpty() ? "unknown" : sv) : "后台脚本 v" + (sv.isEmpty() ? "未知" : sv))
+                    : I18n.tr(this, sn));
+            versionHint.setTextColor(android.graphics.Color.parseColor(sn.isEmpty() ? "#8BA1B7" : "#FFC66D"));
             android.widget.TextView kh = findViewById(R.id.txtKernelHint);
             if (kh != null) {
                 String kn = Extras.kernelNotice(this);

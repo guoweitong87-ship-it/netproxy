@@ -483,6 +483,12 @@ final class I18n {
         EN.put("检查失败：", "Check failed: ");
         EN.put("13. 「更多功能 → 内核版本」可检查 NetProxy 内核有没有新版；启动时每 12 小时自动查一次，有新版会在首页横幅提示并发通知。",
                 "13. More → Kernel version checks for a newer NetProxy kernel; it checks once every 12 hours on launch and shows a home banner plus a notification when an update exists.");
+        EN.put("后台组件有新版本 v", "Backend scripts update: v");
+        EN.put("（当前 v", " (current v");
+        EN.put("）· 点「安装 / 更新后台组件」", ") · tap Install / update components");
+        EN.put("后台组件有更新", "Backend components update");
+        EN.put("当前内核比最新发布还新（", "Current kernel is newer than the latest release (");
+        EN.put("），无需更新", "), no update needed");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");
@@ -701,7 +707,9 @@ final class I18n {
         if (s.startsWith("没找到 ")) return "Not found: " + s.substring(4);
         if (s.startsWith("已设定时 ")) return "Scheduled " + s.substring(6);
         if (s.startsWith("内核有新版 ")) return "Kernel update: " + s.substring(6);
+        if (s.startsWith("后台组件有新版本 v")) return "Backend scripts update: v" + s.substring(10);
         if (s.startsWith("内核已是最新（")) return "Kernel up to date (" + s.substring(8);
+        if (s.startsWith("当前内核比最新发布还新（")) return "Current kernel is newer than the latest release (" + s.substring(13);
         if (s.startsWith("服务=")) return "Service=" + s.substring(3);
         if (s.startsWith("出口节点=")) return "Exit node=" + s.substring(5);
         if (s.startsWith("导出节点=")) return "Exit node=" + s.substring(5);
