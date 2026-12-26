@@ -317,7 +317,7 @@ public final class NetProxyCore {
     private boolean writeRootFile(String path, String content) {
         try {
             String b64 = Base64.encodeToString(content.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
-            String out = root("umask 077; printf '%s' '" + b64 + "' | base64 -d > '" + path + ".tmp' && mv '" + path + ".tmp' '" + path + "' && echo WRITE_OK");
+            String out = root("cp -p '" + path + "' '" + path + ".bak' 2>/dev/null; umask 077; printf '%s' '" + b64 + "' | base64 -d > '" + path + ".tmp' && mv '" + path + ".tmp' '" + path + "' && echo WRITE_OK");
             return out.contains("WRITE_OK");
         } catch (Exception e) {
             return false;
