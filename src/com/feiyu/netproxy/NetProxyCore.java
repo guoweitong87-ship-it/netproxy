@@ -333,7 +333,11 @@ public final class NetProxyCore {
             try {
                 JSONObject netJ = new JSONObject(netRaw);
                 if (!netJ.has("auto_start")) {
-                    report.append("auto_start 字段缺失；");
+                    netJ.put("auto_start", true);
+                    if (writeRootFile("/data/adb/netproxy/config/netproxy.json", netJ.toString())) {
+                        changed = true;
+                        report.append("auto_start 已补开；");
+                    } else report.append("auto_start 字段缺失且写入失败；");
                 } else if (!netJ.optBoolean("auto_start", true)) {
                     netJ.put("auto_start", true);
                     if (writeRootFile("/data/adb/netproxy/config/netproxy.json", netJ.toString())) {
@@ -368,7 +372,41 @@ public final class NetProxyCore {
                             configDirty = true;
                             report.append("Auto 已补伪节点排除；");
                         }
+                        if (!o.has("interval")) { o.put("interval", "5m"); configDirty = true; report.append("Auto 已补测速间隔；"); }
+                        if (!o.has("tolerance")) { o.put("tolerance", 100); configDirty = true; report.append("Auto 已补容差；"); }
+                        if (!o.has("idle_timeout")) { o.put("idle_timeout", "30m"); configDirty = true; report.append("Auto 已补空闲回收；"); }
+                        if (o.optString("url", "").isEmpty()) { o.put("url", "https://www.gstatic.com/generate_204"); configDirty = true; report.append("Auto 已补测速地址；"); }
                     }
+                    JSONObject route = sj.optJSONObject("route");
+                    boolean playFound = false;
+                    boolean ipv6Rule = false;
+                    JSONArray rules = route != null ? route.optJSONArray("rules") : null;
+                    if (rules != null) {
+                        String[] playPkgs = new String[] {
+                                "com.android.vending", "com.google.android.gms", "com.google.android.gsf",
+                                "com.google.uid.shared", "com.google.android.play.games"
+                        };
+                        for (int i = 0; i < rules.length(); i++) {
+                            JSONObject r = rules.optJSONObject(i);
+                            if (r == null) continue;
+                            if (r.optInt("ip_version", 0) == 6 && "IPv6".equals(r.optString("outbound", ""))) ipv6Rule = true;
+                            JSONArray pkgs = r.optJSONArray("package_name");
+                            if (pkgs == null || playFound || !"Proxy".equals(r.optString("outbound", ""))) continue;
+                            playFound = true;
+                            boolean added = false;
+                            for (String target : playPkgs) {
+                                boolean has = false;
+                                for (int k = 0; k < pkgs.length(); k++) {
+                                    if (target.equals(pkgs.optString(k))) { has = true; break; }
+                                }
+                                if (!has) { pkgs.put(target); added = true; }
+                            }
+                            if (added) { configDirty = true; report.append("Play 分流包名已补齐；"); }
+                            else report.append("Play 分流完整；");
+                        }
+                    }
+                    if (!playFound) report.append("Play 分流规则未找到（需定点处理）；");
+                    report.append(ipv6Rule ? "IPv6 路由规则正常；" : "IPv6 路由规则未找到（需定点处理）；");
                     if (configDirty) {
                         if (writeRootFile("/data/adb/netproxy/config/singbox/config.json", sj.toString())) {
                             changed = true;

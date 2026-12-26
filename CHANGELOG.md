@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.6 — richer config repair
+- Config repair now also fills missing Auto interval/tolerance/idle_timeout/url fields.
+- Ensures Google Play/Google service packages exist in the Play package rule (if a Proxy package rule is present), and reports IPv6 route-rule state.
+- Missing IPv6 route/rule or Play rule remains a reported targeted issue; DNS/IPv6/routing rules are not reset.
+
 ## 5.5 — one-tap optimal setup & safe config repair
 - Add「一键最优配置」in the proxy card and AI action `optimize`: clear pause, ensure service, Proxy=Auto, fastest measured Speed node, clear game lock and start guard.
 - Add「配置修复」button beside Self-repair and AI action `config_repair`: repair `auto_start=false`, remove `block` from Auto, fill Auto fake-node `exclude` if empty; report DNS DoH/strategy/IPv6 group; do not reset DNS, IPv6 or routing rules.
