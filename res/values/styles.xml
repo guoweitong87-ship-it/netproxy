@@ -53,4 +53,25 @@
     <item name="android:maxLines">1</item>
     <item name="android:ellipsize">end</item>
   </style>
+  <style name="RowBox">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginTop">10dp</item>
+    <item name="android:padding">13dp</item>
+    <item name="android:orientation">vertical</item>
+    <item name="android:background">@drawable/bg_row</item>
+    <item name="android:clickable">true</item>
+    <item name="android:focusable">true</item>
+    <item name="android:foreground">?android:attr/selectableItemBackground</item>
+  </style>
+  <style name="RowTitle">
+    <item name="android:textColor">@color/text</item>
+    <item name="android:textSize">14sp</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+  </style>
+  <style name="RowHint">
+    <item name="android:textColor">@color/muted</item>
+    <item name="android:textSize">11sp</item>
+    <item name="android:layout_marginTop">3dp</item>
+  </style>
 </resources>

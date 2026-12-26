@@ -196,6 +196,9 @@ public class MainActivity extends Activity {
         findViewById(R.id.btnLogs).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, LogActivity.class)); }
         });
+        findViewById(R.id.btnMore).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, MoreActivity.class)); }
+        });
         txtLang.setText(I18n.isEnglish(this) ? "中文" : "EN");
         findViewById(R.id.txtLang).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showLanguageDialog(); }
@@ -235,7 +238,6 @@ public class MainActivity extends Activity {
         floatAnim.setStartDelay(300);
         floatAnim.setRepeatCount(ObjectAnimator.INFINITE);
         floatAnim.start();
-        addMoreButton();
         checkRootOnStart();
         try {
             String v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
@@ -254,175 +256,6 @@ public class MainActivity extends Activity {
     @Override protected void onPause() {
         super.onPause();
         refreshHandler.removeCallbacks(refreshTick);
-    }
-
-    // ================= 7.0 更多功能 =================
-    private void addMoreButton() {
-        try {
-            if (!(txtCredit.getParent() instanceof LinearLayout)) return;
-            LinearLayout root = (LinearLayout) txtCredit.getParent();
-            Button b = new Button(this);
-            b.setText("更多功能");
-            b.setAllCaps(false);
-            b.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { showMoreMenu(); }
-            });
-            int idx = root.indexOfChild(txtCredit);
-            root.addView(b, Math.max(0, idx));
-        } catch (Exception ignored) {}
-    }
-
-    private void showInfo(final String title, final String msg) {
-        try {
-            new AlertDialog.Builder(MainActivity.this).setTitle(title).setMessage(msg)
-                    .setPositiveButton("好", null).show();
-        } catch (Exception e) {
-            txtOutput.setText(title + "：" + msg);
-        }
-    }
-
-    private void bgTask(final String label, final java.util.concurrent.Callable<String> task) {
-        txtOutput.setText(label + "…");
-        exec.execute(new Runnable() {
-            @Override public void run() {
-                String r;
-                try { r = task.call(); }
-                catch (Exception e) { r = "失败：" + e.getMessage(); }
-                final String out = r;
-                runOnUiThread(new Runnable() {
-                    @Override public void run() {
-                        txtOutput.setText(out);
-                        showInfo(label, out);
-                        refreshStatus();
-                    }
-                });
-            }
-        });
-    }
-
-    private void showMoreMenu() {
-        String[] items = new String[] {
-            "状态缓存", "节点延迟历史", "条件自动切换规则", "分应用直连",
-            "游戏列表导出", "游戏列表导入", "一键回滚配置",
-            "配置对比（netproxy.json）", "配置对比（sing-box config.json）",
-            "检查更新", "脚本版本 / AI 记忆"
-        };
-        new AlertDialog.Builder(this).setTitle("更多功能").setItems(items, new DialogInterface.OnClickListener() {
-            @Override public void onClick(DialogInterface d, int which) {
-                switch (which) {
-                    case 0: {
-                        String at = Extras.cachedAt(MainActivity.this);
-                        showInfo("状态缓存", at.isEmpty() ? "还没有缓存" : Extras.cachedState(MainActivity.this) + "\n记录于 " + at);
-                        break;
-                    }
-                    case 1: showInfo("节点延迟历史", Extras.delayReport(MainActivity.this)); break;
-                    case 2: editRules(); break;
-                    case 3: editDirectApp(); break;
-                    case 4: bgTask("导出游戏列表", new java.util.concurrent.Callable<String>() {
-                        @Override public String call() { return Extras.exportGames(MainActivity.this); }
-                    }); break;
-                    case 5: bgTask("导入游戏列表", new java.util.concurrent.Callable<String>() {
-                        @Override public String call() { return Extras.importGames(MainActivity.this); }
-                    }); break;
-                    case 6: {
-                        confirm("一键回滚配置", "会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？", new Runnable() {
-                            @Override public void run() {
-                                bgTask("一键回滚", new java.util.concurrent.Callable<String>() {
-                                    @Override public String call() { return Extras.rollback(MainActivity.this); }
-                                });
-                            }
-                        });
-                        break;
-                    }
-                    case 7: showInfo("配置对比 · netproxy.json", Extras.diffConfig(MainActivity.this, "net")); break;
-                    case 8: showInfo("配置对比 · sing-box", Extras.diffConfig(MainActivity.this, "sing")); break;
-                    case 9: checkUpdateDialog(); break;
-                    case 10: {
-                        String ver = "";
-                        try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) {}
-                        String sv = Extras.scriptVersion(MainActivity.this);
-                        String mem = Extras.aiMemory(MainActivity.this);
-                        showInfo("脚本版本 / AI 记忆",
-                                "App v" + ver + "\n后台脚本 v" + (sv.isEmpty() ? "未知（点安装/更新后台组件）" : sv)
-                                + "\n\nAI 记忆：" + (mem.isEmpty() ? "（空）" : mem));
-                        break;
-                    }
-                }
-            }
-        }).show();
-    }
-
-    private void editRules() {
-        final EditText et = new EditText(this);
-        et.setSingleLine(false);
-        et.setText(Extras.rulesText(this));
-        et.setHint("enabled=1\nwifi=proxy_on\ncell=none\nnight_start=23:00\nnight_end=07:00\nnight=proxy_off\nlowbatt=20\nlowbatt_action=proxy_off");
-        new AlertDialog.Builder(this).setTitle("条件自动切换规则")
-                .setMessage("enabled=0 关闭。动作：proxy_on / proxy_off / game_on / game_off / 留空")
-                .setView(et)
-                .setPositiveButton("保存并启用", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int w) {
-                        final String text = et.getText().toString();
-                        bgTask("保存规则", new java.util.concurrent.Callable<String>() {
-                            @Override public String call() { Extras.saveRules(MainActivity.this, text); return "规则已保存，守护会每 30 秒检查一次"; }
-                        });
-                    }
-                })
-                .setNeutralButton("保存并停用", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int w) {
-                        final String text = et.getText().toString().replace("enabled=1", "enabled=0");
-                        bgTask("保存规则", new java.util.concurrent.Callable<String>() {
-                            @Override public String call() { Extras.saveRules(MainActivity.this, text); return "规则已保存并停用"; }
-                        });
-                    }
-                })
-                .setNegativeButton("取消", null).show();
-    }
-
-    private void editDirectApp() {
-        final EditText et = new EditText(this);
-        et.setHint("包名，如 com.example.app");
-        new AlertDialog.Builder(this).setTitle("分应用直连")
-                .setMessage("输入包名加入直连规则，或从直连规则里移出；改动会备份 .bak 并重启 NetProxy。当前直连：" + Extras.directApps(this))
-                .setView(et)
-                .setPositiveButton("加入直连", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int w) {
-                        final String pkg = et.getText().toString().trim();
-                        if (pkg.isEmpty()) { toast("先填包名"); return; }
-                        bgTask("分应用直连", new java.util.concurrent.Callable<String>() {
-                            @Override public String call() { return Extras.editDirectApps(MainActivity.this, new String[] { pkg }, true); }
-                        });
-                    }
-                })
-                .setNeutralButton("移出直连", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int w) {
-                        final String pkg = et.getText().toString().trim();
-                        if (pkg.isEmpty()) { toast("先填包名"); return; }
-                        bgTask("分应用直连", new java.util.concurrent.Callable<String>() {
-                            @Override public String call() { return Extras.editDirectApps(MainActivity.this, new String[] { pkg }, false); }
-                        });
-                    }
-                })
-                .setNegativeButton("取消", null).show();
-    }
-
-    private void checkUpdateDialog() {
-        final EditText et = new EditText(this);
-        et.setHint("owner/repo，如 someone/FeiyuNetProxy");
-        et.setText(Extras.p(this).getString("updateRepo", ""));
-        new AlertDialog.Builder(this).setTitle("检查更新")
-                .setMessage("填写 GitHub 仓库（owner/repo），从 releases 取最新版本号")
-                .setView(et)
-                .setPositiveButton("保存并检查", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int w) {
-                        final String repo = et.getText().toString().trim();
-                        Extras.p(MainActivity.this).edit().putString("updateRepo", repo).commit();
-                        bgTask("检查更新", new java.util.concurrent.Callable<String>() {
-                            @Override public String call() { return Extras.checkUpdate(MainActivity.this); }
-                        });
-                    }
-                })
-                .setNegativeButton("取消", null).show();
     }
 
     private void pickApp() {

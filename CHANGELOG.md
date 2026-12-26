@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.1 — redesigned more-features UI
+- 主页新增「更多功能」卡片入口，进入独立的 MoreActivity 页面（深海底色 + 分组卡片：自动化 / 配置与备份 / 系统），不再用系统默认 Button 和列表弹窗。
+- 自动切换规则、分应用直连、检查更新改为带样式输入框的对话框；页面底部有结果区显示执行输出。
+- 补充更多功能页的英文文案。
+
 ## 7.0 — stability, conditions, AI memory
 - Guard alerts: notification when the guard daemon is stopped; auto-restart guard and game-auto when root is available (temporary root).
 - State cache: last good service/proxy/daemon summary with timestamp, shown when the API is unreadable.

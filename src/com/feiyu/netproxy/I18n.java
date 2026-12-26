@@ -263,6 +263,38 @@ final class I18n {
         EN.put("否", "No");
         EN.put("开", "On");
         EN.put("关", "Off");
+        EN.put("更多功能", "More");
+        EN.put("自动化 · 配置与备份 · 系统", "Automation · Config & backup · System");
+        EN.put("条件自动切换 · 分应用直连 · 延迟历史 · 导入导出 · 回滚与对比 · 更新检查",
+                "Condition rules · Per-app direct · Delay history · Import/export · Rollback & diff · Update check");
+        EN.put("进入更多功能", "Open more features");
+        EN.put("自动化", "Automation");
+        EN.put("配置与备份", "Config & backup");
+        EN.put("系统", "System");
+        EN.put("条件自动切换", "Condition rules");
+        EN.put("按 WiFi / 蜂窝、夜间时段、低电量自动切换代理或游戏模式",
+                "Auto proxy/game switch by Wi-Fi/cellular, night window and low battery");
+        EN.put("分应用直连", "Per-app direct");
+        EN.put("把指定包名加入或移出直连规则", "Add or remove package names in the direct rule");
+        EN.put("节点延迟历史", "Node delay history");
+        EN.put("查看各节点最近测速；连续变慢的节点会被避开",
+                "Recent latency per node; nodes that keep slowing are avoided");
+        EN.put("一键回滚配置", "One-tap rollback");
+        EN.put("用 .bak 覆盖当前 netproxy.json 与 sing-box 配置并重启",
+                "Restore netproxy.json and sing-box config from .bak and restart");
+        EN.put("配置对比 · netproxy.json", "Config diff · netproxy.json");
+        EN.put("配置对比 · sing-box", "Config diff · sing-box");
+        EN.put("与 .bak 逐行对比", "Line diff against .bak");
+        EN.put("导出游戏列表", "Export game list");
+        EN.put("写到 Download/DSH-Go/game-list.txt", "Write to Download/DSH-Go/game-list.txt");
+        EN.put("导入游戏列表", "Import game list");
+        EN.put("从 Download/DSH-Go/game-list.txt 读取并覆盖", "Read from Download/DSH-Go/game-list.txt and replace");
+        EN.put("状态缓存", "State cache");
+        EN.put("查看上次成功读取的服务状态与时间", "Last successful service state and time");
+        EN.put("脚本版本 / AI 记忆", "Script version / AI memory");
+        EN.put("查看 App 与后台脚本版本、AI 记住的偏好", "App and script version, saved AI preferences");
+        EN.put("检查更新", "Check for updates");
+        EN.put("从 GitHub Releases 取最新版本号", "Read the latest version from GitHub Releases");
     }
 
     private I18n() {}

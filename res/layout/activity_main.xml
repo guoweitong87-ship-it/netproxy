@@ -549,6 +549,25 @@
             android:elevation="2dp"
             android:padding="18dp"
             android:layout_marginTop="14dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="更多功能" style="@style/CardTitle" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="条件自动切换 · 分应用直连 · 延迟历史 · 导入导出 · 回滚与对比 · 更新检查" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="2dp" />
+            <Button
+                android:id="@+id/btnMore"
+                style="@style/BtnSecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="进入更多功能" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:elevation="2dp"
+            android:padding="18dp"
+            android:layout_marginTop="14dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="使用提示" style="@style/CardTitle" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="1. 首次使用先点「安装 / 更新后台组件」；临时 root 重启后需要重新授权。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="2. 关闭「自动识别游戏」后只认游戏列表；列表可输入包名，也可点「选择」从已安装应用添加。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
