@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0 — AI 深嵌与分级权限
+- AI 管家动作扩到全功能：新增 list_nodes、set_speed:节点、set_proxy:节点、add_game:包名、remove_game:包名、export_settings、import_settings、dev_on、dev_off，配合原有开关/自修复/规则/定时/记忆动作。
+- 新增三级 AI 权限开关（设置 → 模型设置）：网络开关（代理、游戏模式、切节点，默认开）、规则与列表（自动开关、条件规则、游戏列表、定时，默认关）、高级操作（规则全文、直连应用、导入导出、开发者模式，默认关）；动作越权会被拒绝并提示去开启。
+
 ## 2.0.4 — 权限管理弹窗重排
 - 权限管理弹窗底栏只留「关闭」；未授权的请求项（请求通知权限 / 请求 root 授权）改为正文下方可点行，已授权的显示灰色状态文字不再重复显示按钮。
 - FeiyuDialog 新增 infoWithBody(title, body)。

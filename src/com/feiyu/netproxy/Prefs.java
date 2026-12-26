@@ -54,4 +54,28 @@ final class Prefs {
     static void setAutoNode(Context c, boolean on) {
         p(c).edit().putBoolean("autoNode", on).commit();
     }
+
+    static boolean aiNetwork(Context c) {
+        return p(c).getBoolean("aiNetwork", true);
+    }
+
+    static void setAiNetwork(Context c, boolean on) {
+        p(c).edit().putBoolean("aiNetwork", on).commit();
+    }
+
+    static boolean aiRules(Context c) {
+        return p(c).getBoolean("aiRules", false);
+    }
+
+    static void setAiRules(Context c, boolean on) {
+        p(c).edit().putBoolean("aiRules", on).commit();
+    }
+
+    static boolean aiAdvanced(Context c) {
+        return p(c).getBoolean("aiAdvanced", false);
+    }
+
+    static void setAiAdvanced(Context c, boolean on) {
+        p(c).edit().putBoolean("aiAdvanced", on).commit();
+    }
 }

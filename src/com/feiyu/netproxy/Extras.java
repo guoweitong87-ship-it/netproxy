@@ -538,4 +538,16 @@ final class Extras {
             return "导入失败：" + e.getMessage();
         }
     }
+
+    static String addGamePackage(Context c, String pkg) {
+        if (pkg == null || !pkg.matches("[A-Za-z0-9._]+")) return "包名格式不对";
+        String out = root("f=/data/adb/game-mode-games.txt; touch \"$f\"; if grep -qxF '" + pkg + "' \"$f\"; then echo exists; else echo '" + pkg + "' >> \"$f\"; echo added; fi");
+        return out.contains("added") ? "已加入游戏列表：" + pkg : (out.contains("exists") ? "已在游戏列表：" + pkg : "写入失败");
+    }
+
+    static String removeGamePackage(Context c, String pkg) {
+        if (pkg == null || !pkg.matches("[A-Za-z0-9._]+")) return "包名格式不对";
+        String out = root("f=/data/adb/game-mode-games.txt; if [ -f \"$f\" ]; then grep -vxF '" + pkg + "' \"$f\" > \"$f.tmp\"; mv \"$f.tmp\" \"$f\"; echo removed; else echo none; fi");
+        return out.contains("removed") ? "已移出游戏列表：" + pkg : "没有这个包名";
+    }
 }

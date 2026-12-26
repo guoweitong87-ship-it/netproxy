@@ -286,16 +286,22 @@ public class ChatActivity extends Activity {
                 + "；自动游戏=" + (s.gameAuto ? "开" : "关")
                 + "；自动识别=" + (s.autoDetect ? "开" : "关")
                 + "；自动选节点=" + (s.autoNode ? "开" : "关") + "。\n"
-                + "自修复=" + (Prefs.aiSelfRepair(this) ? "开" : "关") + "；脚本版本=" + (Extras.scriptVersion(this).isEmpty() ? "未知" : Extras.scriptVersion(this)) + "。\n"
+                + "自修复=" + (Prefs.aiSelfRepair(this) ? "开" : "关")
+                + "；网络开关=" + (Prefs.aiNetwork(this) ? "开" : "关")
+                + "；规则与列表=" + (Prefs.aiRules(this) ? "开" : "关")
+                + "；高级操作=" + (Prefs.aiAdvanced(this) ? "开" : "关")
+                + "；脚本版本=" + (Extras.scriptVersion(this).isEmpty() ? "未知" : Extras.scriptVersion(this)) + "。\n"
                 + "用户偏好记忆：" + (Extras.aiMemory(this).isEmpty() ? "（无）" : Extras.aiMemory(this)) + "\n"
                 + "已设定时：" + Extras.schedules(this) + "\n"
-                + "全部动作：none|proxy_on|proxy_off|game_on|game_off|restart_service|clear_pause|self_repair|optimize|config_repair"
+                + "全部动作：none|proxy_on|proxy_off|game_on|game_off|set_speed:节点名|set_proxy:节点名|list_nodes|restart_service|clear_pause|self_repair|optimize|config_repair"
                 + "|auto_detect_on|auto_detect_off|auto_node_on|auto_node_off|rollback|status|logs|delays|rules_on|rules_off"
-                + "|export_games|import_games|check_update|remember:文本|schedule:HH:MM 动作\n"
+                + "|export_games|import_games|add_game:包名|remove_game:包名|export_settings|import_settings|dev_on|dev_off|check_update|remember:文本|schedule:HH:MM 动作\n"
                 + "若用户明确要求或日志异常，只输出一个 JSON 对象，不要解释、不要代码块："
                 + "{\"reply\":\"要对用户说的话\",\"action\":\"上面之一\"}。\n"
                 + "用户说「记住……」用 remember:文本；说「几点做什么」用 schedule:HH:MM proxy_on|proxy_off|game_on|game_off；"
-                + "要看状态用 status，看日志用 logs，查延迟用 delays，回滚配置用 rollback，检查更新用 check_update。\n"
+                + "要看状态用 status，看日志用 logs，查延迟用 delays，回滚配置用 rollback，检查更新用 check_update；"
+                + "列节点用 list_nodes，切节点用 set_speed:节点名 / set_proxy:节点名；增删游戏用 add_game:包名 / remove_game:包名。\n"
+                + "权限不足时会拒绝；可提示用户去设置里打开对应的 AI 权限开关。\n"
                 + (Extras.devMode(this)
                     ? "开发者模式已开启，额外允许：rules_set:条件规则全文；direct_add:包名；direct_remove:包名；clear_schedules；clear_delays。\n"
                     : "开发者模式未开启，规则类修改动作会被拒绝。\n")
@@ -329,27 +335,32 @@ public class ChatActivity extends Activity {
         try {
             if (action != null && action.startsWith("rules_set:")) {
                 if (!Extras.devMode(this)) return "开发者模式未开启";
+                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
                 String t = action.substring("rules_set:".length()).trim();
                 Extras.saveRules(this, t);
                 return "条件规则已写入";
             }
             if (action != null && action.startsWith("direct_add:")) {
                 if (!Extras.devMode(this)) return "开发者模式未开启";
+                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
                 String pkg = action.substring("direct_add:".length()).trim();
                 return Extras.editDirectApps(this, new String[] { pkg }, true);
             }
             if (action != null && action.startsWith("direct_remove:")) {
                 if (!Extras.devMode(this)) return "开发者模式未开启";
+                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
                 String pkg = action.substring("direct_remove:".length()).trim();
                 return Extras.editDirectApps(this, new String[] { pkg }, false);
             }
             if ("clear_schedules".equals(action)) {
                 if (!Extras.devMode(this)) return "开发者模式未开启";
+                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
                 Extras.clearSchedules(this);
                 return "定时任务已清空";
             }
             if ("clear_delays".equals(action)) {
                 if (!Extras.devMode(this)) return "开发者模式未开启";
+                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
                 Extras.clearDelays(this);
                 return "延迟历史已清空";
             }
@@ -362,6 +373,7 @@ public class ChatActivity extends Activity {
                 return "记住了";
             }
             if (action != null && action.startsWith("schedule:")) {
+                if (!Prefs.aiRules(this)) return "规则与列表操作未授权";
                 String rest = action.substring("schedule:".length()).trim();
                 String[] parts = rest.split("[\\s:]+");
                 if (parts.length >= 3) {
@@ -378,10 +390,57 @@ public class ChatActivity extends Activity {
                 }
                 return "定时格式不对，要 HH:MM 动作";
             }
-            if ("proxy_on".equals(action)) return core.setProxyEnabled(true);
-            if ("proxy_off".equals(action)) return core.setProxyEnabled(false);
-            if ("game_on".equals(action)) return core.setGameMode(true);
-            if ("game_off".equals(action)) return core.setGameMode(false);
+            if ("proxy_on".equals(action)) { if (!Prefs.aiNetwork(this)) return "网络操作未授权"; return core.setProxyEnabled(true); }
+            if ("proxy_off".equals(action)) { if (!Prefs.aiNetwork(this)) return "网络操作未授权"; return core.setProxyEnabled(false); }
+            if ("game_on".equals(action)) { if (!Prefs.aiNetwork(this)) return "网络操作未授权"; return core.setGameMode(true); }
+            if ("game_off".equals(action)) { if (!Prefs.aiNetwork(this)) return "网络操作未授权"; return core.setGameMode(false); }
+            if ("list_nodes".equals(action)) {
+                org.json.JSONArray ns = core.autoNodes();
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < ns.length(); i++) {
+                    org.json.JSONObject n = ns.optJSONObject(i);
+                    if (n == null) continue;
+                    if (sb.length() > 0) sb.append("；");
+                    sb.append(n.optString("tag", "")).append(" ").append(n.optInt("delay", 0) > 0 ? n.optInt("delay", 0) + "ms" : "—");
+                }
+                return sb.length() == 0 ? "读不到节点列表" : sb.toString();
+            }
+            if (action != null && action.startsWith("set_speed:")) {
+                if (!Prefs.aiNetwork(this)) return "网络操作未授权";
+                return core.setSpeedNode(action.substring("set_speed:".length()).trim());
+            }
+            if (action != null && action.startsWith("set_proxy:")) {
+                if (!Prefs.aiNetwork(this)) return "网络操作未授权";
+                String tag = action.substring("set_proxy:".length()).trim();
+                if ("Auto".equals(tag)) { core.setProxyNode("Auto"); return "Proxy 已切到 Auto"; }
+                return core.setProxyNode(tag);
+            }
+            if (action != null && action.startsWith("add_game:")) {
+                if (!Prefs.aiRules(this)) return "规则与列表操作未授权";
+                return Extras.addGamePackage(this, action.substring("add_game:".length()).trim());
+            }
+            if (action != null && action.startsWith("remove_game:")) {
+                if (!Prefs.aiRules(this)) return "规则与列表操作未授权";
+                return Extras.removeGamePackage(this, action.substring("remove_game:".length()).trim());
+            }
+            if ("export_settings".equals(action)) {
+                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
+                return Extras.exportSettings(this);
+            }
+            if ("import_settings".equals(action)) {
+                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
+                return Extras.importSettings(this);
+            }
+            if ("dev_on".equals(action)) {
+                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
+                Extras.setDevMode(this, true);
+                return "开发者模式已开启";
+            }
+            if ("dev_off".equals(action)) { Extras.setDevMode(this, false); return "开发者模式已关闭"; }
+            if ("check_update".equals(action)) {
+                if (!Prefs.aiAdvanced(this)) return "高级操作未授权";
+                return Extras.checkUpdate(this);
+            }
             if ("restart_service".equals(action)) {
                 if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
                 return core.restartService();
@@ -402,10 +461,10 @@ public class ChatActivity extends Activity {
                 if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
                 return core.repairConfig();
             }
-            if ("auto_detect_on".equals(action)) { Prefs.setAutoDetect(this, true); return core.setAutoDetect(true); }
-            if ("auto_detect_off".equals(action)) { Prefs.setAutoDetect(this, false); return core.setAutoDetect(false); }
-            if ("auto_node_on".equals(action)) { Prefs.setAutoNode(this, true); return core.setAutoNode(true); }
-            if ("auto_node_off".equals(action)) { Prefs.setAutoNode(this, false); return core.setAutoNode(false); }
+            if ("auto_detect_on".equals(action)) { if (!Prefs.aiRules(this)) return "规则与列表操作未授权"; Prefs.setAutoDetect(this, true); return core.setAutoDetect(true); }
+            if ("auto_detect_off".equals(action)) { if (!Prefs.aiRules(this)) return "规则与列表操作未授权"; Prefs.setAutoDetect(this, false); return core.setAutoDetect(false); }
+            if ("auto_node_on".equals(action)) { if (!Prefs.aiRules(this)) return "规则与列表操作未授权"; Prefs.setAutoNode(this, true); return core.setAutoNode(true); }
+            if ("auto_node_off".equals(action)) { if (!Prefs.aiRules(this)) return "规则与列表操作未授权"; Prefs.setAutoNode(this, false); return core.setAutoNode(false); }
             if ("rollback".equals(action)) {
                 if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
                 return Extras.rollback(this);
@@ -417,20 +476,21 @@ public class ChatActivity extends Activity {
             }
             if ("delays".equals(action)) return Extras.delayReport(this);
             if ("rules_on".equals(action)) {
+                if (!Prefs.aiRules(this)) return "规则与列表操作未授权";
                 String t = Extras.rulesText(this);
                 String r = t.contains("enabled=") ? t.replace("enabled=0", "enabled=1") : ("enabled=1\n" + t);
                 Extras.saveRules(this, r);
                 return "条件规则已启用";
             }
             if ("rules_off".equals(action)) {
+                if (!Prefs.aiRules(this)) return "规则与列表操作未授权";
                 String t = Extras.rulesText(this);
                 String r = t.contains("enabled=") ? t.replace("enabled=1", "enabled=0") : t;
                 Extras.saveRules(this, r);
                 return "条件规则已停用";
             }
-            if ("export_games".equals(action)) return Extras.exportGames(this);
-            if ("import_games".equals(action)) return Extras.importGames(this);
-            if ("check_update".equals(action)) return Extras.checkUpdate(this);
+            if ("export_games".equals(action)) { if (!Prefs.aiRules(this)) return "规则与列表操作未授权"; return Extras.exportGames(this); }
+            if ("import_games".equals(action)) { if (!Prefs.aiRules(this)) return "规则与列表操作未授权"; return Extras.importGames(this); }
             if ("status".equals(action)) {
                 NetProxyCore.State st = core.readState();
                 return "服务=" + (st.serviceState.isEmpty() ? "未知" : st.serviceState)
@@ -558,6 +618,21 @@ public class ChatActivity extends Activity {
         repair.setTextColor(col(R.color.text));
         repair.setChecked(Prefs.aiSelfRepair(this));
         box.addView(repair);
+        CheckBox netSwitch = new CheckBox(this);
+        netSwitch.setText("允许 AI 开关代理与游戏模式、切节点");
+        netSwitch.setTextColor(col(R.color.text));
+        netSwitch.setChecked(Prefs.aiNetwork(this));
+        box.addView(netSwitch);
+        CheckBox rulesSwitch = new CheckBox(this);
+        rulesSwitch.setText("允许 AI 改自动开关、条件规则与游戏列表");
+        rulesSwitch.setTextColor(col(R.color.text));
+        rulesSwitch.setChecked(Prefs.aiRules(this));
+        box.addView(rulesSwitch);
+        CheckBox advSwitch = new CheckBox(this);
+        advSwitch.setText("允许 AI 高级操作（规则全文、直连应用、导入导出、开发者模式）");
+        advSwitch.setTextColor(col(R.color.text));
+        advSwitch.setChecked(Prefs.aiAdvanced(this));
+        box.addView(advSwitch);
 
         ScrollView sv = new ScrollView(this);
         sv.addView(box);
@@ -566,6 +641,9 @@ public class ChatActivity extends Activity {
                 ai.save(base.getText().toString(), model.getText().toString(), key.getText().toString());
                 Prefs.setAiLogs(ChatActivity.this, logs.isChecked());
                 Prefs.setAiSelfRepair(ChatActivity.this, repair.isChecked());
+                Prefs.setAiNetwork(ChatActivity.this, netSwitch.isChecked());
+                Prefs.setAiRules(ChatActivity.this, rulesSwitch.isChecked());
+                Prefs.setAiAdvanced(ChatActivity.this, advSwitch.isChecked());
                 refreshModelLabel();
                 Toast.makeText(ChatActivity.this, "已保存", Toast.LENGTH_SHORT).show();
             }
