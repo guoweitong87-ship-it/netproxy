@@ -530,6 +530,16 @@ final class I18n {
         EN.put("软件", "Software");
         EN.put("后台组件", "Backend");
         EN.put("内核", "Kernel");
+        EN.put("大肥鱼（鲸鱼娘）· 自动选路", "Dafeiyu (whale girl) · Auto route");
+        EN.put("溟月 · 点击看署名", "Mingyue · tap for credit");
+        EN.put("大肥鱼（鲸鱼娘） · 本地控制 · 不上传数据", "Dafeiyu (whale girl) · Local control · No upload");
+        EN.put("已配置", "Configured");
+        EN.put("已执行：", "Done: ");
+        EN.put("出了点问题：", "Something went wrong: ");
+        EN.put("清空对话", "Clear chat");
+        EN.put("帮我做一次一键最优配置", "Run one-tap optimal setup");
+        EN.put("看看最近的运行日志有没有异常", "Check recent logs for problems");
+        EN.put("已设定时：", "Scheduled: ");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

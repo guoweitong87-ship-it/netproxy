@@ -150,7 +150,7 @@ final class ChatPage {
 
     private void refreshModelLabel() {
         if (ai.getApiKey().isEmpty()) modelLabel.setText("模型未配置 · 点右上角设置");
-        else modelLabel.setText(ai.getModel() + " · 已配置");
+        else modelLabel.setText(ai.getModel() + " · " + I18n.t(host, "已配置"));
         I18n.localize(host);
     }
 

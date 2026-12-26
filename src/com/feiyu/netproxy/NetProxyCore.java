@@ -307,7 +307,7 @@ public final class NetProxyCore {
                 String[] keys = new String[] { "kernel_version", "singbox_version", "core_version", "version" };
                 for (String k : keys) {
                     String v = d.optString(k, "").trim();
-                    if (!v.isEmpty()) return v;
+                    if (!v.isEmpty()) return normKernel(v);
                 }
             }
         } catch (Exception ignored) {}
@@ -317,7 +317,7 @@ public final class NetProxyCore {
             String ver = v.optString("version", "").trim();
             if (!ver.isEmpty()) {
                 String meta = v.optString("meta", "").trim();
-                return meta.isEmpty() ? ver : (ver + " " + meta);
+                return normKernel(meta.isEmpty() ? ver : (ver + " " + meta));
             }
         } catch (Exception ignored) {}
         try {
@@ -334,6 +334,14 @@ public final class NetProxyCore {
             }
         } catch (Exception ignored) {}
         return "";
+    }
+
+    private static String normKernel(String v) {
+        if (v == null) return "";
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("(\\d+\\.\\d+(?:\\.\\d+)?(?:-[A-Za-z0-9.\\-]+)?)").matcher(v);
+        String out = m.find() ? m.group(1) : v.trim();
+        return v.toLowerCase().contains("mihomo") ? ("mihomo " + out) : out;
     }
 
     private JSONObject getRaw(String url, String token) throws Exception {
