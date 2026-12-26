@@ -81,32 +81,32 @@
             android:layout_marginTop="16dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="自动化" style="@style/CardTitle" />
 
-            <LinearLayout android:id="@+id/rowRules" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowRules" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="条件自动切换" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="按 WiFi / 蜂窝、夜间时段、低电量自动切换代理或游戏模式" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowNodes" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowNodes" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="节点面板" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="查看 Auto 组节点与延迟，点选切换 Speed / Proxy" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowBackup" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowBackup" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="导出设置" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="规则、定时、AI 记忆与开关导出到 netproxy-settings.json" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowRestore" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowRestore" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="导入设置" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="从 netproxy-settings.json 读回设置" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowDirect" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowDirect" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="分应用直连" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="把指定包名加入或移出直连规则" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowDelays" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowDelays" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="节点延迟历史" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="查看各节点最近测速；连续变慢的节点会被避开" style="@style/RowHint" />
             </LinearLayout>
@@ -123,27 +123,27 @@
             android:layout_marginTop="12dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="配置与备份" style="@style/CardTitle" />
 
-            <LinearLayout android:id="@+id/rowRollback" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowRollback" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="一键回滚配置" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="用 .bak 覆盖当前 netproxy.json 与 sing-box 配置并重启" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowDiffNet" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowDiffNet" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="配置对比 · netproxy.json" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="与 .bak 逐行对比" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowDiffSing" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowDiffSing" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="配置对比 · sing-box" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="与 .bak 逐行对比" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowExport" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowExport" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="导出游戏列表" style="@style/RowTitle" />
                 <TextView android:id="@+id/txtExportHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="写到 Download/FeiyuNetProxy/game-list.txt" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowImport" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowImport" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="导入游戏列表" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="从 Download/FeiyuNetProxy/game-list.txt 读取并覆盖" style="@style/RowHint" />
             </LinearLayout>
@@ -160,27 +160,27 @@
             android:layout_marginTop="12dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="系统" style="@style/CardTitle" />
 
-            <LinearLayout android:id="@+id/rowCache" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowCache" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="状态缓存" style="@style/RowTitle" />
                 <TextView android:id="@+id/txtCacheHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="查看上次成功读取的服务状态与时间" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowVersion" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowVersion" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="脚本版本 / AI 记忆" style="@style/RowTitle" />
                 <TextView android:id="@+id/txtVersionHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="查看 App 与后台脚本版本、AI 记住的偏好" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowPerms" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowPerms" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="权限管理" style="@style/RowTitle" />
                 <TextView android:id="@+id/txtPermsHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="查看通知、root 与采集权限并重新申请" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowKernel" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowKernel" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="内核版本" style="@style/RowTitle" />
                 <TextView android:id="@+id/txtKernelHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="检查 NetProxy 内核是否有新版本" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowUpdate" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowUpdate" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="检查更新" style="@style/RowTitle" />
                 <TextView android:id="@+id/txtUpdateHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="从 GitHub Releases 取最新版本号" style="@style/RowHint" />
             </LinearLayout>
@@ -199,32 +199,32 @@
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="开发者" style="@style/CardTitle" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="默认关闭。开启后可手动改配置与规则，改前自动备份 .bak。" style="@style/RowHint" />
 
-            <LinearLayout android:id="@+id/rowDevMode" style="@style/RowBox">
+            <LinearLayout android:id="@+id/rowDevMode" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="开发者模式" style="@style/RowTitle" />
                 <TextView android:id="@+id/txtDevMode" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="已关闭" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowEditNet" style="@style/RowBox" android:visibility="gone">
+            <LinearLayout android:id="@+id/rowEditNet" style="@style/RowItem" android:visibility="gone">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="编辑 netproxy.json" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="先备份 .bak，写回后重启 NetProxy" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowEditSing" style="@style/RowBox" android:visibility="gone">
+            <LinearLayout android:id="@+id/rowEditSing" style="@style/RowItem" android:visibility="gone">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="编辑 sing-box 配置" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="路由规则、出站与 DNS 都在这里" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowDevRules" style="@style/RowBox" android:visibility="gone">
+            <LinearLayout android:id="@+id/rowDevRules" style="@style/RowItem" android:visibility="gone">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="编辑条件自动切换规则" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="直接改规则文本并启用" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowDevSchedules" style="@style/RowBox" android:visibility="gone">
+            <LinearLayout android:id="@+id/rowDevSchedules" style="@style/RowItem" android:visibility="gone">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="清空定时任务" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="移除所有已设定时" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowDevDelays" style="@style/RowBox" android:visibility="gone">
+            <LinearLayout android:id="@+id/rowDevDelays" style="@style/RowItem" android:visibility="gone">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="清空延迟历史" style="@style/RowTitle" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="清掉节点降温记录" style="@style/RowHint" />
             </LinearLayout>
