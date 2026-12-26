@@ -63,6 +63,13 @@ final class FeiyuDialog {
     }
 
 
+
+    static Dialog infoWithBody(Activity a, String title, View body) {
+        return build(a, title, null, body, "关闭", new DialogInterface.OnClickListener() {
+            @Override public void onClick(DialogInterface d, int w) { d.dismiss(); }
+        }, null, null, null);
+    }
+
     static Dialog info(Activity a, String title, String message) {
         return build(a, title, message, null, "知道了", new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface d, int w) { d.dismiss(); }

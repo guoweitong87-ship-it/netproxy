@@ -353,29 +353,64 @@ public class MoreActivity extends Activity {
     }
 
     private void showPermsDialog() {
-        final TextView body = new TextView(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = dp(2);
+        box.setPadding(0, pad, 0, 0);
+        TextView body = new TextView(this);
         body.setText(I18n.tr(this, Perms.status(this)));
         body.setTextColor(android.graphics.Color.parseColor("#F3F8FD"));
         body.setTextSize(13);
         body.setLineSpacing(dp(3), 1f);
-        body.setPadding(0, dp(8), 0, dp(4));
-        FeiyuDialog.withBody(this, "权限管理", null, body, "请求通知权限", new DialogInterface.OnClickListener() {
-            @Override public void onClick(DialogInterface d, int w) { Perms.requestNotif(MoreActivity.this); }
-        }, "请求 root 授权", new DialogInterface.OnClickListener() {
-            @Override public void onClick(DialogInterface d, int w) {
-                showResult(I18n.t(MoreActivity.this, "正在请求 root…"));
-                exec.execute(new Runnable() {
-                    @Override public void run() {
-                        final boolean ok = Perms.rootGranted();
-                        runOnUiThread(new Runnable() {
-                            @Override public void run() {
-                                showResult(I18n.t(MoreActivity.this, ok ? "root 已授权" : "root 未授权"));
-                            }
-                        });
-                    }
-                });
-            }
-        }, "关闭");
+        box.addView(body);
+
+        final boolean notifOk = Perms.notifGranted(this);
+        TextView row1 = new TextView(this);
+        row1.setText(notifOk ? I18n.t(this, "通知权限已授权") : I18n.t(this, "请求通知权限"));
+        row1.setTextColor(android.graphics.Color.parseColor(notifOk ? "#8BA1B7" : "#76EEFF"));
+        row1.setTextSize(13);
+        row1.setBackgroundResource(R.drawable.bg_row);
+        row1.setPadding(dp(12), dp(11), dp(12), dp(11));
+        LinearLayout.LayoutParams lp1 = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp1.topMargin = dp(10);
+        if (!notifOk) {
+            row1.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { Perms.requestNotif(MoreActivity.this); }
+            });
+        }
+        box.addView(row1, lp1);
+
+        final boolean rootOk = Perms.rootGranted();
+        TextView row2 = new TextView(this);
+        row2.setText(rootOk ? I18n.t(this, "root 已授权") : I18n.t(this, "请求 root 授权"));
+        row2.setTextColor(android.graphics.Color.parseColor(rootOk ? "#8BA1B7" : "#76EEFF"));
+        row2.setTextSize(13);
+        row2.setBackgroundResource(R.drawable.bg_row);
+        row2.setPadding(dp(12), dp(11), dp(12), dp(11));
+        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp2.topMargin = dp(8);
+        if (!rootOk) {
+            row2.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    showResult(I18n.t(MoreActivity.this, "正在请求 root…"));
+                    exec.execute(new Runnable() {
+                        @Override public void run() {
+                            final boolean ok = Perms.rootGranted();
+                            runOnUiThread(new Runnable() {
+                                @Override public void run() {
+                                    showResult(I18n.t(MoreActivity.this, ok ? "root 已授权" : "root 未授权"));
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+        }
+        box.addView(row2, lp2);
+
+        FeiyuDialog.infoWithBody(this, "权限管理", box);
     }
 
     @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
