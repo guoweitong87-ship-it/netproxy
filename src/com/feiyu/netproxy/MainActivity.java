@@ -184,7 +184,7 @@ public class MainActivity extends Activity {
         });
         findViewById(R.id.btnOptimal).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                confirm("一键最优配置", "会清除代理暂停、启动 NetProxy、Proxy 设为 Auto、Speed 设为实测最快节点、清除游戏锁定并拉起守护，继续吗？", new Runnable() {
+                confirm("一键最优配置", "会先备份并检查配置（auto_start、Auto block/伪节点、Play 分流、IPv6/DNS 报告），再清除代理暂停、Proxy 设为 Auto、Speed 设为实测最快节点、清除游戏锁定并拉起守护；不改 DNS/IPv6/分流规则，继续吗？", new Runnable() {
                     @Override public void run() { runOptimal(); }
                 });
             }
@@ -697,7 +697,7 @@ public class MainActivity extends Activity {
         exec.execute(new Runnable() {
             @Override public void run() {
                 String out;
-                try { out = core.optimizeAll(); }
+                try { out = core.fullOptimize(); }
                 catch (Exception e) { out = "最优配置失败：" + e.getMessage(); }
                 final String msg = out;
                 runOnUiThread(new Runnable() {

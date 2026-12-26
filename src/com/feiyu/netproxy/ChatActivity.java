@@ -324,7 +324,7 @@ public class ChatActivity extends Activity {
             }
             if ("optimize".equals(action)) {
                 if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
-                return core.optimizeAll();
+                return core.fullOptimize();
             }
             if ("config_repair".equals(action)) {
                 if (!Prefs.aiSelfRepair(this)) return "自修复未开启";

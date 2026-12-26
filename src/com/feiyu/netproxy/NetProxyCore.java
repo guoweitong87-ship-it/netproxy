@@ -325,6 +325,16 @@ public final class NetProxyCore {
     }
 
     /** Safe configuration maintenance: auto_start, Auto block/fake-node guards, then runtime repair. */
+    public String fullOptimize() {
+        String cfg;
+        String run;
+        try { cfg = repairConfig(); }
+        catch (Exception e) { cfg = "配置修复失败：" + e.getMessage(); }
+        try { run = optimizeAll(); }
+        catch (Exception e) { run = "最优配置失败：" + e.getMessage(); }
+        return "全面优化：\n" + cfg + "\n" + run;
+    }
+
     public String repairConfig() throws Exception {
         StringBuilder report = new StringBuilder();
         boolean changed = false;

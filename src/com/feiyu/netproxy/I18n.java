@@ -242,8 +242,8 @@ final class I18n {
         EN.put("未知", "Unknown");
         EN.put("点击看形象署名", "Tap for credits");
         EN.put("一键最优配置", "One-tap optimal setup");
-        EN.put("会清除代理暂停、启动 NetProxy、Proxy 设为 Auto、Speed 设为实测最快节点、清除游戏锁定并拉起守护，继续吗？",
-                "Clear proxy pause, start NetProxy, set Proxy to Auto, set Speed to the fastest measured node, clear game lock and start guard?");
+        EN.put("会先备份并检查配置（auto_start、Auto block/伪节点、Play 分流、IPv6/DNS 报告），再清除代理暂停、Proxy 设为 Auto、Speed 设为实测最快节点、清除游戏锁定并拉起守护；不改 DNS/IPv6/分流规则，继续吗？",
+                "Back up and check config (auto_start, Auto block/fake nodes, Play routing, IPv6/DNS report), then clear pause, set Proxy=Auto, Speed=fastest, clear game lock and start guard; DNS/IPv6/routing rules are not reset. Continue?");
         EN.put("正在应用最优配置…", "Applying optimal setup…");
         EN.put("最优配置失败：", "Optimal setup failed: ");
         EN.put("点一下切换，长按拖动可调整", "Tap to toggle · drag to resize");

@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.0 — unified full optimisation
+- 「一键最优配置」now runs the safe configuration repair first (with backup), then applies runtime optimal routing.
+- AI action `optimize` now performs the full safe repair + routing pass; `config_repair` remains config-only.
+- One tap reports config changes, DNS/IPv6 checks and runtime policy result; DNS, IPv6 and routing rules are never reset.
+
 ## 5.6 — richer config repair
 - Config repair now also fills missing Auto interval/tolerance/idle_timeout/url fields.
 - Ensures Google Play/Google service packages exist in the Play package rule (if a Proxy package rule is present), and reports IPv6 route-rule state.
