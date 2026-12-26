@@ -30,6 +30,7 @@ public final class NetProxyCore {
         public boolean gameModeActive = false;
         public boolean autoDetect = true;
         public boolean autoNode = true;
+        public boolean logging = true;
         public boolean rootOk = false;
         public String error = "";
     }
@@ -177,6 +178,7 @@ public final class NetProxyCore {
             st.gameModeActive = "on".equals(root("cat /data/adb/game-mode-status 2>/dev/null"));
             st.autoDetect = !"off".equals(root("cat /data/adb/game-auto.auto-detect 2>/dev/null").trim());
             st.autoNode = !"off".equals(root("cat /data/adb/game-auto.auto-node 2>/dev/null").trim());
+            st.logging = !"off".equals(root("cat /data/adb/netproxy.logging 2>/dev/null").trim());
             String p1 = root("test -f /data/adb/proxy-paused && echo 1 || echo 0");
             String p2 = root("test -f /sdcard/Download/DSH-Go/proxy-paused && echo 1 || echo 0");
             st.paused = "1".equals(p1) || "1".equals(p2);
@@ -187,6 +189,11 @@ public final class NetProxyCore {
     public String setAutoDetect(boolean on) {
         root("mkdir -p /data/adb 2>/dev/null; echo " + (on ? "on" : "off") + " > /data/adb/game-auto.auto-detect");
         return on ? "自动识别：开" : "自动识别：关（只认列表）";
+    }
+
+    public String setLogging(boolean on) {
+        root("mkdir -p /data/adb 2>/dev/null; echo " + (on ? "on" : "off") + " > /data/adb/netproxy.logging");
+        return on ? "运行日志：开" : "运行日志：关";
     }
 
     public String setAutoNode(boolean on) {

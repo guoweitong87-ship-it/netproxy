@@ -1,5 +1,6 @@
 #!/system/bin/sh
 export PATH=/system/bin:/system/xbin:/data/adb/ksu/bin:/data/adb/ap/bin:/data/adb/magisk:/debug_ramdisk:/sbin
+LOGGING=/data/adb/netproxy.logging
 LOG=/data/adb/netproxy-guard.log
 PIDFILE=/data/adb/netproxy-guard.pid
 PAUSE1=/data/adb/proxy-paused
@@ -16,7 +17,7 @@ run_to() {
 fetch() {
   if [ -n "$BB" ]; then run_to "$BB" wget -q -T 6 -O /dev/null "$1"; else run_to wget -q -T 6 -O /dev/null "$1"; fi
 }
-log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
+log() { [ -f "$LOGGING" ] && [ "$(cat "$LOGGING" 2>/dev/null)" = "off" ] && return 0; echo "$(date '+%F %T') $*" >> "$LOG"; }
 api_key() { sed -n 's/.*"secret"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' /data/adb/netproxy/config/netproxy.json 2>/dev/null | head -n 1; }
 api_post() {
   k=$(api_key)

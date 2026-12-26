@@ -54,6 +54,7 @@ public class MainActivity extends Activity {
 
     private TextView pillStatus, txtUpdated, txtService, txtExit, txtDaemon, txtPaused,
             txtForeground, txtGameState, txtGameCount, txtOutput, txtMood, txtCredit, txtGameHint, txtRoot;
+    private Switch switchLog;
     private ImageView whaleGirl;
     private Switch switchGame, switchAutoDetect, switchAutoNode;
     private EditText editPkg;
@@ -104,6 +105,7 @@ public class MainActivity extends Activity {
         switchAutoNode = findViewById(R.id.switchAutoNode);
         txtGameHint = findViewById(R.id.txtGameHint);
         txtRoot = findViewById(R.id.txtRoot);
+        switchLog = findViewById(R.id.switchLog);
         editPkg = findViewById(R.id.editPkg);
         listGames = findViewById(R.id.listGames);
 
@@ -113,6 +115,8 @@ public class MainActivity extends Activity {
         switchAutoDetect.setTrackTintList(ColorStateList.valueOf(Color.parseColor("#263650")));
         switchAutoNode.setThumbTintList(ColorStateList.valueOf(col(R.color.accent)));
         switchAutoNode.setTrackTintList(ColorStateList.valueOf(Color.parseColor("#263650")));
+        switchLog.setThumbTintList(ColorStateList.valueOf(col(R.color.accent)));
+        switchLog.setTrackTintList(ColorStateList.valueOf(Color.parseColor("#263650")));
 
         switchGame.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
             @Override public void onCheckedChanged(android.widget.CompoundButton buttonView, boolean isChecked) {
@@ -131,6 +135,12 @@ public class MainActivity extends Activity {
             @Override public void onCheckedChanged(android.widget.CompoundButton buttonView, boolean isChecked) {
                 if (updatingSwitch) return;
                 setAutoOption(false, isChecked);
+            }
+        });
+        switchLog.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(android.widget.CompoundButton buttonView, boolean isChecked) {
+                if (updatingSwitch) return;
+                setLoggingOption(isChecked);
             }
         });
 
@@ -413,6 +423,7 @@ public class MainActivity extends Activity {
         if (nativeState != null && nativeState.rootOk) {
             switchAutoDetect.setChecked(nativeState.autoDetect);
             switchAutoNode.setChecked(nativeState.autoNode);
+            switchLog.setChecked(nativeState.logging);
             txtGameHint.setText(nativeState.autoDetect ? "系统分类自动识别；已识别游戏无需配置" : "自动识别已关，只识别列表内游戏");
         }
         updatingSwitch = false;
@@ -582,6 +593,21 @@ public class MainActivity extends Activity {
                                     .setNegativeButton("关闭", null)
                                     .show();
                         }
+                    }
+                });
+            }
+        });
+    }
+
+    private void setLoggingOption(final boolean on) {
+        txtOutput.setText("执行中…");
+        exec.execute(new Runnable() {
+            @Override public void run() {
+                final String msg = core.setLogging(on);
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        txtOutput.setText(msg);
+                        refreshStatus();
                     }
                 });
             }

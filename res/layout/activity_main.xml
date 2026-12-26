@@ -434,6 +434,22 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:text="请求 root 授权" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="保存运行日志" android:textColor="@color/text" android:textSize="13sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="关闭后不再写 game-auto.log 与 netproxy-guard.log" android:textColor="@color/muted" android:textSize="11sp" />
+                </LinearLayout>
+                <Switch android:id="@+id/switchLog" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
             <Button
                 android:id="@+id/btnInstall"
                 style="@style/BtnPrimary"
@@ -475,6 +491,22 @@
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="最近输出" style="@style/CardTitle" />
             <TextView android:id="@+id/txtOutput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="等待操作" android:textColor="@color/muted" android:textSize="11sp" android:fontFamily="monospace" android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:elevation="2dp"
+            android:padding="18dp"
+            android:layout_marginTop="14dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="使用提示" style="@style/CardTitle" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="1. 首次使用先点「安装 / 更新后台组件」；临时 root 重启后需要重新授权。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="2. 关闭「自动识别游戏」后只认游戏列表；列表可输入包名，也可点「选择」从已安装应用添加。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="3. 关闭「自动选择最快节点」后，Speed 节点在 NetProxy 里手选；Auto 仍由 URLTest 自动选。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="4. 快捷设置里可添加「代理开关」「游戏模式」磁贴；桌面长按可添加鲸鱼代理小组件。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="5. 关闭「保存运行日志」后守护不再写日志；排障时再打开。AI 管家需在设置里填 Key，对话与状态摘要会发给模型接口。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
         </LinearLayout>
 
         <TextView

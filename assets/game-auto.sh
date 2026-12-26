@@ -3,6 +3,7 @@ export PATH=/system/bin:/system/xbin:/data/adb/ksu/bin:/data/adb/ap/bin:/data/ad
 STATE=/data/adb/game-auto.state
 PIDFILE=/data/adb/game-auto.pid
 LIST=/data/adb/game-mode-games.txt
+LOGGING=/data/adb/netproxy.logging
 LOG=/data/adb/game-auto.log
 STATUS=/data/adb/game-mode-status
 PAUSE1=/data/adb/proxy-paused
@@ -20,7 +21,7 @@ done
 [ -n "$BB" ] || exit 1
 SEC=$(awk '/"clash_api"/{f=1} f && /"secret"/{gsub(/^[^:]*:[[:space:]]*"|".*$/,""); print; exit}' "$CFG" 2>/dev/null)
 [ -n "$SEC" ] || exit 1
-log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
+log() { [ -f "$LOGGING" ] && [ "$(cat "$LOGGING" 2>/dev/null)" = "off" ] && return 0; echo "$(date '+%F %T') $*" >> "$LOG"; }
 toast_msg() { [ -f /data/adb/toast.sh ] || return 0; out=$(sh /data/adb/toast.sh "$1" 2>&1); [ -n "$out" ] && log "toast: $out"; }
 clash_get() {
   out=$("$BB" wget -q -T 8 -O - --header="Authorization: Bearer $SEC" "http://127.0.0.1:9092/proxies/$1" 2>/dev/null)

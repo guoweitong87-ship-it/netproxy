@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.6 — logging switch & tips
+- Add「保存运行日志」switch; background daemons honor `/data/adb/netproxy.logging` and skip writing logs when off.
+- Add「使用提示」card with first-run, manual list, auto-node, quick-entry, logging and AI hints.
+- Existing install remains valid except scripts need one backend component update.
+
 ## 4.5 — GitHub readiness / compatibility
 - Detect KernelSU/SukiSU, APatch, Magisk and system su paths; add their busybox/PATH locations to root scripts.
 - Read the NetProxy API port from `netproxy.json` in the native core.
