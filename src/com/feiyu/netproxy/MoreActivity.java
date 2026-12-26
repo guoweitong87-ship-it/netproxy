@@ -105,17 +105,22 @@ public class MoreActivity extends Activity {
 
     private void refreshHints() {
         try {
+            boolean en = I18n.isEnglish(this);
             String at = Extras.cachedAt(this);
-            cacheHint.setText(at.isEmpty() ? "暂无缓存（状态刷新成功后自动记录）" : "上次 " + at + "：" + Extras.cachedState(this));
+            cacheHint.setText(at.isEmpty()
+                    ? (en ? "No cache yet (recorded after a successful status refresh)" : "暂无缓存（状态刷新成功后自动记录）")
+                    : (en ? "Last " + at + ": " + Extras.cachedState(this) : "上次 " + at + "：" + Extras.cachedState(this)));
             String sv = Extras.scriptVersion(this);
-            versionHint.setText("后台脚本 v" + (sv.isEmpty() ? "未知" : sv));
+            versionHint.setText(en ? "Script v" + (sv.isEmpty() ? "unknown" : sv) : "后台脚本 v" + (sv.isEmpty() ? "未知" : sv));
             String repo = Extras.p(this).getString("updateRepo", "");
-            updateHint.setText(repo.isEmpty() ? "从 GitHub Releases 取最新版本号（点击填仓库）" : "仓库 " + repo);
+            updateHint.setText(repo.isEmpty()
+                    ? (en ? "Check the latest version on GitHub Releases (tap to set repo)" : "从 GitHub Releases 取最新版本号（点击填仓库）")
+                    : (en ? "Repo " + repo : "仓库 " + repo));
         } catch (Exception ignored) {}
     }
 
     private void showInfo(final String title, final String msg) {
-        FeiyuDialog.info(this, title, msg);
+        FeiyuDialog.info(this, I18n.tr(this, title), I18n.tr(this, msg));
     }
 
     private void confirm(String title, String message, final Runnable onOk) {
@@ -129,6 +134,7 @@ public class MoreActivity extends Activity {
     private void showResult(String text) {
         result.setVisibility(View.VISIBLE);
         result.setText(text);
+        I18n.localize(this);
     }
 
     private void run(final String label, final Callable<String> task) {
@@ -138,11 +144,12 @@ public class MoreActivity extends Activity {
                 String r;
                 try { r = task.call(); }
                 catch (Exception e) { r = "失败：" + e.getMessage(); }
-                final String out = r;
+                final String out = I18n.tr(MoreActivity.this, r);
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         showResult(out);
                         refreshHints();
+                        I18n.localize(MoreActivity.this);
                     }
                 });
             }

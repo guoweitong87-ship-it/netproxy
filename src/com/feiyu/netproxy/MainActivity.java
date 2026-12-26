@@ -447,7 +447,11 @@ public class MainActivity extends Activity {
         }
         // 状态缓存：成功读到服务状态就存
         if (!state.isEmpty() || !proxy.isEmpty()) {
-            Extras.saveState(this, "服务 " + (state.isEmpty() ? "未知" : state) + " · Proxy " + (proxy.isEmpty() ? "—" : proxy) + " · 守护 " + (daemon.isEmpty() ? "—" : daemon));
+            if (I18n.isEnglish(this)) {
+                Extras.saveState(this, "Service " + (state.isEmpty() ? "unknown" : state) + " · Proxy " + (proxy.isEmpty() ? "—" : proxy) + " · Guard " + (daemon.isEmpty() ? "—" : daemon));
+            } else {
+                Extras.saveState(this, "服务 " + (state.isEmpty() ? "未知" : state) + " · Proxy " + (proxy.isEmpty() ? "—" : proxy) + " · 守护 " + (daemon.isEmpty() ? "—" : daemon));
+            }
         }
         // 守护告警与临时 root 自动拉起
         lastDaemon = daemon;

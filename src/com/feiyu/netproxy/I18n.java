@@ -269,6 +269,55 @@ final class I18n {
                 "9. A notification fires if the guard stops, and it is restarted automatically when root is available; see the last good state in More → State cache when the API is unreadable. Tap Install/update components after upgrading so the scripts refresh (version shown in More → Script version).");
         EN.put("10. AI 管家可以说「记住……」存偏好、说「23 点关代理」设定时；「一键回滚配置」会先把当前配置存为 .cur 再用 .bak 覆盖并重启 NetProxy。",
                 "10. Ask the butler to remember preferences or schedule actions like \"turn proxy off at 23:00\"; one-tap rollback saves the current files as .cur, restores .bak and restarts NetProxy.");
+        EN.put("‹ 返回", "‹ Back");
+        EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
+                "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");
+        EN.put("一键回滚", "One-tap rollback");
+        EN.put("会从 game-list.txt 读取包名并覆盖当前列表。继续吗？",
+                "This reads package names from game-list.txt and replaces the current list. Continue?");
+        EN.put("还没有缓存", "No cache yet");
+        EN.put("暂无缓存（状态刷新成功后自动记录）", "No cache yet (recorded after a successful status refresh)");
+        EN.put("从 GitHub Releases 取最新版本号（点击填仓库）", "Check the latest version on GitHub Releases (tap to set repo)");
+        EN.put("填 GitHub 仓库 owner/repo，从 Releases 取最新版本号", "Enter the GitHub repo owner/repo to read the latest release");
+        EN.put("enabled=1 开启；动作 proxy_on / proxy_off / game_on / game_off / 留空",
+                "enabled=1 to turn on; action: proxy_on / proxy_off / game_on / game_off / empty");
+        EN.put("包名，如 com.example.app", "Package, e.g. com.example.app");
+        EN.put("保存规则", "Saving rules");
+        EN.put("先填包名", "Enter a package name first");
+        EN.put("还没有测速记录", "No speed test history yet");
+        EN.put("读不到测速记录", "Cannot read speed history");
+        EN.put("文件里没有合法包名", "No valid package name in the file");
+        EN.put("没有可回滚的备份（.bak）", "No .bak backup to roll back to");
+        EN.put("读不到当前配置", "Cannot read current config");
+        EN.put("没有 .bak 备份，无法对比", "No .bak backup to diff against");
+        EN.put("与备份一致，没有差异", "Identical to the backup, no differences");
+        EN.put("还没填更新仓库（设置里填 owner/repo）", "No update repo set (enter owner/repo in settings)");
+        EN.put("读不到 sing-box 配置", "Cannot read sing-box config");
+        EN.put("配置里没有 route 段", "No route section in config");
+        EN.put("没有变化", "No change");
+        EN.put("写入失败", "Write failed");
+        EN.put("导出失败：", "Export failed: ");
+        EN.put("导入失败：", "Import failed: ");
+        EN.put("回滚失败：", "Rollback failed: ");
+        EN.put("对比失败：", "Diff failed: ");
+        EN.put("检查失败：", "Check failed: ");
+        EN.put("修改失败：", "Edit failed: ");
+        EN.put("重启失败：", "Restart failed: ");
+        EN.put("执行失败：", "Run failed: ");
+        EN.put("守护进程没在跑，已尝试自动拉起并提醒。", "The guard daemon is not running; tried to restart it and notified.");
+        EN.put("守护提醒", "Guard alerts");
+        EN.put("记住了", "Noted");
+        EN.put("定时格式不对，要 HH:MM 动作", "Bad schedule format, expected HH:MM action");
+        EN.put("鲸鱼代理运行日志", "FeiyuNetProxy logs");
+        EN.put("失败", "Failed");
+        EN.put("超时", "Timeout");
+        EN.put("异常", "Errors");
+        EN.put("还没配置 API Key，点右上角「设置」", "API Key not set; tap Settings at top right");
+        EN.put("API 没有返回内容", "API returned nothing");
+        EN.put("（空）", "(empty)");
+        EN.put("（无）", "(none)");
+        EN.put("社区二创形象，非 DeepSeek 官方。\n\n原型设计：上善无形 / 上善\nDeepSeek 拟人化二次设计：ZipZipPipe\n衍生制作与整理：bloodarea\n\n许可：CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）\n图片：女仆鲸鱼娘立绘（萌娘百科 DeepSeek娘条目）\n图集：github.com/Iphsiibl/deepseek-whale-girl-gallery\n\n本应用非商业使用；如需商用请替换形象素材。",
+                "Community fan art, not official DeepSeek.\n\nOriginal concept: 上善无形 / 上善\nAnthropomorphic redesign: ZipZipPipe\nDerivative production: bloodarea\n\nLicense: CC BY-NC-SA 4.0\nImage: maid whale girl illustration\nGallery: github.com/Iphsiibl/deepseek-whale-girl-gallery\n\nNon-commercial use only; replace the artwork before any commercial use.");
         EN.put("保存并启用", "Save & enable");
         EN.put("保存并停用", "Save & disable");
         EN.put("保存并检查", "Save & check");
@@ -309,6 +358,36 @@ final class I18n {
         EN.put("查看 App 与后台脚本版本、AI 记住的偏好", "App and script version, saved AI preferences");
         EN.put("检查更新", "Check for updates");
         EN.put("从 GitHub Releases 取最新版本号", "Read the latest version from GitHub Releases");
+        EN.put("‹ 返回", "‹ Back");
+        EN.put("enabled=1 开启；动作 proxy_on / proxy_off / game_on / game_off / 留空",
+                "enabled=1 to enable; actions: proxy_on / proxy_off / game_on / game_off / blank");
+        EN.put("改动会先备份 .bak 再重启 NetProxy", "Changes are backed up to .bak and NetProxy restarts");
+        EN.put("填 GitHub 仓库 owner/repo，从 Releases 取最新版本号",
+                "Owner/repo on GitHub; latest version comes from Releases");
+        EN.put("暂无缓存（状态刷新成功后自动记录）", "No cache yet (recorded after a successful refresh)");
+        EN.put("从 GitHub Releases 取最新版本号（点击填仓库）", "Read latest version from GitHub Releases (tap to set repo)");
+        EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
+                "Overwrite netproxy.json and sing-box config with .bak and restart NetProxy. Continue?");
+        EN.put("会从 game-list.txt 读取包名并覆盖当前列表。继续吗？",
+                "Read package names from game-list.txt and replace the current list. Continue?");
+        EN.put("先填包名", "Enter a package name first");
+        EN.put("还没有缓存", "No cache yet");
+        EN.put("（空）", "(empty)");
+        EN.put("AI 记忆：", "AI memory: ");
+        EN.put("包名，如 com.example.app", "Package, e.g. com.example.app");
+        EN.put("没有变化", "No changes");
+        EN.put("还没有测速记录", "No speed tests yet");
+        EN.put("与备份一致，没有差异", "Identical to the backup, no diff");
+        EN.put("没有 .bak 备份，无法对比", "No .bak backup to compare");
+        EN.put("没有可回滚的备份（.bak）", "No .bak backup to roll back to");
+        EN.put("还没填更新仓库（设置里填 owner/repo）", "No repo set (enter owner/repo)");
+        EN.put("读不到测速记录", "Cannot read speed history");
+        EN.put("读不到当前配置", "Cannot read current config");
+        EN.put("读不到 sing-box 配置", "Cannot read sing-box config");
+        EN.put("配置里没有 route 段", "No route section in the config");
+        EN.put("文件里没有合法包名", "No valid package names in the file");
+        EN.put("守护提醒", "Guard alert");
+        EN.put("守护进程没在跑，已尝试自动拉起并提醒。", "Guard is not running; restarted it and raised this alert.");
     }
 
     private I18n() {}
@@ -364,8 +443,42 @@ final class I18n {
         if (s.startsWith("复制失败：")) return "Copy failed: " + tr(c, s.substring(5));
         if (s.startsWith("安装完成")) return "Install complete" + s.substring(4);
         if (s.endsWith(" · 已配置")) return s.substring(0, s.length() - 5) + " · configured";
+        if (s.startsWith("当前直连：")) return "Current direct: " + s.substring(5);
+        if (s.startsWith("记录于 ")) return "Recorded " + s.substring(4);
+        if (s.startsWith("后台脚本 v")) return "Script v" + s.substring(6);
+        if (s.startsWith("仓库 ")) return "Repo " + s.substring(3);
+        if (s.startsWith("上次 ") && s.contains("：")) return "Last " + s.substring(3);
+        if (s.startsWith("失败：")) return "Failed: " + tr(c, s.substring(3));
+        if (s.startsWith("已加入直连：")) return "Added to direct: " + s.substring(6);
+        if (s.startsWith("已移出直连：")) return "Removed from direct: " + s.substring(6);
+        if (s.startsWith("已导出 ")) return "Exported " + s.substring(4);
+        if (s.startsWith("已导入 ")) return "Imported " + s.substring(4);
+        if (s.startsWith("最新版本 ")) return "Latest " + s.substring(5);
+        if (s.startsWith("检查失败：")) return "Check failed: " + s.substring(5);
+        if (s.startsWith("对比失败：")) return "Diff failed: " + s.substring(5);
+        if (s.startsWith("导入失败：")) return "Import failed: " + s.substring(5);
+        if (s.startsWith("导出失败：")) return "Export failed: " + s.substring(5);
+        if (s.startsWith("回滚失败：")) return "Rollback failed: " + s.substring(5);
+        if (s.startsWith("修改失败：")) return "Edit failed: " + s.substring(5);
+        if (s.startsWith("重启失败：")) return "Restart failed: " + s.substring(5);
         if (s.equals("已关闭")) return "Off";
         if (s.equals("已开启")) return "On";
+        if (s.startsWith("上次 ")) return "Last " + tr(c, s.substring(3));
+        if (s.startsWith("记录于 ")) return "Recorded at " + s.substring(4);
+        if (s.startsWith("后台脚本 v")) return "Script v" + s.substring(6);
+        if (s.startsWith("仓库 ")) return "Repo " + s.substring(3);
+        if (s.startsWith("AI 记忆：")) return "AI memory: " + s.substring(7);
+        if (s.startsWith("未知（点安装/更新后台组件）")) return "Unknown (tap Install / update components)";
+        if (s.startsWith("当前直连：")) return "Current direct: " + s.substring(5);
+        if (s.startsWith("最新版本 ")) return "Latest " + s.substring(5);
+        if (s.startsWith("已导出 ")) return "Exported " + s.substring(4);
+        if (s.startsWith("已导入 ")) return "Imported " + s.substring(4);
+        if (s.startsWith("已加入直连：")) return "Added to direct: " + s.substring(7);
+        if (s.startsWith("已移出直连：")) return "Removed from direct: " + s.substring(7);
+        if (s.startsWith("没找到 ")) return "Not found: " + s.substring(4);
+        if (s.startsWith("已设定时 ")) return "Scheduled " + s.substring(6);
+        if (s.startsWith("已用 .bak 还原：")) return "Restored from .bak: " + s.substring(11);
+        if (s.startsWith("失败：")) return "Failed: " + s.substring(3);
         return s;
     }
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.6 — English coverage for 7.x screens
+- Add English entries for the More features page, dialogs, cache/version/update hints and Extras result texts.
+- Translate dynamic prefixes (current direct, recorded at, script version, repo, last state, failed/added/removed/exported/imported and similar).
+- MoreActivity re-applies localisation after async results and hint refreshes.
+
 ## 7.5 — tip font size fix
 - 使用提示的 Spannable 字号误把 dp 值传给 AbsoluteSizeSpan(…, true)（该参数本身按 sp/dip 解释），导致文字被二次放大；改回 13sp 编号 / 12sp 正文。
 
