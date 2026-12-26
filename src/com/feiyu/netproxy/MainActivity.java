@@ -337,136 +337,171 @@ public class MainActivity extends Activity {
     }
 
     private void pickApp() {
-        try {
-            final PackageManager pm = getPackageManager();
-            List<ApplicationInfo> all = pm.getInstalledApplications(PackageManager.GET_META_DATA);
-            final List<ApplicationInfo> apps = new ArrayList<>();
-            for (ApplicationInfo ai : all) {
-                if (getPackageName().equals(ai.packageName)) continue;
-                if ((ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0 && ai.category != ApplicationInfo.CATEGORY_GAME
-                        && ai.loadLabel(pm).toString().trim().isEmpty()) continue;
-                apps.add(ai);
+        toast(I18n.t(this, "读取应用列表…"));
+        exec.execute(new Runnable() {
+            @Override public void run() {
+                try {
+                    final PackageManager pm = getPackageManager();
+                    List<ApplicationInfo> all = pm.getInstalledApplications(PackageManager.GET_META_DATA);
+                    final List<ApplicationInfo> apps = new ArrayList<>();
+                    final Map<String, String> labels = new HashMap<>();
+                    for (ApplicationInfo ai : all) {
+                        if (getPackageName().equals(ai.packageName)) continue;
+                        // 只列非系统应用：跳过系统应用与系统应用更新
+                        if ((ai.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0) continue;
+                        apps.add(ai);
+                        labels.put(ai.packageName, android.text.TextUtils.htmlEncode(ai.loadLabel(pm).toString()));
+                    }
+                    Collections.sort(apps, new Comparator<ApplicationInfo>() {
+                        @Override public int compare(ApplicationInfo a, ApplicationInfo b) {
+                            String la = labels.get(a.packageName), lb = labels.get(b.packageName);
+                            return (la == null ? "" : la).compareToIgnoreCase(lb == null ? "" : lb);
+                        }
+                    });
+                    runOnUiThread(new Runnable() {
+                        @Override public void run() { showAppPicker(pm, apps, labels); }
+                    });
+                } catch (Exception e) {
+                    final String msg = e.getMessage();
+                    runOnUiThread(new Runnable() {
+                        @Override public void run() { toast("读取应用列表失败：" + msg); }
+                    });
+                }
             }
-            Collections.sort(apps, new Comparator<ApplicationInfo>() {
-                @Override public int compare(ApplicationInfo a, ApplicationInfo b) {
-                    return a.loadLabel(pm).toString().compareToIgnoreCase(b.loadLabel(pm).toString());
+        });
+    }
+
+    private void showAppPicker(final PackageManager pm, final List<ApplicationInfo> apps, final Map<String, String> labels) {
+        if (apps.isEmpty()) { toast("没有可选的非系统应用"); return; }
+        final LinearLayout wrap = new LinearLayout(this);
+        wrap.setOrientation(LinearLayout.VERTICAL);
+        final EditText search = new EditText(this);
+        search.setHint(I18n.t(this, "搜索应用名称或包名"));
+        search.setTextColor(col(R.color.text));
+        search.setHintTextColor(col(R.color.muted));
+        search.setTextSize(13);
+        search.setSingleLine(true);
+        search.setBackgroundResource(R.drawable.bg_input);
+        int sp = dp(10);
+        search.setPadding(sp, sp, sp, sp);
+        wrap.addView(search);
+        final LinearLayout filterRow = new LinearLayout(this);
+        filterRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams frLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        frLp.topMargin = dp(8);
+        wrap.addView(filterRow, frLp);
+        final String[] query = new String[] { "" };
+        ScrollView sv = new ScrollView(this);
+        final LinearLayout listBox = new LinearLayout(this);
+        listBox.setOrientation(LinearLayout.VERTICAL);
+        sv.addView(listBox);
+        LinearLayout.LayoutParams svLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        svLp.topMargin = dp(10);
+        wrap.addView(sv, svLp);
+
+        final android.app.Dialog dlg = FeiyuDialog.withBody(this, "选择游戏 / 应用", null, wrap, "取消",
+                new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) { }
+                }, null, null, null);
+
+        final boolean[] onlyGames = new boolean[] { false };
+        final TextView[] tabs = new TextView[2];
+        final Runnable render = new Runnable() {
+            @Override public void run() {
+                listBox.removeAllViews();
+                int shown = 0;
+                String q = query[0] == null ? "" : query[0].trim().toLowerCase();
+                for (int i = 0; i < apps.size(); i++) {
+                    final ApplicationInfo ai = apps.get(i);
+                    boolean isGame = Build.VERSION.SDK_INT >= 26 && ai.category == ApplicationInfo.CATEGORY_GAME;
+                    if (onlyGames[0] && !isGame) continue;
+                    String label = labels.get(ai.packageName);
+                    if (label == null) label = ai.packageName;
+                    if (!q.isEmpty() && !label.toLowerCase().contains(q) && !ai.packageName.toLowerCase().contains(q)) continue;
+                    TextView row = new TextView(MainActivity.this);
+                    row.setText((isGame ? "🎮 " : "") + label + "\n" + ai.packageName);
+                    row.setTextColor(col(R.color.text));
+                    row.setTextSize(13);
+                    row.setLineSpacing(dp(2), 1f);
+                    row.setBackgroundResource(R.drawable.bg_row);
+                    row.setPadding(dp(12), dp(10), dp(12), dp(10));
+                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                    lp.topMargin = dp(6);
+                    row.setOnClickListener(new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            // 先关弹窗，再后台写包名，避免点一下卡住
+                            dlg.dismiss();
+                            addGamePackageAsync(ai.packageName);
+                        }
+                    });
+                    listBox.addView(row, lp);
+                    shown++;
+                }
+                if (shown == 0) {
+                    TextView empty = new TextView(MainActivity.this);
+                    empty.setText(I18n.t(MainActivity.this, "没有可显示的应用"));
+                    empty.setTextColor(col(R.color.muted));
+                    empty.setTextSize(12);
+                    empty.setPadding(dp(6), dp(12), dp(6), dp(4));
+                    listBox.addView(empty);
+                }
+            }
+        };
+        String[] tabTexts = new String[] { "全部应用", "仅游戏" };
+        for (int i = 0; i < 2; i++) {
+            final int idx = i;
+            TextView tab = new TextView(this);
+            tab.setText(I18n.t(this, tabTexts[i]));
+            tab.setTextSize(12);
+            tab.setPadding(dp(14), dp(8), dp(14), dp(8));
+            tab.setBackgroundResource(R.drawable.bg_chip);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            if (i > 0) lp.leftMargin = dp(8);
+            tab.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    onlyGames[0] = idx == 1;
+                    tabs[0].setTextColor(col(idx == 0 ? R.color.accent : R.color.muted));
+                    tabs[1].setTextColor(col(idx == 1 ? R.color.accent : R.color.muted));
+                    render.run();
                 }
             });
-            if (apps.isEmpty()) { toast("没有可选应用"); return; }
+            tabs[i] = tab;
+            filterRow.addView(tab, lp);
+        }
+        tabs[0].setTextColor(col(R.color.accent));
+        tabs[1].setTextColor(col(R.color.muted));
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s2, int st, int c, int a) {}
+            @Override public void onTextChanged(CharSequence s2, int st, int b, int c) {}
+            @Override public void afterTextChanged(android.text.Editable e) {
+                query[0] = e == null ? "" : e.toString();
+                render.run();
+            }
+        });
+        render.run();
+    }
 
-            final LinearLayout wrap = new LinearLayout(this);
-            wrap.setOrientation(LinearLayout.VERTICAL);
-            final EditText search = new EditText(this);
-            search.setHint(I18n.t(this, "搜索应用名称或包名"));
-            search.setTextColor(col(R.color.text));
-            search.setHintTextColor(col(R.color.muted));
-            search.setTextSize(13);
-            search.setSingleLine(true);
-            search.setBackgroundResource(R.drawable.bg_input);
-            int sp = dp(10);
-            search.setPadding(sp, sp, sp, sp);
-            wrap.addView(search);
-            final LinearLayout filterRow = new LinearLayout(this);
-            filterRow.setOrientation(LinearLayout.HORIZONTAL);
-            LinearLayout.LayoutParams frLp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            frLp.topMargin = dp(8);
-            wrap.addView(filterRow, frLp);
-            final String[] query = new String[] { "" };
-            final Runnable[] rerender = new Runnable[1];
-            ScrollView sv = new ScrollView(this);
-            final LinearLayout listBox = new LinearLayout(this);
-            listBox.setOrientation(LinearLayout.VERTICAL);
-            sv.addView(listBox);
-            LinearLayout.LayoutParams svLp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            svLp.topMargin = dp(10);
-            wrap.addView(sv, svLp);
-
-            final android.app.Dialog dlg = FeiyuDialog.withBody(this, "选择游戏 / 应用", null, wrap, "取消",
-                    new DialogInterface.OnClickListener() {
-                        @Override public void onClick(DialogInterface d, int w) { }
-                    }, null, null, null);
-
-            final boolean[] onlyGames = new boolean[] { false };
-            final TextView[] tabs = new TextView[2];
-            final Runnable render = new Runnable() {
-                @Override public void run() {
-                    listBox.removeAllViews();
-                    int shown = 0;
-                    String q = query[0] == null ? "" : query[0].trim().toLowerCase();
-                    for (int i = 0; i < apps.size(); i++) {
-                        final ApplicationInfo ai = apps.get(i);
-                        boolean isGame = Build.VERSION.SDK_INT >= 26 && ai.category == ApplicationInfo.CATEGORY_GAME;
-                        if (onlyGames[0] && !isGame) continue;
-                        String label = ai.loadLabel(pm).toString();
-                        if (!q.isEmpty() && !label.toLowerCase().contains(q) && !ai.packageName.toLowerCase().contains(q)) continue;
-                        TextView row = new TextView(MainActivity.this);
-                        row.setText((isGame ? "🎮 " : "") + label + "\n" + ai.packageName);
-                        row.setTextColor(col(R.color.text));
-                        row.setTextSize(13);
-                        row.setLineSpacing(dp(2), 1f);
-                        row.setBackgroundResource(R.drawable.bg_row);
-                        row.setPadding(dp(12), dp(10), dp(12), dp(10));
-                        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-                        lp.topMargin = dp(6);
-                        row.setOnClickListener(new View.OnClickListener() {
-                            @Override public void onClick(View v) {
-                                addGamePackage(ai.packageName);
-                                dlg.dismiss();
-                            }
-                        });
-                        listBox.addView(row, lp);
-                        shown++;
-                    }
-                    if (shown == 0) {
-                        TextView empty = new TextView(MainActivity.this);
-                        empty.setText(I18n.t(MainActivity.this, "没有可显示的应用"));
-                        empty.setTextColor(col(R.color.muted));
-                        empty.setTextSize(12);
-                        empty.setPadding(dp(6), dp(12), dp(6), dp(4));
-                        listBox.addView(empty);
-                    }
-                }
-            };
-            String[] tabTexts = new String[] { "全部应用", "仅游戏" };
-            for (int i = 0; i < 2; i++) {
-                final int idx = i;
-                TextView tab = new TextView(this);
-                tab.setText(I18n.t(this, tabTexts[i]));
-                tab.setTextSize(12);
-                tab.setPadding(dp(14), dp(8), dp(14), dp(8));
-                tab.setBackgroundResource(R.drawable.bg_chip);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-                if (i > 0) lp.leftMargin = dp(8);
-                tab.setOnClickListener(new View.OnClickListener() {
-                    @Override public void onClick(View v) {
-                        onlyGames[0] = idx == 1;
-                        tabs[0].setTextColor(col(idx == 0 ? R.color.accent : R.color.muted));
-                        tabs[1].setTextColor(col(idx == 1 ? R.color.accent : R.color.muted));
-                        render.run();
+    private void addGamePackageAsync(final String pkg) {
+        if (pkg == null || pkg.isEmpty() || !pkg.matches("[A-Za-z0-9._]+")) { toast("包名格式不对"); return; }
+        if (games.contains(pkg)) { toast("已经在列表里"); return; }
+        exec.execute(new Runnable() {
+            @Override public void run() {
+                String cmd = "f=/data/adb/game-mode-games.txt; touch \"$f\"; " +
+                        "if grep -qxF '" + pkg + "' \"$f\"; then echo '已存在'; " +
+                        "else echo '" + pkg + "' >> \"$f\"; echo '已添加'; fi";
+                final String out = execRoot(cmd);
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        toast(I18n.t(MainActivity.this, out.contains("已存在") ? "已经在列表里" : "已添加"));
+                        refreshStatus();
                     }
                 });
-                tabs[i] = tab;
-                filterRow.addView(tab, lp);
             }
-            tabs[0].setTextColor(col(R.color.accent));
-            tabs[1].setTextColor(col(R.color.muted));
-            rerender[0] = render;
-            search.addTextChangedListener(new android.text.TextWatcher() {
-                @Override public void beforeTextChanged(CharSequence s2, int st, int c, int a) {}
-                @Override public void onTextChanged(CharSequence s2, int st, int b, int c) {}
-                @Override public void afterTextChanged(android.text.Editable e) {
-                    query[0] = e == null ? "" : e.toString();
-                    if (rerender[0] != null) rerender[0].run();
-                }
-            });
-            render.run();
-        } catch (Exception e) {
-            toast("读取应用列表失败：" + e.getMessage());
-        }
+        });
     }
 
     private void showCredits() {

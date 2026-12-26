@@ -344,6 +344,10 @@ final class I18n {
         EN.put("通知权限已授权", "Notification permission granted");
         EN.put("通知权限未授权", "Notification permission denied");
         EN.put("搜索应用名称或包名", "Search app name or package");
+        EN.put("读取应用列表…", "Loading app list…");
+        EN.put("没有可选的非系统应用", "No non-system apps available");
+        EN.put("已经在列表里", "Already in the list");
+        EN.put("已添加", "Added");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");
