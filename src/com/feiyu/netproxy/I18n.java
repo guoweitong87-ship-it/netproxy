@@ -324,6 +324,10 @@ final class I18n {
         EN.put("待检测", "Checking");
         EN.put("条件自动切换 · 分应用直连 · 延迟历史 · 导入导出 · 回滚与对比 · 更新检查 · 开发者",
                 "Condition rules · Per-app direct · Delay history · Import/export · Rollback & diff · Update check · Developer");
+        EN.put("全部应用", "All apps");
+        EN.put("仅游戏", "Games only");
+        EN.put("选择游戏 / 应用", "Pick a game / app");
+        EN.put("没有可显示的应用", "No apps to show");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

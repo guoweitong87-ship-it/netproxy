@@ -307,16 +307,21 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:minHeight="46dp"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
                     android:background="@drawable/bg_input"
                     android:hint="包名，如 com.roblox.client"
                     android:textColor="@color/text"
                     android:textColorHint="@color/muted"
-                    android:textSize="13sp"
+                    android:textSize="14sp"
                     android:singleLine="true" />
                 <Space android:layout_width="8dp" android:layout_height="1dp" />
-                <Button android:id="@+id/btnAdd" style="@style/BtnSecondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="添加" />
+                <Button android:id="@+id/btnAdd" style="@style/BtnSecondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="46dp" android:text="添加" />
                 <Space android:layout_width="6dp" android:layout_height="1dp" />
-                <Button android:id="@+id/btnPick" style="@style/BtnSecondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="选择" />
+                <Button android:id="@+id/btnPick" style="@style/BtnSecondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="46dp" android:text="选择" />
             </LinearLayout>
         </LinearLayout>
 
