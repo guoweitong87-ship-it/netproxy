@@ -117,6 +117,9 @@ public class MainActivity extends Activity {
         switchAutoNode.setTrackTintList(ColorStateList.valueOf(Color.parseColor("#263650")));
         switchLog.setThumbTintList(ColorStateList.valueOf(col(R.color.accent)));
         switchLog.setTrackTintList(ColorStateList.valueOf(Color.parseColor("#263650")));
+        switchAutoDetect.setChecked(Prefs.autoDetect(this));
+        switchAutoNode.setChecked(Prefs.autoNode(this));
+        switchLog.setChecked(Prefs.logging(this));
 
         switchGame.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
             @Override public void onCheckedChanged(android.widget.CompoundButton buttonView, boolean isChecked) {
@@ -424,11 +427,14 @@ public class MainActivity extends Activity {
         switchGame.setEnabled(usable);
         switchGame.setAlpha(usable ? 1f : 0.45f);
         if (nativeState != null && nativeState.rootOk) {
-            switchAutoDetect.setChecked(nativeState.autoDetect);
-            switchAutoNode.setChecked(nativeState.autoNode);
-            switchLog.setChecked(nativeState.logging);
-            txtGameHint.setText(nativeState.autoDetect ? "系统分类自动识别；已识别游戏无需配置" : "自动识别已关，只识别列表内游戏");
+            if (!Prefs.has(this, "autoDetect")) Prefs.setAutoDetect(this, nativeState.autoDetect);
+            if (!Prefs.has(this, "autoNode")) Prefs.setAutoNode(this, nativeState.autoNode);
+            if (!Prefs.has(this, "logging")) Prefs.setLogging(this, nativeState.logging);
         }
+        switchAutoDetect.setChecked(Prefs.autoDetect(this));
+        switchAutoNode.setChecked(Prefs.autoNode(this));
+        switchLog.setChecked(Prefs.logging(this));
+        txtGameHint.setText(Prefs.autoDetect(this) ? "系统分类自动识别；已识别游戏无需配置" : "自动识别已关，只识别列表内游戏");
         updatingSwitch = false;
 
         games = nextGames;
@@ -541,6 +547,11 @@ public class MainActivity extends Activity {
         exec.execute(new Runnable() {
             @Override public void run() {
                 final boolean ok = isRootGranted(execRoot("id"));
+                if (ok) {
+                    if (Prefs.has(MainActivity.this, "autoDetect")) core.setAutoDetect(Prefs.autoDetect(MainActivity.this));
+                    if (Prefs.has(MainActivity.this, "autoNode")) core.setAutoNode(Prefs.autoNode(MainActivity.this));
+                    if (Prefs.has(MainActivity.this, "logging")) core.setLogging(Prefs.logging(MainActivity.this));
+                }
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         updateRootStatus(ok);
@@ -603,6 +614,7 @@ public class MainActivity extends Activity {
     }
 
     private void setLoggingOption(final boolean on) {
+        Prefs.setLogging(this, on);
         txtOutput.setText("执行中…");
         exec.execute(new Runnable() {
             @Override public void run() {
@@ -618,6 +630,7 @@ public class MainActivity extends Activity {
     }
 
     private void setAutoOption(final boolean detect, final boolean on) {
+        if (detect) Prefs.setAutoDetect(this, on); else Prefs.setAutoNode(this, on);
         txtOutput.setText("执行中…");
         exec.execute(new Runnable() {
             @Override public void run() {

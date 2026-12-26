@@ -14,7 +14,7 @@
 - **后台守护**：`netproxy-guard.sh` 检测服务并自愈重启，`game-auto.sh` 负责前台识别与自动游戏模式；不依赖 DSH Go。
 - **系统入口**：桌面小组件、快捷设置磁贴「代理开关」「游戏模式」。
 - **root 授权窗口**：启动时检测 root，未授权会弹出说明并触发 `su`，由已安装的 root 管理器弹出授权；后台组件卡内也有「请求 root 授权」。
-- **运行日志开关**：后台组件卡内可关闭 `game-auto.log` 与 `netproxy-guard.log` 的写入；设置保存在 `/data/adb/netproxy.logging`。
+- **运行日志开关**：后台组件卡内可关闭 `game-auto.log` 与 `netproxy-guard.log` 的写入；设置在 App 私有 SharedPreferences 与 `/data/adb/netproxy.logging` 各存一份，跨页面、跨重启保留。
 - **日志查看器**：主页「打开运行日志」进入；「游戏模式 / 代理守护」两个来源、搜索、只看异常、3 秒自动刷新、复制、分享、清空；日志文件超过 256 KB 自动裁到最近 800 行。
 - **使用提示**：主页底部有首次安装、自动识别/手动列表、自动选节点、快捷入口、日志与 AI 管家的提示。
 - **鲸鱼娘 AI 管家**：对话读取当前状态，并可执行开/关代理、开/关游戏模式。支持 DeepSeek 与任意 OpenAI 兼容接口；模型需返回 `{ "reply": "...", "action": "none|proxy_on|proxy_off|game_on|game_off" }`。

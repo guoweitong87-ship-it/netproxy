@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.10 — persistent switches
+- Store logging / auto-detect / auto-node switches immediately in app-private SharedPreferences; mirror to root files for daemons.
+- Read UI state from preferences instead of re-reading root files on every refresh; migrate old root-file values once.
+- Root grant syncs preferences to daemons; no settings reset after closing the log page or the app.
+
 ## 4.9 — log viewer manual refresh
 - Remove 3-second auto refresh; logs update only on open, tab switch, or pressing 刷新.
 - Remove text selection/focus from log view so Android cannot move the scroll position on text changes.

@@ -1,0 +1,41 @@
+package com.feiyu.netproxy;
+
+import android.content.Context;
+
+/** App-local settings mirror; root files remain the source for the daemons. */
+final class Prefs {
+    private static final String NAME = "settings";
+    private Prefs() {}
+
+    private static android.content.SharedPreferences p(Context c) {
+        return c.getSharedPreferences(NAME, Context.MODE_PRIVATE);
+    }
+
+    static boolean has(Context c, String key) {
+        return p(c).contains(key);
+    }
+
+    static boolean logging(Context c) {
+        return p(c).getBoolean("logging", true);
+    }
+
+    static void setLogging(Context c, boolean on) {
+        p(c).edit().putBoolean("logging", on).commit();
+    }
+
+    static boolean autoDetect(Context c) {
+        return p(c).getBoolean("autoDetect", true);
+    }
+
+    static void setAutoDetect(Context c, boolean on) {
+        p(c).edit().putBoolean("autoDetect", on).commit();
+    }
+
+    static boolean autoNode(Context c) {
+        return p(c).getBoolean("autoNode", true);
+    }
+
+    static void setAutoNode(Context c, boolean on) {
+        p(c).edit().putBoolean("autoNode", on).commit();
+    }
+}

@@ -59,6 +59,10 @@ public class LogActivity extends Activity {
         source = (RadioGroup) findViewById(R.id.logSource);
         logSwitch.setThumbTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.accent, getTheme())));
         logSwitch.setTrackTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#263650")));
+        loggingOn = Prefs.logging(this);
+        settingSwitch = true;
+        logSwitch.setChecked(loggingOn);
+        settingSwitch = false;
 
         findViewById(R.id.logBack).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { finish(); }
@@ -81,6 +85,7 @@ public class LogActivity extends Activity {
         logSwitch.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
             @Override public void onCheckedChanged(android.widget.CompoundButton buttonView, final boolean isChecked) {
                 if (settingSwitch) return;
+                Prefs.setLogging(LogActivity.this, isChecked);
                 new Thread(new Runnable() {
                     @Override public void run() {
                         core.setLogging(isChecked);
@@ -154,10 +159,9 @@ public class LogActivity extends Activity {
         new Thread(new Runnable() {
             @Override public void run() {
                 final String out = runRoot("tail -n 400 " + file + " 2>/dev/null");
-                final boolean on = core.loggingEnabled();
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
-                        loggingOn = on;
+                        loggingOn = Prefs.logging(LogActivity.this);
                         raw = out;
                         applyFilter();
                     }
