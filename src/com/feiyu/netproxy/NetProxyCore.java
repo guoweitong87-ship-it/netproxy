@@ -1,5 +1,7 @@
 package com.feiyu.netproxy;
 
+import android.util.Base64;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -147,15 +149,77 @@ public final class NetProxyCore {
         return "";
     }
 
-    private void selectProxy(String member) throws Exception {
+    private void selectPolicy(String group, String member) throws Exception {
         loadKeys();
         JSONObject svc = http(apiBase + "/service", "GET", apiKey, null);
         long started = svc.getJSONObject("data").optLong("core_started_at_millis", 0);
         JSONObject body = new JSONObject();
-        body.put("group_tag", "Proxy");
+        body.put("group_tag", group);
         body.put("member_tag", member);
         body.put("core_started_at_millis", started);
         http(apiBase + "/policy-groups/select", "POST", apiKey, body);
+    }
+
+    private void selectProxy(String member) throws Exception {
+        selectPolicy("Proxy", member);
+    }
+
+    private String fastestNode(JSONObject data, String groupTag) {
+        JSONArray gs = data.optJSONArray("groups");
+        if (gs == null) return "";
+        for (int i = 0; i < gs.length(); i++) {
+            JSONObject g = gs.optJSONObject(i);
+            if (g == null || !groupTag.equals(g.optString("tag"))) continue;
+            JSONArray items = g.optJSONArray("items");
+            if (items == null) return "";
+            String best = "";
+            int bestDelay = Integer.MAX_VALUE;
+            for (int j = 0; j < items.length(); j++) {
+                JSONObject it = items.optJSONObject(j);
+                if (it == null || !"vless".equals(it.optString("type"))) continue;
+                int delay = it.optInt("url_test_delay", 0);
+                if (delay > 0 && delay < bestDelay) {
+                    bestDelay = delay;
+                    best = it.optString("tag", "");
+                }
+            }
+            return best;
+        }
+        return "";
+    }
+
+    private void waitReady() throws Exception {
+        for (int i = 0; i < 15; i++) {
+            try {
+                JSONObject svc = http(apiBase + "/service", "GET", apiKey, null);
+                if ("ready".equals(svc.getJSONObject("data").optString("state", ""))) return;
+            } catch (Exception ignored) {}
+            try { Thread.sleep(1000); } catch (InterruptedException ignored) { return; }
+        }
+        throw new Exception("NetProxy 还未就绪");
+    }
+
+    public String optimizeAll() throws Exception {
+        clearProxyPause();
+        loadKeys();
+        JSONObject svc = http(apiBase + "/service", "GET", apiKey, null);
+        String st = svc.getJSONObject("data").optString("state", "");
+        if (!"ready".equals(st)) {
+            try { http(apiBase + "/service/start", "POST", apiKey, new JSONObject()); }
+            catch (Exception ignored) {}
+            waitReady();
+        }
+        JSONObject gd = groups();
+        String best = fastestNode(gd, "Auto");
+        selectPolicy("Proxy", "Auto");
+        if (!best.isEmpty()) {
+            try { selectPolicy("Speed", best); }
+            catch (Exception e) { return "已切 Proxy=Auto；Speed 切换失败：" + e.getMessage(); }
+        }
+        root("rm -f /data/adb/game-auto.state /data/adb/game-mode.prev /data/adb/game-auto.paused");
+        root("echo off > /data/adb/game-mode-status");
+        root("if [ -f /data/adb/start-extras.sh ]; then sh /data/adb/start-extras.sh >/dev/null 2>&1; fi");
+        return "已应用最优配置：Proxy=Auto，Speed=" + (best.isEmpty() ? "保持不变" : best) + "，游戏锁定已清除";
     }
 
     public State readState() {
@@ -248,6 +312,104 @@ public final class NetProxyCore {
         root("rm -f /data/adb/game-auto.paused");
         root("if [ -f /data/adb/start-extras.sh ]; then sh /data/adb/start-extras.sh >/dev/null 2>&1; fi");
         return "已清除暂停、重启 NetProxy 并拉起守护";
+    }
+
+    private boolean writeRootFile(String path, String content) {
+        try {
+            String b64 = Base64.encodeToString(content.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+            String out = root("umask 077; printf '%s' '" + b64 + "' | base64 -d > '" + path + ".tmp' && mv '" + path + ".tmp' '" + path + "' && echo WRITE_OK");
+            return out.contains("WRITE_OK");
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Safe configuration maintenance: auto_start, Auto block/fake-node guards, then runtime repair. */
+    public String repairConfig() throws Exception {
+        StringBuilder report = new StringBuilder();
+        boolean changed = false;
+        String netRaw = root("cat /data/adb/netproxy/config/netproxy.json 2>/dev/null");
+        if (!netRaw.isEmpty()) {
+            try {
+                JSONObject netJ = new JSONObject(netRaw);
+                if (!netJ.has("auto_start")) {
+                    report.append("auto_start 字段缺失；");
+                } else if (!netJ.optBoolean("auto_start", true)) {
+                    netJ.put("auto_start", true);
+                    if (writeRootFile("/data/adb/netproxy/config/netproxy.json", netJ.toString())) {
+                        changed = true;
+                        report.append("auto_start 已开启；");
+                    } else report.append("auto_start 写入失败；");
+                } else report.append("auto_start 已开；");
+            } catch (Exception e) {
+                report.append("netproxy.json 解析失败；");
+            }
+        } else report.append("netproxy.json 不可读；");
+
+        String singRaw = root("cat /data/adb/netproxy/config/singbox/config.json 2>/dev/null");
+        if (!singRaw.isEmpty()) {
+            try {
+                JSONObject sj = new JSONObject(singRaw);
+                JSONArray outs = sj.optJSONArray("outbounds");
+                if (outs != null) {
+                    boolean configDirty = false;
+                    for (int i = 0; i < outs.length(); i++) {
+                        JSONObject o = outs.optJSONObject(i);
+                        if (o == null || !"Auto".equals(o.optString("tag"))) continue;
+                        JSONArray arr = o.optJSONArray("outbounds");
+                        if (arr != null) {
+                            for (int j = arr.length() - 1; j >= 0; j--) {
+                                if ("block".equals(arr.optString(j))) { arr.remove(j); configDirty = true; }
+                            }
+                        }
+                        String ex = o.optString("exclude", "");
+                        if (ex.isEmpty()) {
+                            o.put("exclude", "剩余流量|距离下次重置|套餐到期|官网");
+                            configDirty = true;
+                            report.append("Auto 已补伪节点排除；");
+                        }
+                    }
+                    if (configDirty) {
+                        if (writeRootFile("/data/adb/netproxy/config/singbox/config.json", sj.toString())) {
+                            changed = true;
+                        } else report.append("sing-box 配置写入失败；");
+                    }
+                    boolean ipv6 = false, autoFound = false;
+                    for (int i = 0; i < outs.length(); i++) {
+                        JSONObject o = outs.optJSONObject(i);
+                        if (o == null) continue;
+                        String tag = o.optString("tag");
+                        if ("IPv6".equals(tag)) ipv6 = true;
+                        if ("Auto".equals(tag)) autoFound = true;
+                    }
+                    report.append(ipv6 ? "IPv6 组正常；" : "IPv6 组缺失（需定点处理）；");
+                    if (!autoFound) report.append("Auto 组缺失（需定点处理）；");
+                    JSONObject dns = sj.optJSONObject("dns");
+                    if (dns != null) {
+                        String strategy = dns.optString("strategy", "");
+                        JSONArray servers = dns.optJSONArray("servers");
+                        int https = 0;
+                        if (servers != null) {
+                            for (int i = 0; i < servers.length(); i++) {
+                                JSONObject s = servers.optJSONObject(i);
+                                if (s != null && "https".equals(s.optString("type"))) https++;
+                            }
+                        }
+                        report.append("DNS=").append(https).append(" 个 DoH/策略=").append(strategy.isEmpty() ? "未设" : strategy).append("；");
+                    }
+                }
+            } catch (Exception e) {
+                report.append("sing-box 配置解析失败；");
+            }
+        } else report.append("sing-box 配置不可读；");
+
+        clearProxyPause();
+        loadKeys();
+        http(apiBase + "/service/restart", "POST", apiKey, new JSONObject());
+        root("rm -f /data/adb/game-auto.paused");
+        root("if [ -f /data/adb/start-extras.sh ]; then sh /data/adb/start-extras.sh >/dev/null 2>&1; fi");
+        if (changed) report.append("已重启载入配置；");
+        return "配置修复完成：" + report + "已清暂停、重启 NetProxy 并拉起守护";
     }
 
     public String setGameMode(boolean on) throws Exception {

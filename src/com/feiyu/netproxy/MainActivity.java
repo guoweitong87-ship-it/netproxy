@@ -182,6 +182,13 @@ public class MainActivity extends Activity {
         findViewById(R.id.btnRoot).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { requestRootPermission(); }
         });
+        findViewById(R.id.btnOptimal).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                confirm("一键最优配置", "会清除代理暂停、启动 NetProxy、Proxy 设为 Auto、Speed 设为实测最快节点、清除游戏锁定并拉起守护，继续吗？", new Runnable() {
+                    @Override public void run() { runOptimal(); }
+                });
+            }
+        });
         findViewById(R.id.btnLogs).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, LogActivity.class)); }
         });
@@ -193,6 +200,13 @@ public class MainActivity extends Activity {
             @Override public void onClick(View v) {
                 confirm("自修复", "会清除代理暂停、重启 NetProxy 并拉起守护，确认修复吗？", new Runnable() {
                     @Override public void run() { runSelfRepair(); }
+                });
+            }
+        });
+        findViewById(R.id.btnConfigRepair).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                confirm("配置修复", "会检查并修正 auto_start、Auto 组 block/伪节点，随后重启 NetProxy；不会重置 DNS、IPv6 或分流规则。继续吗？", new Runnable() {
+                    @Override public void run() { runConfigRepair(); }
                 });
             }
         });
@@ -678,6 +692,25 @@ public class MainActivity extends Activity {
         });
     }
 
+    private void runOptimal() {
+        txtOutput.setText("正在应用最优配置…");
+        exec.execute(new Runnable() {
+            @Override public void run() {
+                String out;
+                try { out = core.optimizeAll(); }
+                catch (Exception e) { out = "最优配置失败：" + e.getMessage(); }
+                final String msg = out;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        txtOutput.setText(msg);
+                        I18n.localize(MainActivity.this);
+                        refreshStatus();
+                    }
+                });
+            }
+        });
+    }
+
     private void runSelfRepair() {
         txtOutput.setText("正在自修复…");
         exec.execute(new Runnable() {
@@ -685,6 +718,25 @@ public class MainActivity extends Activity {
                 String out;
                 try { out = core.selfRepair(); }
                 catch (Exception e) { out = "自修复失败：" + e.getMessage(); }
+                final String msg = out;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        txtOutput.setText(msg);
+                        I18n.localize(MainActivity.this);
+                        refreshStatus();
+                    }
+                });
+            }
+        });
+    }
+
+    private void runConfigRepair() {
+        txtOutput.setText("正在配置修复…");
+        exec.execute(new Runnable() {
+            @Override public void run() {
+                String out;
+                try { out = core.repairConfig(); }
+                catch (Exception e) { out = "配置修复失败：" + e.getMessage(); }
                 final String msg = out;
                 runOnUiThread(new Runnable() {
                     @Override public void run() {

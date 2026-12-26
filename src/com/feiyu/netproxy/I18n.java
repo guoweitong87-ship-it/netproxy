@@ -55,6 +55,9 @@ final class I18n {
         EN.put("启动守护", "Start guard");
         EN.put("刷新状态", "Refresh status");
         EN.put("自修复", "Self-repair");
+        EN.put("配置修复", "Config repair");
+        EN.put("会检查并修正 auto_start、Auto 组 block/伪节点，随后重启 NetProxy；不会重置 DNS、IPv6 或分流规则。继续吗？",
+                "Checks/fixes auto_start and Auto-group block/fake nodes, then restarts NetProxy. DNS, IPv6 and routing rules are not reset. Continue?");
         EN.put("最近输出", "Last output");
         EN.put("等待操作", "Idle");
         EN.put("打开运行日志", "Open runtime logs");
@@ -123,6 +126,9 @@ final class I18n {
         EN.put("清空", "Clear");
         EN.put("转发给 AI 管家", "Forward to AI butler");
         EN.put("一键自修复", "Self-repair");
+        EN.put("正在配置修复…", "Repairing config…");
+        EN.put("配置修复完成：", "Config repair done: ");
+        EN.put("配置修复失败：", "Config repair failed: ");
         EN.put("代理守护", "Proxy guard");
         EN.put("暂无日志", "No logs");
         EN.put("没有匹配的日志", "No matching logs");
@@ -134,6 +140,9 @@ final class I18n {
         EN.put("清空当前来源的日志文件？此操作不可恢复。", "Clear the selected log file? This cannot be undone.");
         EN.put("分享运行日志", "Share runtime logs");
         EN.put("一键自修复", "Self-repair");
+        EN.put("正在配置修复…", "Repairing config…");
+        EN.put("配置修复完成：", "Config repair done: ");
+        EN.put("配置修复失败：", "Config repair failed: ");
         EN.put("会清除代理暂停标志、重启 NetProxy 并拉起守护，继续吗？", "Clear proxy pause, restart NetProxy and start guard?");
         EN.put("修复", "Repair");
         EN.put("取消", "Cancel");
@@ -232,6 +241,11 @@ final class I18n {
         EN.put("好像还没准备好，点刷新看看？", "Not ready yet. Try refresh?");
         EN.put("未知", "Unknown");
         EN.put("点击看形象署名", "Tap for credits");
+        EN.put("一键最优配置", "One-tap optimal setup");
+        EN.put("会清除代理暂停、启动 NetProxy、Proxy 设为 Auto、Speed 设为实测最快节点、清除游戏锁定并拉起守护，继续吗？",
+                "Clear proxy pause, start NetProxy, set Proxy to Auto, set Speed to the fastest measured node, clear game lock and start guard?");
+        EN.put("正在应用最优配置…", "Applying optimal setup…");
+        EN.put("最优配置失败：", "Optimal setup failed: ");
         EN.put("点一下切换，长按拖动可调整", "Tap to toggle · drag to resize");
         EN.put("代理开关", "Proxy switch");
         EN.put("代理已开", "Proxy on");

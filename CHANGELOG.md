@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.5 — one-tap optimal setup
+- Add「一键最优配置」in the proxy card and AI action `optimize`.
+- Clears proxy pause, ensures service readiness, sets Proxy=Auto, picks the fastest measured Auto node for Speed, clears game lock/pause flags and starts the guard.
+- Does not rewrite NetProxy configuration files; IPv6/DNS/Play/Auto-group changes remain targeted repairs.
+
 ## 5.4.1 — documentation
 - Add a section on prior NetProxy configuration repair work and clarify that one-click self-repair only performs safe runtime actions; config-layer fixes remain targeted.
 

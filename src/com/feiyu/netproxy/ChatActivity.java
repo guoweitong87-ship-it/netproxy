@@ -277,7 +277,7 @@ public class ChatActivity extends Activity {
                 + "；自动游戏=" + (s.gameAuto ? "开" : "关") + "。\n"
                 + "自修复=" + (Prefs.aiSelfRepair(this) ? "开" : "关") + "。\n"
                 + "若用户明确要求或日志显示服务异常，只输出一个 JSON 对象，不要解释、不要代码块："
-                + "{\"reply\":\"要对用户说的话\",\"action\":\"none|proxy_on|proxy_off|game_on|game_off|restart_service|clear_pause|self_repair\"}。\n"
+                + "{\"reply\":\"要对用户说的话\",\"action\":\"none|proxy_on|proxy_off|game_on|game_off|restart_service|clear_pause|self_repair|optimize|config_repair\"}。\n"
                 + "只有用户明确要求时才动作，不确定就 none。"
                 + (I18n.isEnglish(this) ? "\n请用英文回答。" : "");
         if (Prefs.aiLogs(this)) {
@@ -321,6 +321,14 @@ public class ChatActivity extends Activity {
             if ("self_repair".equals(action)) {
                 if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
                 return core.selfRepair();
+            }
+            if ("optimize".equals(action)) {
+                if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
+                return core.optimizeAll();
+            }
+            if ("config_repair".equals(action)) {
+                if (!Prefs.aiSelfRepair(this)) return "自修复未开启";
+                return core.repairConfig();
             }
         } catch (Exception e) {
             return "操作失败：" + e.getMessage();
