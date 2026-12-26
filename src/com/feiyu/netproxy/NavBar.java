@@ -40,7 +40,7 @@ final class NavBar {
     private static void highlight(int current, ImageView[] ic, TextView[] tx, int accent, int muted) {
         for (int i = 0; i < ic.length; i++) {
             boolean on = i == current;
-            if (ic[i] != null) ic[i].setColorFilter(on ? accent : muted);
+            if (ic[i] != null && i != 2) ic[i].setColorFilter(on ? accent : muted);
             if (tx[i] != null) tx[i].setTextColor(on ? accent : muted);
         }
     }

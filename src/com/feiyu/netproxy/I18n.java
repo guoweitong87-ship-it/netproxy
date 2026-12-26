@@ -518,6 +518,11 @@ final class I18n {
         EN.put("大肥鱼扫除 · 心脏等分", "Dafeiyu cleaning · 心脏等分");
         EN.put("站立蓝色大肥鱼 · 标准大气吖", "Standing blue Dafeiyu · 标准大气吖");
         EN.put("图片版权归各作者，CC BY-NC-SA 4.0，禁止商用。", "Images belong to their authors, CC BY-NC-SA 4.0, non-commercial only.");
+        EN.put("01 代理服务", "01 Service");
+        EN.put("02 出口节点", "02 Exit node");
+        EN.put("03 游戏守护", "03 Guard");
+        EN.put("04 暂停状态", "04 Paused");
+        EN.put("05 当前前台", "05 Foreground");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

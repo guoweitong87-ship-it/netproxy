@@ -171,10 +171,6 @@
                 <TextView android:id="@+id/txtKernelHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="检查 NetProxy 内核是否有新版本" style="@style/RowHint" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/rowPack" style="@style/RowItem">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="大肥鱼图包" style="@style/RowTitle" />
-                <TextView android:id="@+id/txtPackHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Q 版三视图、壁纸与表情（CC BY-NC-SA 4.0）" style="@style/RowHint" />
-            </LinearLayout>
 
             <LinearLayout android:id="@+id/rowTheme" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="外观与主题" style="@style/RowTitle" />

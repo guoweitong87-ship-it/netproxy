@@ -172,7 +172,20 @@ final class ChatPage {
     }
 
     private void addBubble(String text, boolean user) {
-        chatList.addView(bubble(text, user));
+        if (user) {
+            chatList.addView(bubble(text, true));
+        } else {
+            LinearLayout row = new LinearLayout(host);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(android.view.Gravity.BOTTOM);
+            android.widget.ImageView av = new android.widget.ImageView(host);
+            av.setImageResource(R.drawable.avatar_dafeiyu);
+            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(dp(26), dp(26));
+            alp.rightMargin = dp(6);
+            row.addView(av, alp);
+            row.addView(bubble(text, false));
+            chatList.addView(row);
+        }
         scroll.post(new Runnable() {
             @Override public void run() { scroll.fullScroll(View.FOCUS_DOWN); }
         });

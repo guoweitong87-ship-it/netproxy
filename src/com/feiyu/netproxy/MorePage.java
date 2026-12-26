@@ -121,9 +121,6 @@ final class MorePage {
         findViewById(R.id.rowKernel).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showKernelDialog(); }
         });
-        findViewById(R.id.rowPack).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { showPackDialog(); }
-        });
         findViewById(R.id.rowTheme).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showThemeDialog(); }
         });
@@ -200,7 +197,7 @@ final class MorePage {
         int[] ids = new int[] {
             R.id.rowRules, R.id.rowDirect, R.id.rowDelays, R.id.rowRollback,
             R.id.rowDiffNet, R.id.rowDiffSing, R.id.rowExport, R.id.rowImport,
-            R.id.rowCache, R.id.rowVersion, R.id.rowUpdate, R.id.rowPerms, R.id.rowKernel, R.id.rowTheme, R.id.rowPack,
+            R.id.rowCache, R.id.rowVersion, R.id.rowUpdate, R.id.rowPerms, R.id.rowKernel, R.id.rowTheme,
             R.id.rowDevMode, R.id.rowEditNet, R.id.rowEditSing, R.id.rowDevRules,
             R.id.rowDevSchedules, R.id.rowDevDelays
         };
@@ -317,45 +314,6 @@ final class MorePage {
                 });
             }
         });
-    }
-
-    private void showPackDialog() {
-        LinearLayout box = new LinearLayout(host);
-        box.setOrientation(LinearLayout.VERTICAL);
-        int[] imgs = new int[] { R.drawable.pack_chibi_sheet, R.drawable.pack_chibi_maid, R.drawable.pack_wall_1,
-                R.drawable.pack_wall_2, R.drawable.pack_wall_3, R.drawable.pack_meme_37, R.drawable.pack_meme_38 };
-        String[] caps = new String[] {
-                "Q 版大肥鱼三视图 · 鲸鱼娘开源资产库（TreapGoGo / 社区维护）",
-                "Q 版蓝女仆换装参考 · 大肥鱼娘三视图设定集",
-                "卧室夜景 · dsh-whale-girl-wallpaper（MIT）",
-                "书桌夜景 · dsh-whale-girl-wallpaper（MIT）",
-                "书桌学习 · dsh-whale-girl-wallpaper（MIT）",
-                "大肥鱼扫除 · 心脏等分",
-                "站立蓝色大肥鱼 · 标准大气吖"
-        };
-        for (int i = 0; i < imgs.length; i++) {
-            android.widget.ImageView iv = new android.widget.ImageView(host);
-            iv.setImageResource(imgs[i]);
-            iv.setAdjustViewBounds(true);
-            iv.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
-            LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            ilp.topMargin = dp(10);
-            box.addView(iv, ilp);
-            TextView cap = new TextView(host);
-            cap.setText(I18n.t(host, caps[i]));
-            cap.setTextSize(11);
-            cap.setTextColor(ThemeManager.color(host, R.color.muted));
-            cap.setPadding(dp(2), dp(6), dp(2), 0);
-            box.addView(cap);
-        }
-        TextView credit = new TextView(host);
-        credit.setText(I18n.t(host, "图片版权归各作者，CC BY-NC-SA 4.0，禁止商用。"));
-        credit.setTextSize(11);
-        credit.setTextColor(ThemeManager.color(host, R.color.muted));
-        credit.setPadding(0, dp(12), 0, 0);
-        box.addView(credit);
-        FeiyuDialog.infoWithBody(host, "大肥鱼图包", box);
     }
 
     private void showThemeDialog() {

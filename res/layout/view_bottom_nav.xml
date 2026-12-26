@@ -51,7 +51,7 @@
         android:clickable="true"
         android:focusable="true"
         android:foreground="?android:attr/selectableItemBackground">
-        <ImageView android:id="@+id/navChatIcon" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_nav_chat" android:contentDescription="管家" />
+        <ImageView android:id="@+id/navChatIcon" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/avatar_dafeiyu" android:contentDescription="大肥鱼" />
         <TextView android:id="@+id/navChatText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="大肥鱼" android:textColor="@color/muted" android:textSize="10sp" />
     </LinearLayout>
 

@@ -75,7 +75,7 @@
         <FrameLayout
             android:id="@+id/heroCard"
             android:layout_width="match_parent"
-            android:layout_height="284dp"
+            android:layout_height="272dp"
             android:layout_marginTop="12dp"
             android:background="@drawable/bg_hero"
             android:clickable="true"
@@ -83,8 +83,8 @@
 
             <ImageView
                 android:id="@+id/whaleGirl"
-                android:layout_width="150dp"
-                android:layout_height="284dp"
+                android:layout_width="132dp"
+                android:layout_height="272dp"
                 android:layout_gravity="end|bottom"
                 android:paddingTop="6dp"
                 android:paddingBottom="4dp"
@@ -104,7 +104,7 @@
                 android:orientation="vertical"
                 android:paddingLeft="20dp"
                 android:paddingTop="22dp"
-                android:paddingRight="118dp"
+                android:paddingRight="146dp"
                 android:paddingBottom="18dp">
 
                 <TextView
@@ -122,21 +122,18 @@
                     android:layout_marginTop="6dp"
                     android:text="鲸鱼代理"
                     android:textColor="@color/text"
-                    android:textSize="30sp"
+                    android:textSize="28sp"
                     android:fontFamily="sans-serif-light"
                     android:letterSpacing="0.02"
                     android:lineSpacingExtra="2dp"
                     android:maxLines="2"
-                    android:shadowColor="#E6050A13"
-                    android:shadowDx="0"
-                    android:shadowDy="2"
-                    android:shadowRadius="8" />
+/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="大肥鱼（鲸鱼娘） · 深海巡航 · 自动选路"
+                    android:text="大肥鱼（鲸鱼娘）· 自动选路"
                     android:textColor="@color/muted"
                     android:textSize="12sp"
                     android:letterSpacing="0.04" />
@@ -145,6 +142,15 @@
                     android:layout_width="1dp"
                     android:layout_height="0dp"
                     android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_chip" android:paddingLeft="8dp" android:paddingRight="8dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="LIVE" android:textColor="?attr/accentColor" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.12" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="6dp" android:background="@drawable/bg_chip" android:paddingLeft="8dp" android:paddingRight="8dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="AUTO ROUTE" android:textColor="@color/muted" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.12" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/txtMood"
@@ -155,16 +161,13 @@
                     android:textColor="@color/text"
                     android:textSize="15sp"
                     android:lineSpacingExtra="3dp"
-                    android:shadowColor="#CC050A13"
-                    android:shadowDx="0"
-                    android:shadowDy="1"
-                    android:shadowRadius="6" />
+ />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="9dp"
-                    android:text="大肥鱼（鲸鱼娘） · 溟月   ·   点击看署名"
+                    android:text="溟月 · 点击看署名"
                     android:textColor="@color/muted"
                     android:textSize="10sp" />
             </LinearLayout>
