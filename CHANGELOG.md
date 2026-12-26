@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.1 — tips and app action log
+- Add two usage tips explaining One-tap optimal setup and Config repair, backup and non-reset behavior.
+- Log one-tap optimal, config repair and self-repair actions to `/data/adb/netproxy-app.log`.
+- Add「应用记录」source to the log viewer; forwarding to AI includes this source too.
+
 ## 6.0 — unified full optimisation
 - 「一键最优配置」now runs the safe configuration repair first (with backup), then applies runtime optimal routing.
 - AI action `optimize` now performs the full safe repair + routing pass; `config_repair` remains config-only.

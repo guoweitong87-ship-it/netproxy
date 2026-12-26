@@ -54,6 +54,15 @@ public final class NetProxyCore {
         }
     }
 
+    private void logAction(String msg) {
+        try {
+            String cmd = "L=/data/adb/netproxy-app.log; "
+                    + "[ -f \"$L\" ] && [ \"$(wc -c < \"$L\" 2>/dev/null || echo 0)\" -gt 262144 ] && tail -n 800 \"$L\" > \"$L.tmp\" && mv \"$L.tmp\" \"$L\"; "
+                    + "printf '%s %s\\n' \"$(date '+%F %T')\" " + q(msg) + " >> \"$L\"";
+            root(cmd);
+        } catch (Exception ignored) {}
+    }
+
     private String q(String s) {
         return "'" + s.replace("'", "'\\''") + "'";
     }
@@ -457,6 +466,7 @@ public final class NetProxyCore {
         root("rm -f /data/adb/game-auto.paused");
         root("if [ -f /data/adb/start-extras.sh ]; then sh /data/adb/start-extras.sh >/dev/null 2>&1; fi");
         if (changed) report.append("已重启载入配置；");
+        logAction("配置修复：" + report);
         return "配置修复完成：" + report + "已清暂停、重启 NetProxy 并拉起守护";
     }
 

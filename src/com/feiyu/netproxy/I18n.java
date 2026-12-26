@@ -247,6 +247,11 @@ final class I18n {
         EN.put("正在应用最优配置…", "Applying optimal setup…");
         EN.put("最优配置失败：", "Optimal setup failed: ");
         EN.put("点一下切换，长按拖动可调整", "Tap to toggle · drag to resize");
+        EN.put("应用记录", "App actions");
+        EN.put("6. 「一键最优配置」先做安全配置修复，再把 Proxy 设为 Auto、Speed 设为最快节点并拉起守护；「配置修复」只做配置检查修复。",
+                "6. One-tap optimal setup first runs safe config repair, then sets Proxy=Auto, Speed=fastest and starts the guard; Config repair only checks/fixes config.");
+        EN.put("7. 配置修复写入前先备份 .bak；DNS、IPv6、分流规则只报告状态，不重置。日志页新增「应用记录」，可查看配置修复与最优配置动作。",
+                "7. Config repair backs up to .bak before writing; DNS, IPv6 and routing rules are reported, never reset. The log page has an App actions source for repair/optimal actions.");
         EN.put("代理开关", "Proxy switch");
         EN.put("代理已开", "Proxy on");
         EN.put("代理已关", "Proxy off");

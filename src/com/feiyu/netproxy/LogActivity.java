@@ -30,6 +30,7 @@ import java.nio.charset.StandardCharsets;
 public class LogActivity extends Activity {
     private static final String GAME_LOG = "/data/adb/game-auto.log";
     private static final String GUARD_LOG = "/data/adb/netproxy-guard.log";
+    private static final String APP_LOG = "/data/adb/netproxy-app.log";
 
     private TextView logText, logMeta, logStatus;
     private ScrollView scroll;
@@ -70,7 +71,7 @@ public class LogActivity extends Activity {
         });
         source.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override public void onCheckedChanged(RadioGroup group, int checkedId) {
-                file = checkedId == R.id.radioGuard ? GUARD_LOG : GAME_LOG;
+                file = checkedId == R.id.radioGuard ? GUARD_LOG : (checkedId == R.id.radioApp ? APP_LOG : GAME_LOG);
                 scrollToEnd = true;
                 refresh();
             }
@@ -127,7 +128,7 @@ public class LogActivity extends Activity {
                 if (current.isEmpty()) { Toast.makeText(LogActivity.this, "没有可转发的日志", Toast.LENGTH_SHORT).show(); return; }
                 Intent i = new Intent(LogActivity.this, ChatActivity.class);
                 i.putExtra("forward_log", current);
-                i.putExtra("forward_source", GUARD_LOG.equals(file) ? "代理守护日志" : "游戏模式日志");
+                i.putExtra("forward_source", GUARD_LOG.equals(file) ? "代理守护日志" : (APP_LOG.equals(file) ? "应用记录" : "游戏模式日志"));
                 startActivity(i);
             }
         });

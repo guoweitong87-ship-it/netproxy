@@ -555,6 +555,8 @@
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="3. 关闭「自动选择最快节点」后，Speed 节点在 NetProxy 里手选；Auto 仍由 URLTest 自动选。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="4. 快捷设置里可添加「代理开关」「游戏模式」磁贴；桌面长按可添加鲸鱼代理小组件。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="5. 关闭「保存运行日志」后守护不再写日志；日志页可把异常转发给 AI 管家，管家自修复默认开启；AI 对话与状态摘要会发给模型接口。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="6. 「一键最优配置」先做安全配置修复，再把 Proxy 设为 Auto、Speed 设为最快节点并拉起守护；「配置修复」只做配置检查修复。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="7. 配置修复写入前先备份 .bak；DNS、IPv6、分流规则只报告状态，不重置。日志页新增「应用记录」，可查看配置修复与最优配置动作。" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
         </LinearLayout>
 
         <TextView

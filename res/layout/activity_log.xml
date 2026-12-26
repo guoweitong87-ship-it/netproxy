@@ -77,6 +77,7 @@
         android:paddingTop="10dp">
         <RadioButton android:id="@+id/radioGame" android:layout_width="wrap_content" android:layout_height="wrap_content" android:buttonTint="@color/accent" android:text="游戏模式" android:textColor="@color/text" android:textSize="13sp" />
         <RadioButton android:id="@+id/radioGuard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="18dp" android:buttonTint="@color/accent" android:text="代理守护" android:textColor="@color/text" android:textSize="13sp" />
+        <RadioButton android:id="@+id/radioApp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="18dp" android:buttonTint="@color/accent" android:text="应用记录" android:textColor="@color/text" android:textSize="13sp" />
     </RadioGroup>
 
     <EditText
