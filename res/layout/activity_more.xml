@@ -157,8 +157,8 @@
             </LinearLayout>
 
             <LinearLayout android:id="@+id/rowVersion" style="@style/RowItem">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="脚本版本 / AI 记忆" style="@style/RowTitle" />
-                <TextView android:id="@+id/txtVersionHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="查看 App 与后台脚本版本、AI 记住的偏好" style="@style/RowHint" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AI 记忆" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtVersionHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="查看 AI 记住的偏好" style="@style/RowHint" />
             </LinearLayout>
 
             <LinearLayout android:id="@+id/rowPerms" style="@style/RowItem">
@@ -175,6 +175,11 @@
             <LinearLayout android:id="@+id/rowTheme" style="@style/RowItem">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="外观与主题" style="@style/RowTitle" />
                 <TextView android:id="@+id/txtThemeHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="日夜模式与主题色" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowChangelog" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="更新日志" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtChangelogHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="查看最近版本都改了什么" style="@style/RowHint" />
             </LinearLayout>
 
             <LinearLayout android:id="@+id/rowUpdate" style="@style/RowItem">

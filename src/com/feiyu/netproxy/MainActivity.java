@@ -291,10 +291,7 @@ public class MainActivity extends Activity {
         checkRootOnStart();
         askPermissionsOnFirstRun();
         maybeCheckKernel();
-        try {
-            String v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-            txtCredit.setText("大肥鱼（鲸鱼娘） · 本地控制 · 不上传数据 · v" + v);
-        } catch (Exception ignored) {}
+
         I18n.localize(this);
         morePage = new MorePage(this, moreRoot);
         chatPage = new ChatPage(this, chatRoot);

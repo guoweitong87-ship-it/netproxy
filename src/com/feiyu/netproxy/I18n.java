@@ -523,6 +523,10 @@ final class I18n {
         EN.put("03 游戏守护", "03 Guard");
         EN.put("04 暂停状态", "04 Paused");
         EN.put("05 当前前台", "05 Foreground");
+        EN.put("更新日志", "Changelog");
+        EN.put("查看最近版本都改了什么", "See what changed in recent versions");
+        EN.put("AI 记忆", "AI memory");
+        EN.put("查看 AI 记住的偏好", "View preferences the AI remembered");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

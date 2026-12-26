@@ -106,14 +106,12 @@ final class MorePage {
         });
         findViewById(R.id.rowVersion).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                String ver = "";
-                try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) {}
-                String sv = Extras.scriptVersion(host);
                 String mem = Extras.aiMemory(host);
-                showInfo("脚本版本 / AI 记忆",
-                        "App v" + ver + "\n后台脚本 v" + (sv.isEmpty() ? "未知（点安装/更新后台组件）" : sv)
-                                + "\n\nAI 记忆：" + (mem.isEmpty() ? "（空）" : mem));
+                showInfo("AI 记忆", mem.isEmpty() ? "（空）" : mem);
             }
+        });
+        findViewById(R.id.rowChangelog).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showChangelog(); }
         });
         findViewById(R.id.rowUpdate).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { checkUpdateDialog(); }
@@ -197,7 +195,7 @@ final class MorePage {
         int[] ids = new int[] {
             R.id.rowRules, R.id.rowDirect, R.id.rowDelays, R.id.rowRollback,
             R.id.rowDiffNet, R.id.rowDiffSing, R.id.rowExport, R.id.rowImport,
-            R.id.rowCache, R.id.rowVersion, R.id.rowUpdate, R.id.rowPerms, R.id.rowKernel, R.id.rowTheme,
+            R.id.rowCache, R.id.rowVersion, R.id.rowUpdate, R.id.rowPerms, R.id.rowKernel, R.id.rowTheme, R.id.rowChangelog,
             R.id.rowDevMode, R.id.rowEditNet, R.id.rowEditSing, R.id.rowDevRules,
             R.id.rowDevSchedules, R.id.rowDevDelays
         };
@@ -314,6 +312,39 @@ final class MorePage {
                 });
             }
         });
+    }
+
+    private void showChangelog() {
+        String[] lines = new String[] {
+            "3.1.7  动画：页面淡入上移、弹窗缩放淡入、状态 pill 与台词延迟入场",
+            "3.1.6  图标：深海底 + 霓虹圆环节点 + Q 版大肥鱼徽章",
+            "3.1.5  全面屏：宽屏 600dp 收窄居中、刘海安全区、系统栏图标随日夜变深浅",
+            "3.1.4  角色卡：去掉矩形底板，渐变底 + 角色后柔光，白天/夜间都融合",
+            "3.1.3  修白天模式游戏列表项深底深字",
+            "3.1.2  去掉卡片顶部蓝条，放大管家头像",
+            "3.1.1  修白天模式立绘被遮罩盖住",
+            "3.1.0  Q 版大肥鱼头像进界面（管家头部、气泡、导航），首页重排",
+            "3.0.0  文案更正大肥鱼就是鲸鱼娘",
+            "2.9.0  主题：日夜模式（自动/白天/夜间）+ 主题色（青/紫/粉/绿）",
+            "2.6.0  单 Activity 手写 Pager 跟手滑动，不再切页闪",
+            "2.3.0  内核版本更新提醒与后台脚本更新提示",
+            "2.1.0  AI 管家动作全覆盖 + 三级权限开关",
+            "2.0.0  节点面板、设置导出导入"
+        };
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < lines.length; i++) {
+            if (i > 0) sb.append("\n");
+            sb.append(lines[i]);
+        }
+        LinearLayout box = new LinearLayout(host);
+        box.setOrientation(LinearLayout.VERTICAL);
+        TextView tv = new TextView(host);
+        tv.setText(sb.toString());
+        tv.setTextSize(12);
+        tv.setTextColor(ThemeManager.color(host, R.color.text));
+        tv.setLineSpacing(dp(5), 1.1f);
+        box.addView(tv);
+        FeiyuDialog.infoWithBody(host, "更新日志", box);
     }
 
     private void showThemeDialog() {
@@ -452,7 +483,7 @@ final class MorePage {
             String sv = Extras.scriptVersion(host);
             String sn = Extras.scriptNotice(host);
             versionHint.setText(sn.isEmpty()
-                    ? (en ? "Script v" + (sv.isEmpty() ? "unknown" : sv) : "后台脚本 v" + (sv.isEmpty() ? "未知" : sv))
+                    ? I18n.t(host, "查看 AI 记住的偏好")
                     : I18n.tr(host, sn));
             versionHint.setTextColor(ThemeManager.color(host, sn.isEmpty() ? R.color.muted : R.color.warn));
             android.widget.TextView th = findViewById(R.id.txtThemeHint);
