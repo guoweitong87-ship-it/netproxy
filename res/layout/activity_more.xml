@@ -134,12 +134,12 @@
 
             <LinearLayout android:id="@+id/rowExport" style="@style/RowBox">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="导出游戏列表" style="@style/RowTitle" />
-                <TextView android:id="@+id/txtExportHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="写到 Download/DSH-Go/game-list.txt" style="@style/RowHint" />
+                <TextView android:id="@+id/txtExportHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="写到 Download/FeiyuNetProxy/game-list.txt" style="@style/RowHint" />
             </LinearLayout>
 
             <LinearLayout android:id="@+id/rowImport" style="@style/RowBox">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="导入游戏列表" style="@style/RowTitle" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="从 Download/DSH-Go/game-list.txt 读取并覆盖" style="@style/RowHint" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="从 Download/FeiyuNetProxy/game-list.txt 读取并覆盖" style="@style/RowHint" />
             </LinearLayout>
         </LinearLayout>
 

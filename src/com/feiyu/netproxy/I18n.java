@@ -461,8 +461,8 @@ final class I18n {
                 "7. Add the Proxy and Game mode tiles in Quick settings; long-press the home screen to add the widget.");
         EN.put("8. 「更多功能」里有条件自动切换（WiFi/蜂窝、夜间时段、低电量）、分应用直连、节点延迟历史、游戏列表导出导入、一键回滚与配置对比、检查更新；规则保存后守护每 30 秒检查一次。",
                 "8. More has condition rules (WiFi/cellular, night hours, low battery), per-app direct, delay history, game list import/export, rollback and config diff, update check; the guard checks every 30 seconds.");
-        EN.put("9. 「导出设置 / 导入设置」把规则、定时、AI 记忆、开发者模式与各开关写到 Download/DSH-Go/netproxy-settings.json，可随时读回。",
-                "9. Export / Import settings writes rules, schedules, AI memory, dev mode and switches to Download/DSH-Go/netproxy-settings.json and reads them back anytime.");
+        EN.put("9. 「导出设置 / 导入设置」把规则、定时、AI 记忆、开发者模式与各开关写到 Download/FeiyuNetProxy/netproxy-settings.json，可随时读回。",
+                "9. Export / Import settings writes rules, schedules, AI memory, dev mode and switches to Download/FeiyuNetProxy/netproxy-settings.json and reads them back anytime.");
         EN.put("10. AI 管家可说「记住……」存偏好、说「23 点关代理」设定时、列节点与切节点、增删游戏；权限分三级（模型设置里开关）：网络开关默认开，规则与列表、高级操作默认关，越权会被拒绝。",
                 "10. The AI butler can remember preferences, set schedules, list and switch nodes, add or remove games; three permission levels in model settings: network default on, rules/list and advanced default off, and out-of-scope actions are refused.");
         EN.put("11. 关闭「保存运行日志」后守护不再写日志；日志页可把异常转发给 AI 管家；AI 对话与状态摘要会发给模型接口，Key 只存本机。",
@@ -549,9 +549,9 @@ final class I18n {
         EN.put("配置对比 · sing-box", "Config diff · sing-box");
         EN.put("与 .bak 逐行对比", "Line diff against .bak");
         EN.put("导出游戏列表", "Export game list");
-        EN.put("写到 Download/DSH-Go/game-list.txt", "Write to Download/DSH-Go/game-list.txt");
+        EN.put("写到 Download/FeiyuNetProxy/game-list.txt", "Write to Download/FeiyuNetProxy/game-list.txt");
         EN.put("导入游戏列表", "Import game list");
-        EN.put("从 Download/DSH-Go/game-list.txt 读取并覆盖", "Read from Download/DSH-Go/game-list.txt and replace");
+        EN.put("从 Download/FeiyuNetProxy/game-list.txt 读取并覆盖", "Read from Download/FeiyuNetProxy/game-list.txt and replace");
         EN.put("状态缓存", "State cache");
         EN.put("查看上次成功读取的服务状态与时间", "Last successful service state and time");
         EN.put("脚本版本 / AI 记忆", "Script version / AI memory");

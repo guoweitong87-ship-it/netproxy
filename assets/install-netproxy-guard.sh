@@ -1,7 +1,7 @@
 #!/system/bin/sh
 export PATH=/system/bin:/system/xbin:/data/adb/ksu/bin:/data/adb/ap/bin:/data/adb/magisk:/debug_ramdisk:/sbin
 SCRIPT_DIR=$(cd "$(dirname "$0")" 2>/dev/null && pwd)
-[ -n "$SCRIPT_DIR" ] || SCRIPT_DIR=/sdcard/Download/DSH-Go
+[ -n "$SCRIPT_DIR" ] || SCRIPT_DIR=/sdcard/Download/FeiyuNetProxy
 SRC="$SCRIPT_DIR/netproxy-guard.sh"
 DST=/data/adb/netproxy-guard.sh
 BOOT=/data/adb/service.d/netproxy-guard.sh

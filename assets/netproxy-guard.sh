@@ -5,7 +5,7 @@ LOGGING=/data/adb/netproxy.logging
 LOG=/data/adb/netproxy-guard.log
 PIDFILE=/data/adb/netproxy-guard.pid
 PAUSE1=/data/adb/proxy-paused
-PAUSE2=/sdcard/Download/DSH-Go/proxy-paused
+PAUSE2=/sdcard/Download/FeiyuNetProxy/proxy-paused
 MODE="$1"
 [ "$MODE" = "version" ] && { echo "SCRIPT_VERSION=$SCRIPT_VERSION"; exit 0; }
 BB=""

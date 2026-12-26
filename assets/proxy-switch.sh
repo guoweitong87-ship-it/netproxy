@@ -2,7 +2,7 @@
 export PATH=/system/bin:/system/xbin:/data/adb/ksu/bin:/data/adb/ap/bin:/data/adb/magisk:/debug_ramdisk:/sbin
 CFG=/data/adb/netproxy/config/netproxy.json
 PAUSE1=/data/adb/proxy-paused
-PAUSE2=/sdcard/Download/DSH-Go/proxy-paused
+PAUSE2=/sdcard/Download/FeiyuNetProxy/proxy-paused
 BB=""
 for b in /data/adb/ksu/bin/busybox /data/adb/ap/bin/busybox /data/adb/magisk/busybox /system/bin/busybox /system/xbin/busybox; do
   [ -x "$b" ] && BB="$b" && break
@@ -29,7 +29,7 @@ state() {
 }
 case "$1" in
   off)
-    mkdir -p /sdcard/Download/DSH-Go 2>/dev/null
+    mkdir -p /sdcard/Download/FeiyuNetProxy 2>/dev/null
     touch "$PAUSE1" "$PAUSE2"
     if api stop; then echo "proxy=off"; else rm -f "$PAUSE1" "$PAUSE2"; echo "stop failed"; exit 1; fi
     ;;

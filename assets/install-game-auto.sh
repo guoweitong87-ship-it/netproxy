@@ -1,7 +1,7 @@
 #!/system/bin/sh
 export PATH=/system/bin:/system/xbin:/data/adb/ksu/bin:/data/adb/ap/bin:/data/adb/magisk:/debug_ramdisk:/sbin
 DIR=$(cd "$(dirname "$0")" 2>/dev/null && pwd)
-[ -n "$DIR" ] || DIR=/sdcard/Download/DSH-Go
+[ -n "$DIR" ] || DIR=/sdcard/Download/FeiyuNetProxy
 SRC="$DIR/game-auto.sh"
 DST=/data/adb/game-auto.sh
 JAR="$DIR/adbtool.jar"

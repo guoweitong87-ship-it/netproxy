@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.0 — 彻底脱离 DSH-Go 目录
+- 导出的设置与游戏列表改写到 /sdcard/Download/FeiyuNetProxy/（netproxy-settings.json、game-list.txt）；导入优先读新目录，缺文件时兼容旧 DSH-Go 目录。
+- 代理暂停标志改写到 /sdcard/Download/FeiyuNetProxy/proxy-paused；读取与清理兼容旧路径后移除。
+- 后台脚本与安装脚本默认目录同步改为 /sdcard/Download/FeiyuNetProxy；使用提示与更多功能文案同步更新。
+
 ## 2.1.1 — 使用提示更新与折叠
 - 使用提示重写为 12 条，覆盖首次权限检查、非系统应用多选与搜索、节点面板、导出导入设置、三级 AI 权限开关、状态缓存等 2.1.0 功能。
 - 提示默认折叠为前 2 条，底部「展开全部（N 条）/ 收起提示」点击切换。提示与按钮补齐英文。

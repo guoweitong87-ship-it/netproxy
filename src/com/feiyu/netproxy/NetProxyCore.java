@@ -289,8 +289,9 @@ public final class NetProxyCore {
             st.autoNode = !"off".equals(root("cat /data/adb/game-auto.auto-node 2>/dev/null").trim());
             st.logging = !"off".equals(root("cat /data/adb/netproxy.logging 2>/dev/null").trim());
             String p1 = root("test -f /data/adb/proxy-paused && echo 1 || echo 0");
-            String p2 = root("test -f /sdcard/Download/DSH-Go/proxy-paused && echo 1 || echo 0");
-            st.paused = "1".equals(p1) || "1".equals(p2);
+            String p2 = root("test -f /sdcard/Download/FeiyuNetProxy/proxy-paused && echo 1 || echo 0");
+            String p3 = root("test -f /sdcard/Download/DSH-Go/proxy-paused && echo 1 || echo 0");
+            st.paused = "1".equals(p1) || "1".equals(p2) || "1".equals(p3);
         }
         return st;
     }
@@ -394,14 +395,14 @@ public final class NetProxyCore {
         loadKeys();
         if (on) {
             http(apiBase + "/service/start", "POST", apiKey, new JSONObject());
-            root("rm -f /data/adb/proxy-paused /sdcard/Download/DSH-Go/proxy-paused");
+            root("rm -f /data/adb/proxy-paused /sdcard/Download/FeiyuNetProxy/proxy-paused /sdcard/Download/DSH-Go/proxy-paused");
             return "代理已开启";
         }
-        root("touch /data/adb/proxy-paused; mkdir -p /sdcard/Download/DSH-Go 2>/dev/null; touch /sdcard/Download/DSH-Go/proxy-paused");
+        root("touch /data/adb/proxy-paused; mkdir -p /sdcard/Download/FeiyuNetProxy 2>/dev/null; touch /sdcard/Download/FeiyuNetProxy/proxy-paused");
         try {
             http(apiBase + "/service/stop", "POST", apiKey, new JSONObject());
         } catch (Exception e) {
-            root("rm -f /data/adb/proxy-paused /sdcard/Download/DSH-Go/proxy-paused");
+            root("rm -f /data/adb/proxy-paused /sdcard/Download/FeiyuNetProxy/proxy-paused /sdcard/Download/DSH-Go/proxy-paused");
             throw e;
         }
         return "代理已关闭";
@@ -422,7 +423,7 @@ public final class NetProxyCore {
     }
 
     public String clearProxyPause() {
-        root("rm -f /data/adb/proxy-paused /sdcard/Download/DSH-Go/proxy-paused");
+        root("rm -f /data/adb/proxy-paused /sdcard/Download/FeiyuNetProxy/proxy-paused /sdcard/Download/DSH-Go/proxy-paused");
         return "已清除代理暂停标志";
     }
 

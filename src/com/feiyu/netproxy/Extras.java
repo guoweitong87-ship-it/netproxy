@@ -31,6 +31,8 @@ import java.util.Locale;
  *  game list import/export, rollback, config diff, update check, AI memory, schedules,
  *  direct-app rules. */
 final class Extras {
+    static final String DIR = "/sdcard/Download/FeiyuNetProxy";
+    static final String DIR_OLD = "/sdcard/Download/DSH-Go";
     private static final String NAME = "extras";
     private static final String CONF = "/data/adb/netproxy-auto-rules.conf";
     private static final String GAMES = "/data/adb/game-mode-games.txt";
@@ -208,7 +210,7 @@ final class Extras {
     static String exportGames(Context c) {
         try {
             String raw = root("cat " + GAMES + " 2>/dev/null");
-            File dir = new File("/sdcard/Download/DSH-Go");
+            File dir = new File(DIR);
             if (!dir.exists()) dir.mkdirs();
             File f = new File(dir, "game-list.txt");
             FileOutputStream o = new FileOutputStream(f);
@@ -222,7 +224,9 @@ final class Extras {
 
     static String importGames(Context c) {
         try {
-            File f = new File("/sdcard/Download/DSH-Go/game-list.txt");
+            File f = new File(DIR, "game-list.txt");
+            File old = new File(DIR_OLD, "game-list.txt");
+            if (!f.exists() && old.exists()) f = old;
             if (!f.exists()) return "没找到 " + f.getAbsolutePath();
             InputStreamReader r = new InputStreamReader(new FileInputStream(f), StandardCharsets.UTF_8);
             BufferedReader br = new BufferedReader(r);
@@ -501,7 +505,7 @@ final class Extras {
             o.put("logging", Prefs.logging(c));
             o.put("aiLogs", Prefs.aiLogs(c));
             o.put("aiSelfRepair", Prefs.aiSelfRepair(c));
-            File dir = new File("/sdcard/Download/DSH-Go");
+            File dir = new File(DIR);
             if (!dir.exists()) dir.mkdirs();
             File f = new File(dir, "netproxy-settings.json");
             FileOutputStream out = new FileOutputStream(f);
@@ -515,7 +519,9 @@ final class Extras {
 
     static String importSettings(Context c) {
         try {
-            File f = new File("/sdcard/Download/DSH-Go/netproxy-settings.json");
+            File f = new File(DIR, "netproxy-settings.json");
+            File old = new File(DIR_OLD, "netproxy-settings.json");
+            if (!f.exists() && old.exists()) f = old;
             if (!f.exists()) return "没找到 " + f.getAbsolutePath();
             StringBuilder sb = new StringBuilder();
             BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(f), StandardCharsets.UTF_8));
