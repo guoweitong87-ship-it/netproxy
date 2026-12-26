@@ -1,5 +1,8 @@
 # Changelog
 
+## 7.5 — tip font size fix
+- 使用提示的 Spannable 字号误把 dp 值传给 AbsoluteSizeSpan(…, true)（该参数本身按 sp/dip 解释），导致文字被二次放大；改回 13sp 编号 / 12sp 正文。
+
 ## 7.4 — text clipping fixes
 - 使用提示改成每条一个独立 TextView 卡片（编号加粗青色 + 正文），不再用横向权重布局，折行后不再被裁掉半个字。
 - 弹窗正文区域加最高 55% 屏高滚动，长确认文案、日志摘要在小屏/大字号下也不会被切掉。

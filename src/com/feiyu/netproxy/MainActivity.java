@@ -290,9 +290,9 @@ public class MainActivity extends Activity {
             int n = num.length();
             ss.setSpan(new android.text.style.ForegroundColorSpan(accent), 0, n, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             ss.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, n, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ss.setSpan(new android.text.style.AbsoluteSizeSpan(dp(13), true), 0, n, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ss.setSpan(new android.text.style.AbsoluteSizeSpan(13, true), 0, n, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             ss.setSpan(new android.text.style.ForegroundColorSpan(muted), n, ss.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ss.setSpan(new android.text.style.AbsoluteSizeSpan(dp(12), true), n, ss.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ss.setSpan(new android.text.style.AbsoluteSizeSpan(12, true), n, ss.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             tv.setText(ss);
             tv.setLineSpacing(dp(4), 1.15f);
             tv.setBackgroundResource(R.drawable.bg_row);
