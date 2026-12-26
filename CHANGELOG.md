@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.4 — 角色卡与背景融合
+- 白天立绘改回透明原图（去掉图内圆角底板），不再出现一块矩形相框；由卡片背景负责衬托。
+- bg_hero 重做为「渐变底 + 角色后的径向柔光」两层（heroGlow token）；白天 hero 渐变加深为 #B7DAF3→#D2E9FA→#EAF5FD，夜间加青色柔光，角色与背景融合。
+- 白天 hero 左侧文字遮罩改为更柔和的 #F2ECF5F9→透明，左侧读字清楚、右侧立绘无接缝。
+
 ## 3.1.3 — 修白天模式游戏列表行黑底
 - bg_row_pressed 之前写死深色（夜间值），白天模式游戏列表行仍是深底配深字看不见；改为引用 @color token（listPressed / rowSolid / rowStroke）。
 - 更多列表箭头颜色改引用 @color/muted，不再写死灰色。

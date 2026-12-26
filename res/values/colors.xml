@@ -54,13 +54,15 @@
   <color name="chipStroke">#B9CCDD</color>
   <color name="circleSolid">#E8F1F9</color>
   <color name="circleStroke">#B9CCDD</color>
-  <color name="heroStart">#CFE8FA</color>
-  <color name="heroCenter">#E1F0FB</color>
-  <color name="heroEnd">#F0F8FE</color>
-  <color name="heroStroke">#9CC4DD</color>
-  <color name="fadeStart">#E6F4FAFF</color>
-  <color name="fadeCenter">#99F4FAFF</color>
-  <color name="fadeEnd">#00F4FAFF</color>
+  <color name="heroStart">#B7DAF3</color>
+  <color name="heroCenter">#D2E9FA</color>
+  <color name="heroEnd">#EAF5FD</color>
+  <color name="heroStroke">#9EC7E2</color>
+  <color name="heroGlow">#80FFFFFF</color>
+  <color name="heroGlow2">#00FFFFFF</color>
+  <color name="fadeStart">#F2ECF5F9</color>
+  <color name="fadeCenter">#66ECF5F9</color>
+  <color name="fadeEnd">#00ECF5F9</color>
   <color name="listDivider">#D5E1EC</color>
   <color name="listPressed">#E2EEF8</color>
 </resources>

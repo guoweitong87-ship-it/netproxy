@@ -58,6 +58,8 @@
   <color name="heroCenter">#081620</color>
   <color name="heroEnd">#050C12</color>
   <color name="heroStroke">#1E4C63</color>
+  <color name="heroGlow">#3300E5FF</color>
+  <color name="heroGlow2">#0000E5FF</color>
   <color name="fadeStart">#E6050A13</color>
   <color name="fadeCenter">#99050A13</color>
   <color name="fadeEnd">#00050A13</color>
