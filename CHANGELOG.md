@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.7 — log viewer
+- Add in-app log viewer with source tabs, search, error-only filter, 3 s live refresh, copy/share/clear and log switch.
+- Add 256 KB / 800-line rotation to game-auto.log and netproxy-guard.log.
+- Log root reads/writes moved off the UI thread.
+
 ## 4.6 — logging switch & tips
 - Add「保存运行日志」switch; background daemons honor `/data/adb/netproxy.logging` and skip writing logs when off.
 - Add「使用提示」card with first-run, manual list, auto-node, quick-entry, logging and AI hints.

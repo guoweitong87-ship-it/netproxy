@@ -17,7 +17,7 @@ run_to() {
 fetch() {
   if [ -n "$BB" ]; then run_to "$BB" wget -q -T 6 -O /dev/null "$1"; else run_to wget -q -T 6 -O /dev/null "$1"; fi
 }
-log() { [ -f "$LOGGING" ] && [ "$(cat "$LOGGING" 2>/dev/null)" = "off" ] && return 0; echo "$(date '+%F %T') $*" >> "$LOG"; }
+log() { [ -f "$LOGGING" ] && [ "$(cat "$LOGGING" 2>/dev/null)" = "off" ] && return 0; if [ -f "$LOG" ] && [ "$(wc -c < "$LOG" 2>/dev/null || echo 0)" -gt 262144 ]; then tail -n 800 "$LOG" > "$LOG.tmp" 2>/dev/null && mv "$LOG.tmp" "$LOG"; fi; echo "$(date '+%F %T') $*" >> "$LOG"; }
 api_key() { sed -n 's/.*"secret"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' /data/adb/netproxy/config/netproxy.json 2>/dev/null | head -n 1; }
 api_post() {
   k=$(api_key)

@@ -21,7 +21,7 @@ done
 [ -n "$BB" ] || exit 1
 SEC=$(awk '/"clash_api"/{f=1} f && /"secret"/{gsub(/^[^:]*:[[:space:]]*"|".*$/,""); print; exit}' "$CFG" 2>/dev/null)
 [ -n "$SEC" ] || exit 1
-log() { [ -f "$LOGGING" ] && [ "$(cat "$LOGGING" 2>/dev/null)" = "off" ] && return 0; echo "$(date '+%F %T') $*" >> "$LOG"; }
+log() { [ -f "$LOGGING" ] && [ "$(cat "$LOGGING" 2>/dev/null)" = "off" ] && return 0; if [ -f "$LOG" ] && [ "$(wc -c < "$LOG" 2>/dev/null || echo 0)" -gt 262144 ]; then tail -n 800 "$LOG" > "$LOG.tmp" 2>/dev/null && mv "$LOG.tmp" "$LOG"; fi; echo "$(date '+%F %T') $*" >> "$LOG"; }
 toast_msg() { [ -f /data/adb/toast.sh ] || return 0; out=$(sh /data/adb/toast.sh "$1" 2>&1); [ -n "$out" ] && log "toast: $out"; }
 clash_get() {
   out=$("$BB" wget -q -T 8 -O - --header="Authorization: Bearer $SEC" "http://127.0.0.1:9092/proxies/$1" 2>/dev/null)

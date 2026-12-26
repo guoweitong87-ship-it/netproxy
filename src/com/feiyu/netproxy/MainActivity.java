@@ -179,6 +179,9 @@ public class MainActivity extends Activity {
         findViewById(R.id.btnRoot).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { requestRootPermission(); }
         });
+        findViewById(R.id.btnLogs).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, LogActivity.class)); }
+        });
 
         View.OnClickListener creditClick = new View.OnClickListener() {
             @Override public void onClick(View v) { showCredits(); }

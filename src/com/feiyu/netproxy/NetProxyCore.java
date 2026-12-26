@@ -191,6 +191,10 @@ public final class NetProxyCore {
         return on ? "自动识别：开" : "自动识别：关（只认列表）";
     }
 
+    public boolean loggingEnabled() {
+        return !"off".equals(root("cat /data/adb/netproxy.logging 2>/dev/null").trim());
+    }
+
     public String setLogging(boolean on) {
         root("mkdir -p /data/adb 2>/dev/null; echo " + (on ? "on" : "off") + " > /data/adb/netproxy.logging");
         return on ? "运行日志：开" : "运行日志：关";

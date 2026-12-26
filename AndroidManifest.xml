@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.feiyu.netproxy" android:versionCode="23" android:versionName="4.6">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.feiyu.netproxy" android:versionCode="24" android:versionName="4.7">
   <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
   <uses-permission android:name="android.permission.INTERNET" />
   <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="30" />
@@ -11,6 +11,7 @@
       </intent-filter>
     </activity>
     <activity android:name=".ChatActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+    <activity android:name=".LogActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
     <receiver android:name=".WhaleWidgetProvider" android:exported="true" android:label="鲸鱼代理">
       <intent-filter>
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
