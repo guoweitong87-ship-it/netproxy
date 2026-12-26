@@ -136,7 +136,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="大肥鱼 × 鲸鱼娘 · 深海巡航 · 自动选路"
+                    android:text="大肥鱼（鲸鱼娘） · 深海巡航 · 自动选路"
                     android:textColor="@color/muted"
                     android:textSize="12sp"
                     android:letterSpacing="0.04" />
@@ -164,7 +164,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="9dp"
-                    android:text="大肥鱼 × 鲸鱼娘 · 溟月   ·   点击看署名"
+                    android:text="大肥鱼（鲸鱼娘） · 溟月   ·   点击看署名"
                     android:textColor="@color/muted"
                     android:textSize="10sp" />
             </LinearLayout>
@@ -422,7 +422,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:gravity="center"
-            android:text="大肥鱼 × 鲸鱼娘 · 本地控制 · 不上传数据"
+            android:text="大肥鱼（鲸鱼娘） · 本地控制 · 不上传数据"
             android:textColor="@color/muted"
             android:textSize="11sp"
             android:letterSpacing="0.03"

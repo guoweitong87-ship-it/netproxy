@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.0 — 大肥鱼图包
+- 更多功能新增「大肥鱼图包」：内置 Q 版大肥鱼三视图、Q 版蓝女仆、三张 dsh-whale-girl-wallpaper 壁纸、大肥鱼扫除、站立大肥鱼共 7 张图，附作者署名与 CC BY-NC-SA 4.0 说明。
+- 文案更正：大肥鱼就是鲸鱼娘，不再并列写成两个角色（「大肥鱼（鲸鱼娘）」）。
+
 ## 2.9.0 — 主题系统、日夜模式、大肥鱼
 - 新增 ThemeManager：模式自动/白天/夜间（attachBaseContext 切换 uiMode，资源 values / values-night 两套色板），强调色四选（青/紫/粉/绿，自定义 attr accentColor + ThemeAccent_* overlay）。
 - colors 全部 token 化（page/card/row/input/button/dialog/header/chip/hero 等），drawable 全改引用 token；Java 硬编码色值改走资源/主题色。

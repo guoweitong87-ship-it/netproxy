@@ -508,6 +508,16 @@ final class I18n {
         EN.put("大肥鱼 · 管家", "Dafeiyu · Butler");
         EN.put("大肥鱼在线。点右上角「设置」接入模型后，就能直接使唤我。",
                 "Dafeiyu online. Tap Settings at the top right to connect a model, then just ask.");
+        EN.put("大肥鱼图包", "Dafeiyu image pack");
+        EN.put("Q 版三视图、壁纸与表情（CC BY-NC-SA 4.0）", "Chibi sheets, wallpapers and memes (CC BY-NC-SA 4.0)");
+        EN.put("Q 版大肥鱼三视图 · 鲸鱼娘开源资产库（TreapGoGo / 社区维护）", "Chibi Dafeiyu 3-view sheet · Whale-girl open asset library (TreapGoGo / community)");
+        EN.put("Q 版蓝女仆换装参考 · 大肥鱼娘三视图设定集", "Chibi blue maid outfit reference · Dafeiyu 3-view set");
+        EN.put("卧室夜景 · dsh-whale-girl-wallpaper（MIT）", "Bedroom night · dsh-whale-girl-wallpaper (MIT)");
+        EN.put("书桌夜景 · dsh-whale-girl-wallpaper（MIT）", "Desk night · dsh-whale-girl-wallpaper (MIT)");
+        EN.put("书桌学习 · dsh-whale-girl-wallpaper（MIT）", "Desk study · dsh-whale-girl-wallpaper (MIT)");
+        EN.put("大肥鱼扫除 · 心脏等分", "Dafeiyu cleaning · 心脏等分");
+        EN.put("站立蓝色大肥鱼 · 标准大气吖", "Standing blue Dafeiyu · 标准大气吖");
+        EN.put("图片版权归各作者，CC BY-NC-SA 4.0，禁止商用。", "Images belong to their authors, CC BY-NC-SA 4.0, non-commercial only.");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");
