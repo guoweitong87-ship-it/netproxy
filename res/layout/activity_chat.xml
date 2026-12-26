@@ -36,6 +36,14 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:text="ABYSS / BUTLER"
+                android:textColor="@color/accent"
+                android:textSize="9sp"
+                android:letterSpacing="0.2"
+                android:fontFamily="sans-serif-medium" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:text="鲸鱼娘 · 管家"
                 android:textColor="@color/text"
                 android:textSize="17sp"
