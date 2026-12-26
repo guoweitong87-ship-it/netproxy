@@ -23,7 +23,7 @@
 - AI butler optionally receives recent log excerpts; add actions `restart_service`, `clear_pause`, `self_repair`.
 - Add AI self-repair and log-sharing switches to butler settings (default on).
 - Add an in-app one-key self-repair button to the backend components card.
-- 
+
 ## 4.10 — persistent switches
 - Store logging / auto-detect / auto-node switches immediately in app-private SharedPreferences; mirror to root files for daemons.
 - Read UI state from preferences instead of re-reading root files on every refresh; migrate old root-file values once.
@@ -35,17 +35,16 @@
 
 ## 4.8 — log viewer scroll
 - Stop auto-scrolling on the 3 s live refresh; scroll to the end only on first load / source tab switch.
-- Bump version to 4.8; no daemon script changes.
 
 ## 4.7 — log viewer
-- Add in-app log viewer with source tabs, search, error-only filter, 3 s live refresh, copy/share/clear and log switch.
+- Add in-app log viewer with source tabs, search, error-only filter, copy/share/clear and log switch.
 - Add 256 KB / 800-line rotation to game-auto.log and netproxy-guard.log.
 - Log root reads/writes moved off the UI thread.
 
 ## 4.6 — logging switch & tips
 - Add「保存运行日志」switch; background daemons honor `/data/adb/netproxy.logging` and skip writing logs when off.
 - Add「使用提示」card with first-run, manual list, auto-node, quick-entry, logging and AI hints.
-- Existing install remains valid except scripts need one backend component update.
+- Requires one backend component update.
 
 ## 4.5 — GitHub readiness / compatibility
 - Detect KernelSU/SukiSU, APatch, Magisk and system su paths; add their busybox/PATH locations to root scripts.
@@ -63,27 +62,68 @@
 - Persist settings under `/data/adb/game-auto.auto-detect` and `/data/adb/game-auto.auto-node`.
 
 ## 4.2 — visual overhaul
-- New deep-sea gradient, full-width hero, glass cards, new typography, button gradients, entrance/pulse animations.
+- New deep-sea gradient, full-width hero, glass cards, new typography, button gradients, entrance/pulse animations. No image generation; existing illustration and local vector shapes.
 
 ## 4.1 — auto network
 - Automatically pick the fastest Speed node from measured `url_test_delay`; refresh periodically and on download.
 - Game auto download/latency switching; Auto URLTest for low latency; guard self-healing.
+- Game list is optional; system game category recognition.
 
 ## 4.0 — AI butler
 - Whale-girl chat screen; reads status; executes proxy and game-mode actions through native core.
 - OpenAI-compatible endpoint, model and key stored locally.
 
-## 3.x — system integration
-- Quick Settings tiles for proxy and game mode; home widget; foreground auto refresh; hero float animation.
+## 3.1 — home widget
+- Add the「鲸鱼代理」home-screen widget with proxy and game-mode toggles.
 
-## 2.x — native control
-- Native NetProxy API control core direct from the app; local cleartext HTTP allowance; no shell round-trips for status/toggles.
+## 3.0 — system integration
+- Add Quick Settings tiles「代理开关」「游戏模式」.
+- 8-second foreground auto refresh and subtle whale-girl float animation.
+
+## 2.1 — local API cleartext fix
+- Allow local cleartext HTTP to 127.0.0.1; the native core had been blocked by `usesCleartextTraffic=false`.
+- Keep INTERNET permission and direct local API access.
+
+## 2.0 — native control
+- Add NetProxyCore: direct NetProxy `/api/v1` service status, policy groups, proxy switch and game mode.
+- Remove shell text-output round trips for status/toggles; keep root for config, pause flags, foreground and game list.
+- Requires backend component update.
 
 ## 1.11 — picker and reliability
-- Installed-app picker; root command timeout; resume refresh; version label.
+- Installed-app picker for the game list.
+- Root command 30 s timeout; resume refresh; footer version label.
 
 ## 1.10 — new icon
-- Pure geometric whale-tail logo icon.
+- Pure geometric whale-tail logo icon built from scratch.
 
-## 1.x — early versions
-- Standalone APK; install/update backend components; proxy and game controls; manual game list; whale-girl hero; root scripts.
+## 1.9 — badge icon
+- Circular whale-girl badge icon (later replaced by 1.10's vector logo).
+
+## 1.8 — status detection fixes
+- Use busybox wget for local HTTP (nc request EOF caused 408); add sleep-nc fallback.
+- Show preparing/starting/stopping labels; fix「代理服务 状态未知」root cause.
+- Requires backend component update.
+
+## 1.7 — game mode state
+- Read game-mode state from `/data/adb/game-mode-status`; show proxy service as off when paused.
+
+## 1.6 — switch and status fixes
+- Game-mode switch usable when daemon is running or exit node is known.
+- Show「状态未知」instead of false「未安装 / 不可用」.
+- Unify manual and auto game-mode state; restore previous node and pause auto re-entry.
+- Show self package as「本应用」.
+
+## 1.5 — component copy fix
+- Fix install「复制失败：geoid_map」by copying an explicit asset list.
+- Fix refresh race that dropped a pending refresh.
+
+## 1.4 — transparent illustration
+- Remove the white background from the whale-girl illustration and composite on dark cards.
+- Fix white square inside the launcher icon.
+
+## 1.1–1.3 — early UI
+- Dark cards and whale-girl hero iterations; normal and oldkey signature builds; white-background portrait in 1.3.
+
+## 1.0 — initial APK
+- Standalone APK: install/update backend components, start guard, refresh status, game mode, proxy on/off, manual game list, whale-girl hero, root scripts.
+- First root operation prompts the root manager.
