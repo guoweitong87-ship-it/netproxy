@@ -58,9 +58,9 @@
   <color name="heroCenter">#E1F0FB</color>
   <color name="heroEnd">#F0F8FE</color>
   <color name="heroStroke">#9CC4DD</color>
-  <color name="fadeStart">#E6F4FA</color>
-  <color name="fadeCenter">#99F4FA</color>
-  <color name="fadeEnd">#00F4FA</color>
+  <color name="fadeStart">#E6F4FAFF</color>
+  <color name="fadeCenter">#99F4FAFF</color>
+  <color name="fadeEnd">#00F4FAFF</color>
   <color name="listDivider">#D5E1EC</color>
   <color name="listPressed">#E2EEF8</color>
 </resources>

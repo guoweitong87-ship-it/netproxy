@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.1 — 修白天模式鲸鱼娘被遮罩盖住
+- 白天色板 fadeStart/fadeCenter/fadeEnd 误写成 6 位色（不透明），整张 hero 被亮青渐变盖住看不到立绘；改为 #AARRGGBB 半透明（#E6F4FAFF / #99F4FAFF / #00F4FAFF），立绘透出来。
+- 首页状态格 01–05 编号补上（之前替换字符串没命中）。
+
 ## 3.1.0 — 二次元化界面元素
 - 删掉「大肥鱼图包」菜单项，把 Q 版大肥鱼图做成界面元素：管家页头部头像、每条助手气泡左侧小头像、底部导航「大肥鱼」圆形头像。
 - 白天/黑夜两套立绘：res/drawable/whale_girl.png 为浅色底版（柔光圆角背景 + 人物），res/drawable-night/whale_girl.png 为透明原图，白天模式也能看清。

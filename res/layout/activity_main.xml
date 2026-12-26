@@ -203,30 +203,30 @@
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/bg_tile" android:padding="12dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="代理服务" style="@style/RowLabel" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="01 代理服务" style="@style/RowLabel" />
                     <TextView android:id="@+id/txtService" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text" android:textSize="14sp" android:fontFamily="sans-serif-medium" />
                 </LinearLayout>
                 <Space android:layout_width="8dp" android:layout_height="1dp" />
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/bg_tile" android:padding="12dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="出口节点" style="@style/RowLabel" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="02 出口节点" style="@style/RowLabel" />
                     <TextView android:id="@+id/txtExit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text" android:textSize="14sp" android:fontFamily="sans-serif-medium" android:maxLines="1" android:ellipsize="end" />
                 </LinearLayout>
             </LinearLayout>
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/bg_tile" android:padding="12dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="游戏守护" style="@style/RowLabel" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="03 游戏守护" style="@style/RowLabel" />
                     <TextView android:id="@+id/txtDaemon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text" android:textSize="14sp" android:fontFamily="sans-serif-medium" />
                 </LinearLayout>
                 <Space android:layout_width="8dp" android:layout_height="1dp" />
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/bg_tile" android:padding="12dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="暂停状态" style="@style/RowLabel" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="04 暂停状态" style="@style/RowLabel" />
                     <TextView android:id="@+id/txtPaused" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text" android:textSize="14sp" android:fontFamily="sans-serif-medium" />
                 </LinearLayout>
             </LinearLayout>
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp" android:background="@drawable/bg_row" android:padding="12dp" android:gravity="center_vertical">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="当前前台" style="@style/RowLabel" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="05 当前前台" style="@style/RowLabel" />
                 <TextView android:id="@+id/txtForeground" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/text" android:textSize="13sp" android:fontFamily="sans-serif-medium" />
             </LinearLayout>
         </LinearLayout>
