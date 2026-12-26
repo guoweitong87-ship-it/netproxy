@@ -112,10 +112,12 @@ is_game() {
   return 1
 }
 if [ "$1" != "daemon" ]; then
-  if [ "$1" = "status" ]; then
+  if [ "$1" = "status" ] || [ "$1" = "lite" ]; then
     for p in $(foreground_pkgs); do echo "foreground=$p"; done
-    echo "proxy=$(now_of Proxy)"
-    if [ -f "$STATE" ]; then echo "auto=on"; else echo "auto=off"; fi
+    if [ "$1" = "status" ]; then
+      echo "proxy=$(now_of Proxy)"
+      if [ -f "$STATE" ]; then echo "auto=on"; else echo "auto=off"; fi
+    fi
     if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then echo "daemon=running"; else echo "daemon=stopped"; fi
   fi
   exit 0

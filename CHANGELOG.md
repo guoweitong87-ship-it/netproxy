@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.1 — performance pass
+- Status refresh no longer calls proxy-switch.sh or the heavy game-auto status; uses native API state + new `game-auto.sh lite` (no Clash API request).
+- AI log excerpt reduced to last 30 lines each / 3500 chars to cut tokens and context size.
+- Everything from 5.0 retained.
+
 ## 5.0 — AI log forwarding & self-repair
 - Add「转发给 AI 管家」and「一键自修复」in the log viewer.
 - AI butler optionally receives recent log excerpts; add actions `restart_service`, `clear_pause`, `self_repair`.

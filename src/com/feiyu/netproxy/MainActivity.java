@@ -76,8 +76,7 @@ public class MainActivity extends Activity {
 
     private static final String STATUS_CMD =
             "echo \"game=$(cat /data/adb/game-mode-status 2>/dev/null)\"; " +
-            "sh /data/adb/proxy-switch.sh status 2>&1; echo; " +
-            "sh /data/adb/game-auto.sh status 2>&1; echo; " +
+            "sh /data/adb/game-auto.sh lite 2>&1; echo; " +
             "echo '--- 游戏列表 ---'; cat /data/adb/game-mode-games.txt 2>/dev/null";
 
     @Override

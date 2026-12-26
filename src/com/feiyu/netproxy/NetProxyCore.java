@@ -223,10 +223,10 @@ public final class NetProxyCore {
     }
 
     public String recentLogs() {
-        String game = root("tail -n 60 /data/adb/game-auto.log 2>/dev/null");
-        String guard = root("tail -n 60 /data/adb/netproxy-guard.log 2>/dev/null");
+        String game = root("tail -n 30 /data/adb/game-auto.log 2>/dev/null");
+        String guard = root("tail -n 30 /data/adb/netproxy-guard.log 2>/dev/null");
         String s = "【game-auto】\n" + game + "\n【netproxy-guard】\n" + guard;
-        if (s.length() > 6000) s = s.substring(s.length() - 6000);
+        if (s.length() > 3500) s = s.substring(s.length() - 3500);
         return s.trim();
     }
 
