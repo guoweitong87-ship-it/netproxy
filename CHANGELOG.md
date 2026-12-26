@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.8 — log viewer scroll
+- Stop auto-scrolling on the 3 s live refresh; scroll to the end only on first load / source tab switch.
+- Rename template version; no daemon script changes.
+
 ## 4.7 — log viewer
 - Add in-app log viewer with source tabs, search, error-only filter, 3 s live refresh, copy/share/clear and log switch.
 - Add 256 KB / 800-line rotation to game-auto.log and netproxy-guard.log.

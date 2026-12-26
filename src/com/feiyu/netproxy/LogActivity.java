@@ -43,6 +43,7 @@ public class LogActivity extends Activity {
     private String current = "";
     private boolean settingSwitch = false;
     private boolean loggingOn = true;
+    private boolean scrollToEnd = true;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable tick = new Runnable() {
         @Override public void run() {
@@ -72,6 +73,7 @@ public class LogActivity extends Activity {
         source.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override public void onCheckedChanged(RadioGroup group, int checkedId) {
                 file = checkedId == R.id.radioGuard ? GUARD_LOG : GAME_LOG;
+                scrollToEnd = true;
                 refresh();
             }
         });
