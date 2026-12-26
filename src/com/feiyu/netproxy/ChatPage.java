@@ -180,7 +180,7 @@ final class ChatPage {
             row.setGravity(android.view.Gravity.BOTTOM);
             android.widget.ImageView av = new android.widget.ImageView(host);
             av.setImageResource(R.drawable.avatar_dafeiyu);
-            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(dp(26), dp(26));
+            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(dp(34), dp(34));
             alp.rightMargin = dp(6);
             row.addView(av, alp);
             row.addView(bubble(text, false));
