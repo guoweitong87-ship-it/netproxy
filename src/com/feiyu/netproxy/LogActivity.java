@@ -28,6 +28,7 @@ import java.nio.charset.StandardCharsets;
 
 /** In-app log viewer: source tabs, search, error-only filter, copy/share/clear and live tail. */
 public class LogActivity extends Activity {
+    private NavBar.Swipe swipe;
     private static final String GAME_LOG = "/data/adb/game-auto.log";
     private static final String GUARD_LOG = "/data/adb/netproxy-guard.log";
     private static final String APP_LOG = "/data/adb/netproxy-app.log";
@@ -50,6 +51,8 @@ public class LogActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_log);
         NavBar.bind(this, 3);
+        swipe = new NavBar.Swipe(this, 3);
+
         core = new NetProxyCore();
         logText = (TextView) findViewById(R.id.logText);
         logText.setTag("noi18n");
@@ -246,5 +249,10 @@ public class LogActivity extends Activity {
         } finally {
             if (p != null) try { p.destroy(); } catch (Exception ignored) {}
         }
+    }
+
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent ev) {
+        if (swipe != null && swipe.touch(ev)) return true;
+        return super.dispatchTouchEvent(ev);
     }
 }

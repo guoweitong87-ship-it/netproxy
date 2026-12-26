@@ -170,14 +170,6 @@
             </LinearLayout>
         </FrameLayout>
 
-        <Button
-            android:id="@+id/btnChat"
-            style="@style/BtnPrimary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="✦ 鲸鱼娘 · AI 管家" />
-
         <TextView
             android:id="@+id/txtKernelNotice"
             android:layout_width="match_parent"
@@ -397,20 +389,6 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- 更多功能入口 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_card"
-            android:elevation="2dp"
-            android:padding="16dp"
-            android:layout_marginTop="12dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="更多功能" style="@style/CardTitle" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="条件自动切换 · 分应用直连 · 延迟历史 · 导入导出 · 回滚与对比 · 更新检查 · 开发者" android:textColor="@color/muted" android:textSize="12sp" android:lineSpacingExtra="2dp" />
-            <Button android:id="@+id/btnMore" style="@style/BtnSecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="进入更多功能" />
-        </LinearLayout>
-
         <!-- 最近输出 -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -423,7 +401,6 @@
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="最近输出" style="@style/CardTitle" />
             <TextView android:id="@+id/txtOutput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="等待操作" android:textColor="@color/muted" android:textSize="11sp" android:fontFamily="monospace" android:lineSpacingExtra="2dp" />
-            <Button android:id="@+id/btnLogs" style="@style/BtnSecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="打开运行日志" />
         </LinearLayout>
 
         <!-- 使用提示 -->

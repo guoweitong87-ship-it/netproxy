@@ -30,6 +30,7 @@ import java.nio.charset.StandardCharsets;
 
 /** Whale-girl butler: natural-language control over the native NetProxy core. */
 public class ChatActivity extends Activity {
+    private NavBar.Swipe swipe;
     private LinearLayout chatList;
     private ScrollView scroll;
     private EditText input;
@@ -54,6 +55,8 @@ public class ChatActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chat);
         NavBar.bind(this, 2);
+        swipe = new NavBar.Swipe(this, 2);
+
         ai = new AiManager(this);
         core = new NetProxyCore();
         historyFile = new File(getFilesDir(), "ai_chat.json");
@@ -666,5 +669,10 @@ public class ChatActivity extends Activity {
         tv.setTextSize(11);
         tv.setPadding(0, dp(8), 0, dp(2));
         return tv;
+    }
+
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent ev) {
+        if (swipe != null && swipe.touch(ev)) return true;
+        return super.dispatchTouchEvent(ev);
     }
 }

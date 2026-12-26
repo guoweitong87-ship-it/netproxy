@@ -48,6 +48,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
+    private NavBar.Swipe swipe;
     private final ExecutorService exec = Executors.newSingleThreadExecutor();
     private final Map<String, String> pretty = new HashMap<String, String>() {{
         put("com.roblox.client", "Roblox");
@@ -92,6 +93,8 @@ public class MainActivity extends Activity {
         core = new NetProxyCore();
         setContentView(R.layout.activity_main);
         NavBar.bind(this, 0);
+        swipe = new NavBar.Swipe(this, 0);
+
 
         pillStatus = findViewById(R.id.pillStatus);
         txtUpdated = findViewById(R.id.txtUpdated);
@@ -183,9 +186,6 @@ public class MainActivity extends Activity {
         findViewById(R.id.btnPick).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { pickApp(); }
         });
-        findViewById(R.id.btnChat).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, ChatActivity.class)); }
-        });
         findViewById(R.id.btnRoot).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { requestRootPermission(); }
         });
@@ -202,12 +202,6 @@ public class MainActivity extends Activity {
                     @Override public void run() { runOptimal(); }
                 });
             }
-        });
-        findViewById(R.id.btnLogs).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, LogActivity.class)); }
-        });
-        findViewById(R.id.btnMore).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, MoreActivity.class)); }
         });
         txtKernelNotice = findViewById(R.id.txtKernelNotice);
         txtKernelNotice.setOnClickListener(new View.OnClickListener() {
@@ -1236,5 +1230,10 @@ public class MainActivity extends Activity {
         } finally {
             if (p != null) try { p.destroy(); } catch (Exception ignored) {}
         }
+    }
+
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent ev) {
+        if (swipe != null && swipe.touch(ev)) return true;
+        return super.dispatchTouchEvent(ev);
     }
 }

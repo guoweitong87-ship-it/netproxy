@@ -19,6 +19,7 @@ import java.util.concurrent.Executors;
 
 /** 7.x 更多功能页：自动切换 / 分应用直连 / 延迟历史 / 导入导出 / 回滚 / 对比 / 更新 / 缓存 / 版本。 */
 public class MoreActivity extends Activity {
+    private NavBar.Swipe swipe;
     private final ExecutorService exec = Executors.newSingleThreadExecutor();
     private TextView result;
     private TextView cacheHint, versionHint, updateHint, exportHint, txtDevMode;
@@ -170,6 +171,8 @@ public class MoreActivity extends Activity {
         refreshHints();
         I18n.localize(this);
         NavBar.bind(this, 1);
+        swipe = new NavBar.Swipe(this, 1);
+
     }
 
     private void addChevrons() {
@@ -540,5 +543,10 @@ public class MoreActivity extends Activity {
                         });
                     }
                 }, null, null, "取消");
+    }
+
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent ev) {
+        if (swipe != null && swipe.touch(ev)) return true;
+        return super.dispatchTouchEvent(ev);
     }
 }
