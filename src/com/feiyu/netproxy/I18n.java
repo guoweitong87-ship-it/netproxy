@@ -489,6 +489,7 @@ final class I18n {
         EN.put("后台组件有更新", "Backend components update");
         EN.put("当前内核比最新发布还新（", "Current kernel is newer than the latest release (");
         EN.put("），无需更新", "), no update needed");
+        EN.put("节点选择", "Nodes");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

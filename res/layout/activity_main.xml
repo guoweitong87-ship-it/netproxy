@@ -289,13 +289,23 @@
                     android:text="开启代理" />
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btnOptimal"
-                style="@style/BtnSecondary"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="一键最优配置" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                <Button
+                    android:id="@+id/btnOptimal"
+                    style="@style/BtnSecondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="一键最优配置" />
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+                <Button
+                    android:id="@+id/btnNodes"
+                    style="@style/BtnSecondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="节点选择" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- 游戏列表 -->

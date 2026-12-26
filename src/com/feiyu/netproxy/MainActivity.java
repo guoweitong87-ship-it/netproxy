@@ -188,6 +188,13 @@ public class MainActivity extends Activity {
         findViewById(R.id.btnRoot).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { requestRootPermission(); }
         });
+        findViewById(R.id.btnNodes).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                NodePanel.show(MainActivity.this, exec, new NodePanel.OnChanged() {
+                    @Override public void run() { refreshStatus(); }
+                });
+            }
+        });
         findViewById(R.id.btnOptimal).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 confirm("一键最优配置", "会先备份并检查配置（auto_start、Auto block/伪节点、Play 分流、IPv6/DNS 报告），再清除代理暂停、Proxy 设为 Auto、Speed 设为实测最快节点、清除游戏锁定并拉起守护；不改 DNS/IPv6/分流规则，继续吗？", new Runnable() {
