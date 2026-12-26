@@ -20,6 +20,14 @@ import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
+
 /** Whale-girl butler: natural-language control over the native NetProxy core. */
 public class ChatActivity extends Activity {
     private LinearLayout chatList;
@@ -29,6 +37,10 @@ public class ChatActivity extends Activity {
     private TextView modelLabel;
     private AiManager ai;
     private NetProxyCore core;
+    private File historyFile;
+    private static final int MAX_HISTORY = 80;
+    private static final int MAX_CONTEXT = 12;
+    private static final int MAX_MSG_CHARS = 8000;
     private final JSONArray history = new JSONArray();
     private boolean sending = false;
 
@@ -43,6 +55,7 @@ public class ChatActivity extends Activity {
         setContentView(R.layout.activity_chat);
         ai = new AiManager(this);
         core = new NetProxyCore();
+        historyFile = new File(getFilesDir(), "ai_chat.json");
         chatList = (LinearLayout) findViewById(R.id.chatList);
         chatList.setTag("noi18n");
         scroll = (ScrollView) findViewById(R.id.chatScroll);
@@ -75,7 +88,17 @@ public class ChatActivity extends Activity {
         });
         refreshModelLabel();
         I18n.localize(this);
-        addBubble(I18n.t(this, "鲸鱼娘在线。点右上角「设置」接入模型后，就能直接使唤我。"), false);
+        loadHistory();
+        if (history.length() == 0) {
+            addBubble(I18n.t(this, "鲸鱼娘在线。点右上角「设置」接入模型后，就能直接使唤我。"), false);
+        } else {
+            for (int i = 0; i < history.length(); i++) {
+                JSONObject m = history.optJSONObject(i);
+                if (m == null) continue;
+                String content = m.optString("content", "");
+                if (!content.isEmpty()) addBubble(content, "user".equals(m.optString("role", "")));
+            }
+        }
         String forward = getIntent().getStringExtra("forward_log");
         String source = getIntent().getStringExtra("forward_source");
         if (forward != null && !forward.trim().isEmpty()) {
@@ -141,12 +164,14 @@ public class ChatActivity extends Activity {
         try {
             JSONObject um = new JSONObject();
             um.put("role", "user");
-            um.put("content", text);
+            um.put("content", clip(text));
             history.put(um);
-            while (history.length() > 12) history.remove(0);
+            trimHistory(MAX_HISTORY);
+            saveHistory();
         } catch (Exception ignored) {}
         final JSONArray hist = new JSONArray();
-        for (int i = 0; i < history.length(); i++) hist.put(history.opt(i));
+        int from = Math.max(0, history.length() - MAX_CONTEXT);
+        for (int i = from; i < history.length(); i++) hist.put(history.opt(i));
 
         sending = true;
         send.setEnabled(false);
@@ -184,9 +209,10 @@ public class ChatActivity extends Activity {
                         try {
                             JSONObject am = new JSONObject();
                             am.put("role", "assistant");
-                            am.put("content", finalReply + (finalResult.isEmpty() ? "" : "（" + finalResult + "）") + (finalAction.equals("none") ? "" : ""));
+                            am.put("content", clip(finalReply + (finalResult.isEmpty() ? "" : "（" + finalResult + "）") + (finalAction.equals("none") ? "" : "")));
                             history.put(am);
-                            while (history.length() > 12) history.remove(0);
+                            trimHistory(MAX_HISTORY);
+                            saveHistory();
                         } catch (Exception ignored) {}
                         sending = false;
                         send.setEnabled(true);
@@ -194,6 +220,51 @@ public class ChatActivity extends Activity {
                 });
             }
         }).start();
+    }
+
+    private String clip(String text) {
+        if (text == null) return "";
+        return text.length() > MAX_MSG_CHARS ? text.substring(0, MAX_MSG_CHARS) : text;
+    }
+
+    private void trimHistory(int max) {
+        while (history.length() > max) history.remove(0);
+    }
+
+    private void loadHistory() {
+        if (historyFile == null || !historyFile.exists()) return;
+        try {
+            StringBuilder sb = new StringBuilder();
+            BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(historyFile), StandardCharsets.UTF_8));
+            String line;
+            while ((line = r.readLine()) != null) sb.append(line);
+            r.close();
+            if (sb.length() == 0) return;
+            JSONArray arr = new JSONArray(sb.toString());
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject m = arr.optJSONObject(i);
+                if (m == null) continue;
+                String role = m.optString("role", "");
+                if (!"user".equals(role) && !"assistant".equals(role)) continue;
+                JSONObject copy = new JSONObject();
+                copy.put("role", role);
+                copy.put("content", m.optString("content", ""));
+                history.put(copy);
+            }
+            trimHistory(MAX_HISTORY);
+        } catch (Exception ignored) {}
+    }
+
+    private void saveHistory() {
+        if (historyFile == null) return;
+        try {
+            File tmp = new File(historyFile.getParentFile(), "ai_chat.json.tmp");
+            OutputStreamWriter w = new OutputStreamWriter(new FileOutputStream(tmp), StandardCharsets.UTF_8);
+            w.write(history.toString());
+            w.close();
+            if (historyFile.exists()) historyFile.delete();
+            tmp.renameTo(historyFile);
+        } catch (Exception ignored) {}
     }
 
     private String systemPrompt() {

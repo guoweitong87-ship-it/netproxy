@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.4 — persistent AI chat
+- Save the last 80 user/assistant messages to app-private `files/ai_chat.json`; restore them when the butler screen opens.
+- Only the most recent 12 messages are sent to the model as context; each message is clipped to 8000 characters.
+
 ## 5.3 — English layout fixes
 - Correct singular/plural for game-list counts (`1 item`, not `1 items`).
 - Move Self-repair to its own row so Start guard / Refresh status no longer wrap in English.
