@@ -280,6 +280,39 @@ final class I18n {
         EN.put("开游戏模式", "Game mode on");
         EN.put("关代理", "Proxy off");
         EN.put("模型未配置 · 点右上角设置", "No model set · tap Settings");
+        EN.put("开发者", "Developer");
+        EN.put("默认关闭。开启后可手动改配置与规则，改前自动备份 .bak。",
+                "Off by default. When on, you can edit config and rules; a .bak backup is made first.");
+        EN.put("开发者模式", "Developer mode");
+        EN.put("已关闭", "Off");
+        EN.put("已开启 · 可改配置与规则", "On · config and rules editable");
+        EN.put("编辑 netproxy.json", "Edit netproxy.json");
+        EN.put("先备份 .bak，写回后重启 NetProxy", "Backs up .bak, writes back, restarts NetProxy");
+        EN.put("编辑 sing-box 配置", "Edit sing-box config");
+        EN.put("路由规则、出站与 DNS 都在这里", "Routing rules, outbounds and DNS live here");
+        EN.put("编辑条件自动切换规则", "Edit condition rules");
+        EN.put("直接改规则文本并启用", "Edit and enable rule text directly");
+        EN.put("清空定时任务", "Clear schedules");
+        EN.put("移除所有已设定时", "Remove all scheduled actions");
+        EN.put("清空延迟历史", "Clear delay history");
+        EN.put("清掉节点降温记录", "Remove node cooling records");
+        EN.put("开启开发者模式", "Enable developer mode");
+        EN.put("开启后可手动修改 netproxy.json、sing-box 配置与条件规则，改前会备份 .bak 并重启 NetProxy；改错可能导致断网。确定开启吗？",
+                "Editing netproxy.json, sing-box config and condition rules is allowed; each save backs up .bak and restarts NetProxy. A mistake can cut your network. Enable?");
+        EN.put("开发者模式已开启", "Developer mode on");
+        EN.put("开发者模式已关闭", "Developer mode off");
+        EN.put("先开启开发者模式", "Enable developer mode first");
+        EN.put("读取配置…", "Reading config…");
+        EN.put("读不到配置", "Cannot read config");
+        EN.put("保存配置", "Saving config");
+        EN.put("保存前会备份 .bak 并重启 NetProxy；改错会导致断网，请确认 JSON 合法。",
+                "Saving backs up .bak and restarts NetProxy. A mistake can cut your network — make sure the JSON is valid.");
+        EN.put("定时任务已清空", "Schedules cleared");
+        EN.put("延迟历史已清空", "Delay history cleared");
+        EN.put("条件规则已写入", "Condition rules written");
+        EN.put("开发者模式未开启", "Developer mode is off");
+        EN.put("写入失败：", "Write failed: ");
+        EN.put("内容为空，没有写入", "Empty content, nothing written");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

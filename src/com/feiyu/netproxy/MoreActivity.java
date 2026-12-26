@@ -21,7 +21,8 @@ import java.util.concurrent.Executors;
 public class MoreActivity extends Activity {
     private final ExecutorService exec = Executors.newSingleThreadExecutor();
     private TextView result;
-    private TextView cacheHint, versionHint, updateHint, exportHint;
+    private TextView cacheHint, versionHint, updateHint, exportHint, txtDevMode;
+    private View rowEditNet, rowEditSing, rowDevRules, rowDevSchedules, rowDevDelays;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -99,9 +100,113 @@ public class MoreActivity extends Activity {
         findViewById(R.id.rowUpdate).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { checkUpdateDialog(); }
         });
+        txtDevMode = (TextView) findViewById(R.id.txtDevMode);
+        rowEditNet = findViewById(R.id.rowEditNet);
+        rowEditSing = findViewById(R.id.rowEditSing);
+        rowDevRules = findViewById(R.id.rowDevRules);
+        rowDevSchedules = findViewById(R.id.rowDevSchedules);
+        rowDevDelays = findViewById(R.id.rowDevDelays);
+        findViewById(R.id.rowDevMode).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { toggleDevMode(); }
+        });
+        rowEditNet.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { editConfig("net"); }
+        });
+        rowEditSing.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { editConfig("sing"); }
+        });
+        rowDevRules.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { editRules(); }
+        });
+        rowDevSchedules.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                confirm("清空定时任务", "会移除所有已设定的定时动作，继续吗？", new Runnable() {
+                    @Override public void run() {
+                        Extras.clearSchedules(MoreActivity.this);
+                        showResult(I18n.t(MoreActivity.this, "定时任务已清空"));
+                    }
+                });
+            }
+        });
+        rowDevDelays.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                confirm("清空延迟历史", "会清掉节点降温记录，继续吗？", new Runnable() {
+                    @Override public void run() {
+                        Extras.clearDelays(MoreActivity.this);
+                        showResult(I18n.t(MoreActivity.this, "延迟历史已清空"));
+                    }
+                });
+            }
+        });
+        refreshDevUi();
         refreshHints();
         I18n.localize(this);
     }
+
+    private void refreshDevUi() {
+        boolean on = Extras.devMode(this);
+        txtDevMode.setText(on ? I18n.t(this, "已开启 · 可改配置与规则") : I18n.t(this, "已关闭"));
+        int vis = on ? View.VISIBLE : View.GONE;
+        rowEditNet.setVisibility(vis);
+        rowEditSing.setVisibility(vis);
+        rowDevRules.setVisibility(vis);
+        rowDevSchedules.setVisibility(vis);
+        rowDevDelays.setVisibility(vis);
+    }
+
+    private void toggleDevMode() {
+        final boolean on = Extras.devMode(this);
+        if (!on) {
+            confirm("开启开发者模式", "开启后可手动修改 netproxy.json、sing-box 配置与条件规则，改前会备份 .bak 并重启 NetProxy；改错可能导致断网。确定开启吗？", new Runnable() {
+                @Override public void run() {
+                    Extras.setDevMode(MoreActivity.this, true);
+                    refreshDevUi();
+                    showResult(I18n.t(MoreActivity.this, "开发者模式已开启"));
+                }
+            });
+        } else {
+            Extras.setDevMode(this, false);
+            refreshDevUi();
+            showResult(I18n.t(this, "开发者模式已关闭"));
+        }
+    }
+
+    private void editConfig(final String which) {
+        if (!Extras.devMode(this)) { showResult(I18n.t(this, "先开启开发者模式")); return; }
+        showResult(I18n.t(this, "读取配置…"));
+        exec.execute(new Runnable() {
+            @Override public void run() {
+                final String content = "net".equals(which) ? Extras.readNet() : Extras.readSing();
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        if (content == null || content.isEmpty()) { showResult(I18n.t(MoreActivity.this, "读不到配置")); return; }
+                        final EditText et = FeiyuDialog.input(MoreActivity.this, content, "", true);
+                        et.setTextSize(11);
+                        et.setTypeface(android.graphics.Typeface.MONOSPACE);
+                        et.setSingleLine(false);
+                        et.setHorizontallyScrolling(true);
+                        LinearLayout box = new LinearLayout(MoreActivity.this);
+                        box.setOrientation(LinearLayout.VERTICAL);
+                        box.addView(et, new LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT, dp(320)));
+                        FeiyuDialog.withBody(MoreActivity.this,
+                                "net".equals(which) ? "编辑 netproxy.json" : "编辑 sing-box 配置",
+                                I18n.t(MoreActivity.this, "保存前会备份 .bak 并重启 NetProxy；改错会导致断网，请确认 JSON 合法。"),
+                                box,
+                                "保存", new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface d, int w) {
+                                        final String text = et.getText().toString();
+                                        MoreActivity.this.run("保存配置", new Callable<String>() {
+                                            @Override public String call() { return Extras.writeConfig(which, text); }
+                                        });
+                                    }
+                                }, null, null, "取消");
+                    }
+                });
+            }
+        });
+    }
+
 
     private void refreshHints() {
         try {

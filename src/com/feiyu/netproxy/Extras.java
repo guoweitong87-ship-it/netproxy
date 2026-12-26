@@ -436,4 +436,52 @@ final class Extras {
             return "修改失败：" + e.getMessage();
         }
     }
+
+    // ---------- 13. 开发者模式 ----------
+    static boolean devMode(Context c) {
+        return p(c).getBoolean("devMode", false);
+    }
+
+    static void setDevMode(Context c, boolean on) {
+        p(c).edit().putBoolean("devMode", on).commit();
+    }
+
+    static String readNet() {
+        return root("cat " + NET + " 2>/dev/null");
+    }
+
+    static String readSing() {
+        return root("cat " + SING + " 2>/dev/null");
+    }
+
+    /** 写回配置文件：先备份 .bak，再原子写入，然后重启 NetProxy。 */
+    static String writeConfig(String which, String content) {
+        try {
+            String path = "net".equals(which) ? NET : SING;
+            if (content == null || content.trim().isEmpty()) return "内容为空，没有写入";
+            // 校验 JSON，避免写坏配置
+            if (content.trim().startsWith("{")) {
+                new JSONObject(content);
+            } else if (content.trim().startsWith("[")) {
+                new JSONArray(content);
+            }
+            root("cp -p " + path + " " + path + ".bak 2>/dev/null");
+            if (!writeFile(path, content)) return "写入失败";
+            NetProxyCore core = new NetProxyCore();
+            String r;
+            try { r = core.restartService(); } catch (Exception e) { r = "重启失败：" + e.getMessage(); }
+            return "已写入并备份 .bak；" + r;
+        } catch (Exception e) {
+            return "写入失败：" + e.getMessage();
+        }
+    }
+
+    static void clearDelays(Context c) {
+        p(c).edit().remove("delayHist").commit();
+        root("rm -f /data/adb/netproxy-delay-hist");
+    }
+
+    static void clearSchedules(Context c) {
+        p(c).edit().remove("schedules").commit();
+    }
 }

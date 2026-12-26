@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.7 — developer mode
+- 更多功能页新增「开发者」分区：开发者模式开关（默认关，开启需确认），开启后可编辑 netproxy.json、sing-box 配置、条件规则，清空定时与延迟历史。
+- 编辑配置先备份 .bak，校验 JSON，写回后重启 NetProxy；内容非法直接拒绝。
+- 开发者模式下 AI 管家可用 rules_set:、direct_add:、direct_remove:、clear_schedules、clear_delays；未开启时一律拒绝。
+- 补齐英文文案。
+
 ## 7.6 — AI butler upgrade
 - More actions: auto_detect_on/off, auto_node_on/off, rollback, status, logs, delays, rules_on/off, export_games, import_games, check_update.
 - System prompt carries Auto node, auto-detect / auto-node switches, script version and schedules.

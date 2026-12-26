@@ -296,6 +296,9 @@ public class ChatActivity extends Activity {
                 + "{\"reply\":\"要对用户说的话\",\"action\":\"上面之一\"}。\n"
                 + "用户说「记住……」用 remember:文本；说「几点做什么」用 schedule:HH:MM proxy_on|proxy_off|game_on|game_off；"
                 + "要看状态用 status，看日志用 logs，查延迟用 delays，回滚配置用 rollback，检查更新用 check_update。\n"
+                + (Extras.devMode(this)
+                    ? "开发者模式已开启，额外允许：rules_set:条件规则全文；direct_add:包名；direct_remove:包名；clear_schedules；clear_delays。\n"
+                    : "开发者模式未开启，规则类修改动作会被拒绝。\n")
                 + "只有用户明确要求时才动作，不确定就 none。"
                 + (I18n.isEnglish(this) ? "\n请用英文回答。" : "");
         if (Prefs.aiLogs(this)) {
@@ -324,6 +327,32 @@ public class ChatActivity extends Activity {
 
     private String execute(String action) {
         try {
+            if (action != null && action.startsWith("rules_set:")) {
+                if (!Extras.devMode(this)) return "开发者模式未开启";
+                String t = action.substring("rules_set:".length()).trim();
+                Extras.saveRules(this, t);
+                return "条件规则已写入";
+            }
+            if (action != null && action.startsWith("direct_add:")) {
+                if (!Extras.devMode(this)) return "开发者模式未开启";
+                String pkg = action.substring("direct_add:".length()).trim();
+                return Extras.editDirectApps(this, new String[] { pkg }, true);
+            }
+            if (action != null && action.startsWith("direct_remove:")) {
+                if (!Extras.devMode(this)) return "开发者模式未开启";
+                String pkg = action.substring("direct_remove:".length()).trim();
+                return Extras.editDirectApps(this, new String[] { pkg }, false);
+            }
+            if ("clear_schedules".equals(action)) {
+                if (!Extras.devMode(this)) return "开发者模式未开启";
+                Extras.clearSchedules(this);
+                return "定时任务已清空";
+            }
+            if ("clear_delays".equals(action)) {
+                if (!Extras.devMode(this)) return "开发者模式未开启";
+                Extras.clearDelays(this);
+                return "延迟历史已清空";
+            }
             if (action != null && action.startsWith("remember:")) {
                 String mem = action.substring("remember:".length()).trim();
                 String oldMem = Extras.aiMemory(this);

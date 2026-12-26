@@ -145,6 +145,50 @@
             </LinearLayout>
         </LinearLayout>
 
+        <!-- 开发者 -->
+        <LinearLayout
+            android:id="@+id/devCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:elevation="2dp"
+            android:padding="18dp"
+            android:layout_marginTop="14dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="开发者" style="@style/CardTitle" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="默认关闭。开启后可手动改配置与规则，改前自动备份 .bak。" style="@style/RowHint" />
+
+            <LinearLayout android:id="@+id/rowDevMode" style="@style/RowBox">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="开发者模式" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtDevMode" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="已关闭" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowEditNet" style="@style/RowBox" android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="编辑 netproxy.json" style="@style/RowTitle" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="先备份 .bak，写回后重启 NetProxy" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowEditSing" style="@style/RowBox" android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="编辑 sing-box 配置" style="@style/RowTitle" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="路由规则、出站与 DNS 都在这里" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowDevRules" style="@style/RowBox" android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="编辑条件自动切换规则" style="@style/RowTitle" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="直接改规则文本并启用" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowDevSchedules" style="@style/RowBox" android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="清空定时任务" style="@style/RowTitle" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="移除所有已设定时" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowDevDelays" style="@style/RowBox" android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="清空延迟历史" style="@style/RowTitle" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="清掉节点降温记录" style="@style/RowHint" />
+            </LinearLayout>
+        </LinearLayout>
+
         <TextView
             android:id="@+id/txtMoreResult"
             android:layout_width="match_parent"
