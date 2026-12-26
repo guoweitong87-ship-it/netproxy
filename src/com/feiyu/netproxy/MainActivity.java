@@ -405,6 +405,30 @@ public class MainActivity extends Activity {
                 new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) { }
                 }, null, null, null);
+        final java.util.LinkedHashSet<String> selected = new java.util.LinkedHashSet<String>();
+        final Button confirmBtn = new Button(this);
+        confirmBtn.setText(I18n.t(this, "确认添加（0）"));
+        confirmBtn.setAllCaps(false);
+        confirmBtn.setTextColor(col(R.color.buttonText));
+        confirmBtn.setBackgroundResource(R.drawable.bg_button_primary);
+        confirmBtn.setMinHeight(dp(42));
+        confirmBtn.setMinimumHeight(dp(42));
+        LinearLayout.LayoutParams cBlp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        cBlp.topMargin = dp(10);
+        confirmBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (selected.isEmpty()) {
+                    toast(I18n.t(MainActivity.this, "先勾选要添加的应用"));
+                    return;
+                }
+                java.util.List<String> list = new ArrayList<String>(selected);
+                dlg.dismiss();
+                addGamePackagesAsync(list);
+            }
+        });
+
+        wrap.addView(confirmBtn, cBlp);
 
         final boolean[] onlyGames = new boolean[] { false };
         final TextView[] tabs = new TextView[2];
@@ -420,8 +444,11 @@ public class MainActivity extends Activity {
                     String label = labels.get(ai.packageName);
                     if (label == null) label = ai.packageName;
                     if (!q.isEmpty() && !label.toLowerCase().contains(q) && !ai.packageName.toLowerCase().contains(q)) continue;
-                    TextView row = new TextView(MainActivity.this);
-                    row.setText((isGame ? "🎮 " : "") + label + "\n" + ai.packageName);
+                    final String pkg = ai.packageName;
+                    final boolean fGame = isGame;
+                    final String fLabel = label;
+                    final TextView row = new TextView(MainActivity.this);
+                    row.setText(rowText(selected.contains(pkg), fGame, fLabel, pkg));
                     row.setTextColor(col(R.color.text));
                     row.setTextSize(13);
                     row.setLineSpacing(dp(2), 1f);
@@ -432,9 +459,10 @@ public class MainActivity extends Activity {
                     lp.topMargin = dp(6);
                     row.setOnClickListener(new View.OnClickListener() {
                         @Override public void onClick(View v) {
-                            // 先关弹窗，再后台写包名，避免点一下卡住
-                            dlg.dismiss();
-                            addGamePackageAsync(ai.packageName);
+                            if (selected.contains(pkg)) selected.remove(pkg);
+                            else selected.add(pkg);
+                            row.setText(rowText(selected.contains(pkg), fGame, fLabel, pkg));
+                            confirmBtn.setText(I18n.t(MainActivity.this, "确认添加（" + selected.size() + "）"));
                         }
                     });
                     listBox.addView(row, lp);
@@ -485,18 +513,27 @@ public class MainActivity extends Activity {
         render.run();
     }
 
-    private void addGamePackageAsync(final String pkg) {
-        if (pkg == null || pkg.isEmpty() || !pkg.matches("[A-Za-z0-9._]+")) { toast("包名格式不对"); return; }
-        if (games.contains(pkg)) { toast("已经在列表里"); return; }
+    private String rowText(boolean checked, boolean isGame, String label, String pkg) {
+        return (checked ? "☑ " : "☐ ") + (isGame ? "🎮 " : "") + label + "\n" + pkg;
+    }
+
+    private void addGamePackagesAsync(java.util.List<String> list) {
+        final java.util.List<String> ok = new ArrayList<String>();
+        for (String p : list) {
+            if (p != null && p.matches("[A-Za-z0-9._]+")) ok.add(p);
+        }
+        if (ok.isEmpty()) { toast("包名格式不对"); return; }
         exec.execute(new Runnable() {
             @Override public void run() {
-                String cmd = "f=/data/adb/game-mode-games.txt; touch \"$f\"; " +
-                        "if grep -qxF '" + pkg + "' \"$f\"; then echo '已存在'; " +
-                        "else echo '" + pkg + "' >> \"$f\"; echo '已添加'; fi";
-                final String out = execRoot(cmd);
+                StringBuilder cmd = new StringBuilder("f=/data/adb/game-mode-games.txt; touch \"$f\"; ");
+                for (String p : ok) {
+                    cmd.append("if grep -qxF '").append(p).append("' \"$f\"; then :; ")
+                       .append("else echo '").append(p).append("' >> \"$f\"; fi; ");
+                }
+                execRoot(cmd.toString());
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
-                        toast(I18n.t(MainActivity.this, out.contains("已存在") ? "已经在列表里" : "已添加"));
+                        toast(I18n.t(MainActivity.this, "已加入 ") + ok.size() + I18n.t(MainActivity.this, " 项"));
                         refreshStatus();
                     }
                 });

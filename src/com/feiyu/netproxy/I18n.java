@@ -348,6 +348,10 @@ final class I18n {
         EN.put("没有可选的非系统应用", "No non-system apps available");
         EN.put("已经在列表里", "Already in the list");
         EN.put("已添加", "Added");
+        EN.put("确认添加（0）", "Add selected (0)");
+        EN.put("先勾选要添加的应用", "Tick the apps to add first");
+        EN.put("已加入 ", "Added ");
+        EN.put(" 项", " items");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");
@@ -565,6 +569,7 @@ final class I18n {
         if (s.startsWith("已移出直连：")) return "Removed from direct: " + s.substring(7);
         if (s.startsWith("没找到 ")) return "Not found: " + s.substring(4);
         if (s.startsWith("已设定时 ")) return "Scheduled " + s.substring(6);
+        if (s.startsWith("确认添加（") && s.endsWith("）")) return "Add selected (" + s.substring(5, s.length() - 1) + ")";
         if (s.startsWith("已用 .bak 还原：")) return "Restored from .bak: " + s.substring(11);
         if (s.startsWith("失败：")) return "Failed: " + s.substring(3);
         return s;
