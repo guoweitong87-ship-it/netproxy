@@ -2,7 +2,7 @@
 
 ## 4.8 — log viewer scroll
 - Stop auto-scrolling on the 3 s live refresh; scroll to the end only on first load / source tab switch.
-- Rename template version; no daemon script changes.
+- Bump version to 4.8; no daemon script changes.
 
 ## 4.7 — log viewer
 - Add in-app log viewer with source tabs, search, error-only filter, 3 s live refresh, copy/share/clear and log switch.
