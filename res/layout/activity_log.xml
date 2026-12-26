@@ -174,4 +174,6 @@
             android:fontFamily="monospace"
             android:lineSpacingExtra="3dp" />
     </ScrollView>
+
+    <include layout="@layout/view_bottom_nav" />
 </LinearLayout>

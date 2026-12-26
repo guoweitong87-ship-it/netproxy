@@ -53,6 +53,7 @@ public class ChatActivity extends Activity {
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chat);
+        NavBar.bind(this, 2);
         ai = new AiManager(this);
         core = new NetProxyCore();
         historyFile = new File(getFilesDir(), "ai_chat.json");

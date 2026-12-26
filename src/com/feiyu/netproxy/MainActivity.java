@@ -91,6 +91,7 @@ public class MainActivity extends Activity {
         packDir = new File(getFilesDir(), "pack");
         core = new NetProxyCore();
         setContentView(R.layout.activity_main);
+        NavBar.bind(this, 0);
 
         pillStatus = findViewById(R.id.pillStatus);
         txtUpdated = findViewById(R.id.txtUpdated);

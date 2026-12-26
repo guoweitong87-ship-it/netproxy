@@ -49,6 +49,7 @@ public class LogActivity extends Activity {
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_log);
+        NavBar.bind(this, 3);
         core = new NetProxyCore();
         logText = (TextView) findViewById(R.id.logText);
         logText.setTag("noi18n");

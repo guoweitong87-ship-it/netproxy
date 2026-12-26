@@ -169,6 +169,7 @@ public class MoreActivity extends Activity {
         addChevrons();
         refreshHints();
         I18n.localize(this);
+        NavBar.bind(this, 1);
     }
 
     private void addChevrons() {
