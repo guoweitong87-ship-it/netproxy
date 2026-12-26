@@ -39,7 +39,8 @@ public class PagerLayout extends ViewGroup {
         int height = MeasureSpec.getSize(heightSpec);
         pageWidth = width;
         setMeasuredDimension(width, height);
-        int wSpec = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY);
+        int childW = Math.min(width, (int) (600 * getResources().getDisplayMetrics().density));
+        int wSpec = MeasureSpec.makeMeasureSpec(childW, MeasureSpec.EXACTLY);
         int hSpec = MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY);
         for (int i = 0; i < getChildCount(); i++) {
             getChildAt(i).measure(wSpec, hSpec);
@@ -49,9 +50,11 @@ public class PagerLayout extends ViewGroup {
     @Override protected void onLayout(boolean changed, int l, int t, int r, int b) {
         int w = r - l;
         pageWidth = w;
+        int childW = Math.min(w, (int) (600 * getResources().getDisplayMetrics().density));
+        int leftPad = (w - childW) / 2;
         for (int i = 0; i < getChildCount(); i++) {
             View child = getChildAt(i);
-            child.layout(i * w, 0, (i + 1) * w, b - t);
+            child.layout(i * w + leftPad, 0, i * w + leftPad + childW, b - t);
         }
         if (!scroller.isFinished()) return;
         scrollTo(currentPage * w, 0);

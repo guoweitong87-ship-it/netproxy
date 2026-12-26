@@ -89,6 +89,24 @@ public class MainActivity extends Activity {
             "sh /data/adb/game-auto.sh lite 2>&1; echo; " +
             "echo '--- 游戏列表 ---'; cat /data/adb/game-mode-games.txt 2>/dev/null";
 
+    private void applySystemBarIcons() {
+        try {
+            boolean night = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                    == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+            android.view.View decor = getWindow().getDecorView();
+            int flags = decor.getSystemUiVisibility();
+            if (Build.VERSION.SDK_INT >= 23) {
+                if (night) flags &= ~android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                else flags |= android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            }
+            if (Build.VERSION.SDK_INT >= 26) {
+                if (night) flags &= ~android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                else flags |= android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            }
+            decor.setSystemUiVisibility(flags);
+        } catch (Exception ignored) {}
+    }
+
     @Override protected void attachBaseContext(android.content.Context base) {
         super.attachBaseContext(ThemeManager.wrap(base));
     }
@@ -97,6 +115,13 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         ThemeManager.apply(this);
+        try {
+            if (Build.VERSION.SDK_INT >= 28) {
+                getWindow().getAttributes().layoutInDisplayCutoutMode =
+                        android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            }
+        } catch (Exception ignored) {}
+        applySystemBarIcons();
         packDir = new File(getFilesDir(), "pack");
         core = new NetProxyCore();
         setContentView(R.layout.activity_pager);
