@@ -245,7 +245,7 @@ final class ChatPage {
                     @Override public void run() {
                         chatList.removeView(thinking);
                         addBubble(finalReply, false);
-                        if (!finalResult.isEmpty()) addBubble("已执行：" + finalResult, false);
+                        if (!finalResult.isEmpty()) addBubble(I18n.tr(host, "已执行：" + finalResult), false);
                         try {
                             JSONObject am = new JSONObject();
                             am.put("role", "assistant");
@@ -525,10 +525,10 @@ final class ChatPage {
             if ("import_games".equals(action)) { if (!Prefs.aiRules(host)) return "规则与列表操作未授权"; return Extras.importGames(host); }
             if ("status".equals(action)) {
                 NetProxyCore.State st = core.readState();
-                return "服务=" + (st.serviceState.isEmpty() ? "未知" : st.serviceState)
-                        + " 出口=" + (st.proxy.isEmpty() ? "—" : st.proxy)
-                        + " 游戏=" + (st.gameModeActive ? "开" : "关")
-                        + " 暂停=" + (st.paused ? "是" : "否");
+                return I18n.t(host, "服务=") + (st.serviceState.isEmpty() ? I18n.t(host, "未知") : st.serviceState)
+                        + " " + I18n.t(host, "出口=") + (st.proxy.isEmpty() ? "—" : st.proxy)
+                        + " " + I18n.t(host, "游戏=") + I18n.t(host, st.gameModeActive ? "开" : "关")
+                        + " " + I18n.t(host, "暂停=") + I18n.t(host, st.paused ? "是" : "否");
             }
         } catch (Exception e) {
             return "操作失败：" + e.getMessage();
