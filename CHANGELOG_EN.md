@@ -2,6 +2,11 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 5.4.0 — Visual refresh: deep space blue + electric cyan/violet
+- New light/dark palettes: deep space blue base, brighter cyan/violet accents, layered card surfaces and borders.
+- Cards 22dp, rows/inputs 14dp, pill buttons 26dp, dialogs 24dp, hero 24dp.
+- Typography and spacing tweaks; home title 30sp, 20dp outer padding.
+
 ## 5.3.0 — Guard core liveness check
 - netproxy-guard.sh now checks /api/v1/service state first each loop; if not ready for 45 s it restarts the core (previously it only reacted when Baidu worked but IPv6 didn't, so a killed core could wait up to 3 minutes).
 - Guard poll reduced from 60 s to 30 s; script version bumped to 7.1 so the app prompts to update components.
