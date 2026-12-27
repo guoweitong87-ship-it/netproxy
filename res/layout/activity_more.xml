@@ -191,6 +191,11 @@
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="下载与源码" style="@style/RowTitle" />
                 <TextView android:id="@+id/txtReleasesHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="GitHub Releases：APK 与源码压缩包" style="@style/RowHint" />
             </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowAbout" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="关于" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtAboutHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="版本、开源许可、免责声明与反馈" style="@style/RowHint" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- 开发者 -->

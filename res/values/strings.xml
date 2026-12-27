@@ -1,0 +1,8 @@
+<resources>
+  <string name="sc_chat">大肥鱼</string>
+  <string name="sc_chat_long">和大肥鱼说话</string>
+  <string name="sc_logs">日志</string>
+  <string name="sc_logs_long">打开运行日志</string>
+  <string name="sc_update">检查更新</string>
+  <string name="sc_update_long">检查新版本</string>
+</resources>

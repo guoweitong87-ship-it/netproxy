@@ -296,6 +296,11 @@ public class MainActivity extends Activity {
         exec.execute(new Runnable() {
             @Override public void run() { Extras.autoCheckAppUpdate(MainActivity.this); }
         });
+        exec.execute(new Runnable() {
+            @Override public void run() { Extras.autoBackup(MainActivity.this); }
+        });
+        registerShortcuts();
+        handleShortcut(getIntent());
 
         I18n.localize(this);
         morePage = new MorePage(this, moreRoot);
@@ -664,6 +669,48 @@ public class MainActivity extends Activity {
                 });
             }
         });
+    }
+
+    private void registerShortcuts() {
+        if (Build.VERSION.SDK_INT < 25) return;
+        try {
+            android.content.pm.ShortcutManager sm = (android.content.pm.ShortcutManager) getSystemService(SHORTCUT_SERVICE);
+            if (sm == null) return;
+            java.util.List<android.content.pm.ShortcutInfo> list = new java.util.ArrayList<android.content.pm.ShortcutInfo>();
+            String[][] defs = new String[][] {
+                    {"chat", "大肥鱼", "和大肥鱼说话", "feiyu://open/chat"},
+                    {"logs", "日志", "打开运行日志", "feiyu://open/logs"},
+                    {"update", "检查更新", "检查新版本", "feiyu://open/update"}
+            };
+            for (int i = 0; i < defs.length; i++) {
+                String[] d = defs[i];
+                android.content.Intent it = new android.content.Intent(
+                        Intent.ACTION_VIEW, android.net.Uri.parse(d[3]));
+                it.setClass(this, MainActivity.class);
+                list.add(new android.content.pm.ShortcutInfo.Builder(this, d[0])
+                        .setShortLabel(I18n.t(this, d[1]))
+                        .setLongLabel(I18n.t(this, d[2]))
+                        .setIcon(android.graphics.drawable.Icon.createWithResource(this, R.mipmap.ic_launcher))
+                        .setIntent(it).build());
+            }
+            sm.setDynamicShortcuts(list);
+        } catch (Exception ignored) {}
+    }
+
+    private void handleShortcut(Intent it) {
+        try {
+            if (it == null || it.getData() == null) return;
+            android.net.Uri u = it.getData();
+            if (!"feiyu".equals(u.getScheme()) || !"open".equals(u.getHost())) return;
+            String p = u.getPath();
+            if (p == null) return;
+            if (p.endsWith("/chat")) { pager.setCurrentPage(2, false); }
+            else if (p.endsWith("/logs")) { pager.setCurrentPage(3, false); }
+            else if (p.endsWith("/update")) {
+                pager.setCurrentPage(1, false);
+                if (morePage != null) morePage.openUpdateCheck();
+            }
+        } catch (Exception ignored) {}
     }
 
     private void maybeCheckKernel() {

@@ -747,6 +747,31 @@ final class Extras {
         }
     }
 
+    static void autoBackup(Context c) {
+        try {
+            String day = new SimpleDateFormat("yyyyMMdd", Locale.US).format(new Date());
+            if (day.equals(p(c).getString("lastAutoBackup", ""))) return;
+            exportSettings(c);
+            File src = new File(DIR, "netproxy-settings.json");
+            File bdir = new File(DIR, "auto-backup");
+            if (!bdir.exists()) bdir.mkdirs();
+            File dst = new File(bdir, "netproxy-settings-" + day + ".json");
+            FileInputStream in = new FileInputStream(src);
+            FileOutputStream out = new FileOutputStream(dst);
+            byte[] buf = new byte[4096]; int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            in.close(); out.close();
+            p(c).edit().putString("lastAutoBackup", day).commit();
+            File[] fs = bdir.listFiles();
+            if (fs != null && fs.length > 7) {
+                java.util.Arrays.sort(fs, new java.util.Comparator<File>() {
+                    public int compare(File a, File b) { return a.getName().compareTo(b.getName()); }
+                });
+                for (int i = 0; i < fs.length - 7; i++) fs[i].delete();
+            }
+        } catch (Exception ignored) {}
+    }
+
     static String importSettings(Context c) {
         try {
             File f = new File(DIR, "netproxy-settings.json");

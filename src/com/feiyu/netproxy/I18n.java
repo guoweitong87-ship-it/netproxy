@@ -564,6 +564,21 @@ final class I18n {
         EN.put("下载完成后在通知栏或 Download/FeiyuNetProxy 里安装；旧签名用户请选 oldkey 包。", "After download, install from the notification or Download/FeiyuNetProxy. Old-signature users should choose the oldkey APK.");
         EN.put("打开发布页", "Open release page");
         EN.put("关闭", "Close");
+        EN.put("关于", "About");
+        EN.put("版本、开源许可、免责声明与反馈", "Version, licenses, disclaimer and feedback");
+        EN.put("开源 · 非商用 · 与 DeepSeek / NetProxy 官方无关", "Open source · Non-commercial · Not affiliated with DeepSeek / NetProxy");
+        EN.put("GitHub 仓库", "GitHub repository");
+        EN.put("Releases 发布页", "Releases");
+        EN.put("问题反馈", "Issues / feedback");
+        EN.put("更新日志", "Changelog");
+        EN.put("代码 MIT License；图片 CC BY-NC-SA 4.0，版权归各作者。\n按现状提供、无任何担保；需要 Root，改动系统配置的风险自担。\n本应用禁止商用；一切要钱卖软件的都是骗子。", "Code is MIT licensed; artwork is CC BY-NC-SA 4.0 by its authors.\nProvided as-is with no warranty; requires root and you take the risk.\nNo commercial use; anyone charging money for this software is a scammer.");
+        EN.put("打不开链接", "Cannot open link");
+        EN.put("大肥鱼", "Dafeiyu");
+        EN.put("和大肥鱼说话", "Talk to Dafeiyu");
+        EN.put("日志", "Logs");
+        EN.put("打开运行日志", "Open runtime logs");
+        EN.put("检查更新", "Check for updates");
+        EN.put("检查新版本", "Check for a new version");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

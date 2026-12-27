@@ -54,7 +54,8 @@ final class NodePanel {
                             int delay = n.optInt("delay", 0);
                             TextView row = new TextView(a);
                             row.setText((tag.equals(curSpeed) ? "● " : "  ") + tag + "   " + (delay > 0 ? delay + "ms" : "—"));
-                            row.setTextColor(ThemeManager.color(a, tag.equals(curSpeed) ? R.color.accent : R.color.text));
+                            int dcol = delay <= 0 ? R.color.muted : (delay < 120 ? R.color.good : (delay < 250 ? R.color.warn : R.color.danger));
+                            row.setTextColor(ThemeManager.color(a, tag.equals(curSpeed) ? R.color.accent : dcol));
                             row.setTextSize(13);
                             row.setBackgroundResource(R.drawable.bg_row);
                             row.setPadding(pad, dp(a, 10), pad, dp(a, 10));

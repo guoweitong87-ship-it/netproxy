@@ -125,6 +125,9 @@ final class MorePage {
         findViewById(R.id.rowReleases).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openReleases(); }
         });
+        findViewById(R.id.rowAbout).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showAbout(); }
+        });
         findViewById(R.id.rowKernel).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showKernelDialog(); }
         });
@@ -204,7 +207,7 @@ final class MorePage {
         int[] ids = new int[] {
             R.id.rowRules, R.id.rowDirect, R.id.rowDelays, R.id.rowRollback,
             R.id.rowDiffNet, R.id.rowDiffSing, R.id.rowExport, R.id.rowImport,
-            R.id.rowCache, R.id.rowVersion, R.id.rowUpdate, R.id.rowPerms, R.id.rowKernel, R.id.rowTheme, R.id.rowChangelog, R.id.rowReleases,
+            R.id.rowCache, R.id.rowVersion, R.id.rowUpdate, R.id.rowPerms, R.id.rowKernel, R.id.rowTheme, R.id.rowChangelog, R.id.rowReleases, R.id.rowAbout,
             R.id.rowDevMode, R.id.rowEditNet, R.id.rowEditSing, R.id.rowDevRules,
             R.id.rowDevSchedules, R.id.rowDevDelays
         };
@@ -514,6 +517,65 @@ final class MorePage {
             String repo = Extras.updateRepo(host);
             updateHint.setText(en ? "Repo " + repo : "仓库 " + repo);
         } catch (Exception ignored) {}
+    }
+
+    void openUpdateCheck() { checkUpdateDialog(); }
+
+    private void showAbout() {
+        String ver = "";
+        try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) {}
+        LinearLayout box = new LinearLayout(host);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = dp(18);
+        box.setPadding(pad, dp(6), pad, dp(4));
+        TextView title = new TextView(host);
+        title.setText("鲸鱼代理 · FeiyuNetProxy");
+        title.setTextColor(ThemeManager.color(host, R.color.text));
+        title.setTextSize(15);
+        box.addView(title);
+        TextView sub = new TextView(host);
+        sub.setText("v" + ver + " · " + I18n.t(host, "开源 · 非商用 · 与 DeepSeek / NetProxy 官方无关"));
+        sub.setTextColor(ThemeManager.color(host, R.color.muted));
+        sub.setTextSize(11);
+        sub.setPadding(0, dp(4), 0, 0);
+        box.addView(sub);
+        String[][] links = new String[][] {
+                {"GitHub 仓库", "https://github.com/guoweitong87-ship-it/netproxy"},
+                {"Releases 发布页", Extras.RELEASES_URL},
+                {"问题反馈", "https://github.com/guoweitong87-ship-it/netproxy/issues"},
+                {"更新日志", "https://github.com/guoweitong87-ship-it/netproxy/blob/main/CHANGELOG.md"}
+        };
+        for (int i = 0; i < links.length; i++) {
+            final String url = links[i][1];
+            TextView row = new TextView(host);
+            row.setText("↗ " + I18n.t(host, links[i][0]));
+            row.setTextColor(ThemeManager.accent(host));
+            row.setTextSize(13);
+            row.setPadding(0, dp(12), 0, 0);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { openUrl(url); }
+            });
+            box.addView(row);
+        }
+        TextView note = new TextView(host);
+        note.setText(I18n.t(host, "代码 MIT License；图片 CC BY-NC-SA 4.0，版权归各作者。\n按现状提供、无任何担保；需要 Root，改动系统配置的风险自担。\n本应用禁止商用；一切要钱卖软件的都是骗子。"));
+        note.setTextColor(ThemeManager.color(host, R.color.muted));
+        note.setTextSize(11);
+        note.setLineSpacing(dp(4), 1.1f);
+        note.setPadding(0, dp(16), 0, 0);
+        box.addView(note);
+        FeiyuDialog.infoWithBody(host, "关于", box);
+    }
+
+    private void openUrl(String url) {
+        try {
+            android.content.Intent it = new android.content.Intent(
+                    android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url));
+            it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            host.startActivity(it);
+        } catch (Exception e) {
+            showInfo("打不开链接", String.valueOf(e.getMessage()));
+        }
     }
 
     private void openReleases() {
