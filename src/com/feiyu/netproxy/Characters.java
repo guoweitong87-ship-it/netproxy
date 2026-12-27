@@ -88,7 +88,7 @@ final class Characters {
     }
 
     /** 社区爱称（站内角色百科的称呼）。与 KEYS 对齐。 */
-    static final String[] NICKNAMES = {"大肥鱼", "大肥鱼", "大肥鱼", "白龙娘", "克劳德娘", "双子星娘", "千问大小姐", "清言娘", "月之暗面娘", "海螺少女", "阶跃娘", "小G娘"};
+    static final String[] NICKNAMES = {"大肥鱼", "大肥鱼", "大肥鱼", "白龙娘", "克大小姐", "哈基米", "千问大小姐", "清言娘", "月之暗面娘", "海螺少女", "阶跃娘", "小G娘"};
 
     static int indexOfKey(String key) {
         for (int i = 0; i < KEYS.length; i++) if (KEYS[i].equals(key)) return i;
@@ -106,8 +106,8 @@ final class Characters {
     /** 展示名：社区爱称（官方/模型名）。 */
     static String displayFor(String key) {
         if ("gpt".equals(key)) return "白龙娘（GPT）";
-        if ("claude".equals(key)) return "克劳德娘（Claude）";
-        if ("gemini".equals(key)) return "双子星娘（Gemini）";
+        if ("claude".equals(key)) return "克大小姐（Claude）";
+        if ("gemini".equals(key)) return "哈基米（Gemini）";
         if ("qwen".equals(key)) return "千问大小姐（Qwen）";
         if ("glm".equals(key)) return "清言娘（GLM）";
         if ("kimi".equals(key)) return "月之暗面娘（Kimi）";

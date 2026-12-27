@@ -7,6 +7,9 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 7.6.1 — Two nicknames renamed
+- Gemini's nickname is now "哈基米" (Hakimi) and Claude's is "克大小姐" (Claude-sama); home subtitle, chat title and nav tab follow.
+
 ## 7.6.0 — Text follows the character card with community nicknames
 - Home subtitle, the bottom "Dafeiyu" tab and the chat "Dafeiyu · Butler" title now use the current card's community nickname: Dafeiyu (Whale girl) / White Dragon (GPT) / Claude-chan / Gemini twins / Qwen lady / Qingyan (GLM) / Moonshot (Kimi) / Conch girl (MiniMax) / Stepfun / Little G (Grok).
 - Nicknames come from the aigengtu.com character wiki; switching the card manually or changing the butler model updates titles and tabs; English UI shows English names.

@@ -965,6 +965,10 @@ final class I18n {
         EN.put("千问大小姐（Qwen）", "Qwen lady (Qwen)");
         EN.put("小G娘", "Little G");
         EN.put("小G娘（Grok）", "Little G (Grok)");
+        EN.put("哈基米", "Hakimi");
+        EN.put("哈基米（Gemini）", "Hakimi (Gemini)");
+        EN.put("克大小姐", "Claude-sama");
+        EN.put("克大小姐（Claude）", "Claude-sama (Claude)");
         EN.put("革新实验", "New features");
         EN.put("网络副驾", "Network copilot");
         EN.put("看样本提建议，确认后才换节点", "Suggests from samples; switches only after you confirm");
