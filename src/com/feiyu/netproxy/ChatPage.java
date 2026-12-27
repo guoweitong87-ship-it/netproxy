@@ -160,7 +160,8 @@ final class ChatPage {
         tv.setTextSize(14);
         tv.setLineSpacing(dp(2), 1f);
         tv.setPadding(dp(12), dp(10), dp(12), dp(10));
-        tv.setBackgroundResource(user ? R.drawable.bg_button_primary : R.drawable.bg_card);
+        tv.setBackgroundResource(user ? R.drawable.bg_bubble_user : R.drawable.bg_bubble_ai);
+        if (!user) tv.setElevation(dp(1));
         tv.setTextColor(col(user ? R.color.buttonText : R.color.text));
         tv.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.82));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(

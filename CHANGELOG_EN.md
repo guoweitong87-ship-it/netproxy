@@ -2,6 +2,11 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 6.9.0 — Bubble contrast, selected state and layout details
+- Chat bubbles no longer share the page background: AI bubbles are white cards (dark gray at night) with a hairline border, 18dp radius and a light shadow; user bubbles are orange-red rounded blocks.
+- The selected top tab is bold with a 2dp underline indicator.
+- The home "Recent output" text gets a tinted box for readability.
+
 ## 6.8.0 — Expandable and closable result bar, more English
 - More-page bottom result bar: tap the text or Expand to open a scrollable full-text dialog with a close button; the × on the right hides the bar.
 - More English: input hints (search logs, chat input, command example), copilot hint line, event automation key list, share-code export/import text, diagnosis findings/next step, paused/game values, full-width brackets and the "条" counter.

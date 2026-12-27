@@ -40,7 +40,17 @@ final class NavBar {
         for (int i = 0; i < ic.length; i++) {
             boolean on = i == current;
             if (ic[i] != null && i != 2) ic[i].setColorFilter(on ? accent : muted);
-            if (tx[i] != null) tx[i].setTextColor(on ? accent : muted);
+            if (tx[i] != null) {
+                tx[i].setTextColor(on ? accent : muted);
+                tx[i].setTypeface(on ? android.graphics.Typeface.DEFAULT_BOLD : android.graphics.Typeface.DEFAULT);
+                if (on) {
+                    tx[i].setBackgroundResource(R.drawable.bg_tab_active);
+                    tx[i].setPadding(0, 0, 0, 4);
+                } else {
+                    tx[i].setBackground(null);
+                    tx[i].setPadding(0, 0, 0, 0);
+                }
+            }
         }
     }
 }

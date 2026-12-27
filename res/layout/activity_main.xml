@@ -360,7 +360,7 @@
             android:padding="16dp"
             android:layout_marginTop="14dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="最近输出" style="@style/CardTitle" />
-            <TextView android:id="@+id/txtOutput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="等待操作" android:textColor="@color/muted" android:textSize="11sp" android:fontFamily="monospace" android:lineSpacingExtra="2dp" />
+            <TextView android:id="@+id/txtOutput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:padding="12dp" android:background="@drawable/bg_row" android:text="等待操作" android:textColor="@color/muted" android:textSize="11sp" android:fontFamily="monospace" android:lineSpacingExtra="2dp" />
             <TextView android:id="@+id/txtVersions" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="软件 v — · 后台组件 — · 内核 —" android:textColor="@color/muted" android:textSize="10sp" android:fontFamily="monospace" />
         </LinearLayout>
 

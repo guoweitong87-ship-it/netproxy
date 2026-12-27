@@ -5,6 +5,9 @@
   <color name="surface">#FFFFFF</color>
   <color name="surface2">#EFEDE6</color>
   <color name="stroke">#D8D5CC</color>
+  <color name="bubbleAi">#FFFFFF</color>
+  <color name="bubbleAiStroke">#DDD8CD</color>
+  <color name="bubbleUserStroke">#00000000</color>
   <color name="text">#111111</color>
   <color name="muted">#6E6A60</color>
   <color name="accent">#E8451E</color>
