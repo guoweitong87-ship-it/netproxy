@@ -17,7 +17,6 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -123,7 +122,20 @@ final class Ops {
             return "先让服务就绪再做真实演练（当前：" + (before.serviceState.isEmpty() ? "未知" : before.serviceState) + "）";
         }
         JSONObject sd = core.serviceData();
-        long pid = sd == null ? 0 : sd.optLong("pid", 0);
+        long pid = 0;
+        if (sd != null) {
+            pid = sd.optLong("pid", 0);
+            if (pid <= 0) pid = sd.optLong("worker_pid", 0);
+            if (pid <= 0) pid = sd.optLong("core_pid", 0);
+            if (pid <= 0) {
+                JSONObject w = sd.optJSONObject("worker");
+                if (w != null) pid = w.optLong("pid", 0);
+            }
+        }
+        if (pid <= 0) {
+            String ps = Extras.root("pgrep -f sing-box 2>/dev/null | head -1").trim();
+            try { pid = Long.parseLong(ps); } catch (Exception ignored) {}
+        }
         if (pid <= 0) return "读不到核心 pid，放弃注入（不做盲杀）";
         sb.append("① 注入：kill -9 ").append(pid).append("\n");
         Extras.root("kill -9 " + pid + " 2>/dev/null");
@@ -355,7 +367,7 @@ final class Ops {
         String u = p(c).getString("davUser", "");
         String pw = p(c).getString("davPass", "");
         if (!u.isEmpty()) {
-            String t = Base64.getEncoder().encodeToString((u + ":" + pw).getBytes(StandardCharsets.UTF_8));
+            String t = android.util.Base64.encodeToString((u + ":" + pw).getBytes(StandardCharsets.UTF_8), android.util.Base64.NO_WRAP);
             hc.setRequestProperty("Authorization", "Basic " + t);
         }
     }

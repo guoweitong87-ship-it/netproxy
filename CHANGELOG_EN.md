@@ -2,6 +2,10 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 5.5.0 — Compatibility fixes and drill pid fallback
+- Share code and WebDAV Base64 switched to android.util.Base64 (java.util.Base64 needs Android 8+ and would crash on Android 6–7 with minSdk 23).
+- Live fault injection now reads the core pid from pid / worker_pid / core_pid / worker.pid, falling back to pgrep -f sing-box.
+
 ## 5.4.0 — Visual refresh: deep space blue + electric cyan/violet
 - New light/dark palettes: deep space blue base, brighter cyan/violet accents, layered card surfaces and borders.
 - Cards 22dp, rows/inputs 14dp, pill buttons 26dp, dialogs 24dp, hero 24dp.

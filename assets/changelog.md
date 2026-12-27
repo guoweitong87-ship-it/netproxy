@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.5.0 — 兼容修复与演练 pid 回落
+- 分享码与 WebDAV 的 Base64 改用 android.util.Base64（原来用 java.util.Base64，Android 6–7 会直接崩，minSdk 23）。
+- 真实故障注入取核心 pid 多字段回落：pid / worker_pid / core_pid / worker.pid，再不行用 pgrep -f sing-box。
+
 ## 5.4.0 — 视觉改版：深空蓝 + 电光青紫
 - 重做日夜两套色盘：深空蓝底、更亮的青/紫强调色、分层卡片底色与描边。
 - 卡片 22dp、行与输入框 14dp、按钮改成胶囊 26dp、弹窗 24dp、主视觉 24dp。

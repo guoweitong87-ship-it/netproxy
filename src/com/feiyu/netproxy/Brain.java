@@ -14,7 +14,6 @@ import java.net.URL;
 import java.security.MessageDigest;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -319,7 +318,7 @@ final class Brain {
             DeflaterOutputStream dos = new DeflaterOutputStream(bos);
             dos.write(json.getBytes("UTF-8"));
             dos.close();
-            String b64 = Base64.getUrlEncoder().withoutPadding().encodeToString(bos.toByteArray());
+            String b64 = android.util.Base64.encodeToString(bos.toByteArray(), android.util.Base64.URL_SAFE | android.util.Base64.NO_WRAP | android.util.Base64.NO_PADDING);
             return "FY1." + b64 + "." + sha(json);
         } catch (Exception e) {
             return "生成失败：" + e.getMessage();
@@ -334,7 +333,7 @@ final class Brain {
             if (parts.length < 3) return "分享码格式不对";
             String b64 = parts[1];
             String sum = parts[2];
-            byte[] raw = Base64.getUrlDecoder().decode(b64);
+            byte[] raw = android.util.Base64.decode(b64, android.util.Base64.URL_SAFE | android.util.Base64.NO_WRAP | android.util.Base64.NO_PADDING);
             InflaterInputStream in = new InflaterInputStream(new ByteArrayInputStream(raw));
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             byte[] buf = new byte[4096]; int n;
