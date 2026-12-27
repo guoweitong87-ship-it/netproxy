@@ -75,20 +75,44 @@
         <FrameLayout
             android:id="@+id/heroCard"
             android:layout_width="match_parent"
-            android:layout_height="272dp"
+            android:layout_height="296dp"
             android:layout_marginTop="14dp"
             android:background="@drawable/bg_hero"
             android:clickable="true"
             android:focusable="true">
 
+            <View
+                android:layout_width="240dp"
+                android:layout_height="240dp"
+                android:layout_gravity="end|top"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="-36dp"
+                android:background="@drawable/bg_orb" />
+
+            <View
+                android:layout_width="190dp"
+                android:layout_height="190dp"
+                android:layout_gravity="end|top"
+                android:layout_marginTop="30dp"
+                android:layout_marginEnd="-10dp"
+                android:background="@drawable/bg_ring" />
+
+            <View
+                android:layout_width="130dp"
+                android:layout_height="130dp"
+                android:layout_gravity="end|top"
+                android:layout_marginTop="60dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/bg_ring_inner" />
+
             <ImageView
                 android:id="@+id/whaleGirl"
-                android:layout_width="132dp"
-                android:layout_height="272dp"
+                android:layout_width="156dp"
+                android:layout_height="280dp"
                 android:layout_gravity="end|bottom"
-                android:paddingTop="6dp"
-                android:paddingBottom="4dp"
-                android:paddingEnd="2dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="2dp"
+                android:paddingEnd="4dp"
                 android:src="@drawable/whale_girl"
                 android:scaleType="fitCenter"
                 android:contentDescription="鲸鱼娘" />
@@ -102,41 +126,40 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical"
-                android:paddingLeft="20dp"
-                android:paddingTop="22dp"
-                android:paddingRight="146dp"
-                android:paddingBottom="18dp">
+                android:paddingLeft="22dp"
+                android:paddingTop="24dp"
+                android:paddingRight="168dp"
+                android:paddingBottom="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="DAFEIYU · NETPROXY"
+                    android:text="ABYSS DECK // NETPROXY"
                     android:textColor="?attr/accentColor"
                     android:textSize="10sp"
-                    android:letterSpacing="0.18"
+                    android:letterSpacing="0.2"
                     android:fontFamily="monospace" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:text="鲸鱼代理"
                     android:textColor="@color/text"
-                    android:textSize="30sp"
+                    android:textSize="34sp"
                     android:fontFamily="sans-serif-light"
-                    android:letterSpacing="0.02"
+                    android:letterSpacing="0.03"
                     android:lineSpacingExtra="2dp"
-                    android:maxLines="2"
-/>
+                    android:maxLines="2" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="6dp"
                     android:text="大肥鱼（鲸鱼娘）· 自动选路"
                     android:textColor="@color/muted"
                     android:textSize="12sp"
-                    android:letterSpacing="0.04" />
+                    android:letterSpacing="0.05" />
 
                 <Space
                     android:layout_width="1dp"
@@ -147,26 +170,25 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:layout_marginBottom="8dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_chip" android:paddingLeft="8dp" android:paddingRight="8dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="LIVE" android:textColor="?attr/accentColor" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.12" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="6dp" android:background="@drawable/bg_chip" android:paddingLeft="8dp" android:paddingRight="8dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="AUTO ROUTE" android:textColor="@color/muted" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.12" />
+                    android:layout_marginBottom="10dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_chip" android:paddingLeft="9dp" android:paddingRight="9dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="LIVE" android:textColor="?attr/accentColor" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.12" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="6dp" android:background="@drawable/bg_chip" android:paddingLeft="9dp" android:paddingRight="9dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="AUTO ROUTE" android:textColor="@color/muted" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.12" />
                 </LinearLayout>
 
                 <TextView
                     android:id="@+id/txtMood"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:maxWidth="200dp"
+                    android:maxWidth="210dp"
                     android:text="网络交给我，你玩你的。"
                     android:textColor="@color/text"
                     android:textSize="15sp"
-                    android:lineSpacingExtra="3dp"
- />
+                    android:lineSpacingExtra="3dp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="9dp"
+                    android:layout_marginTop="10dp"
                     android:text="溟月 · 点击看署名"
                     android:textColor="@color/muted"
                     android:textSize="10sp" />

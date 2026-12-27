@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.0.0 — 首页主视觉重做（Abyss Deck）
+- 主视觉改成指挥舱版式：更高的 296dp 卡片，背后加光球和两圈光环，鲸鱼娘放大并靠右，左侧标题放大到 34sp，顶部换成 ABYSS DECK // NETPROXY。
+- 新增 bg_orb / bg_ring / bg_ring_inner 三个矢量底。
+
 ## 5.5.0 — 兼容修复与演练 pid 回落
 - 分享码与 WebDAV 的 Base64 改用 android.util.Base64（原来用 java.util.Base64，Android 6–7 会直接崩，minSdk 23）。
 - 真实故障注入取核心 pid 多字段回落：pid / worker_pid / core_pid / worker.pid，再不行用 pgrep -f sing-box。

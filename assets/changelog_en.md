@@ -2,6 +2,10 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 6.0.0 — Home hero redesign (Abyss Deck)
+- The hero is now a command-deck layout: 296dp card, glow orb and two rings behind, larger whale girl on the right, title 34sp on the left, overline ABYSS DECK // NETPROXY.
+- New vector drawables bg_orb / bg_ring / bg_ring_inner.
+
 ## 5.5.0 — Compatibility fixes and drill pid fallback
 - Share code and WebDAV Base64 switched to android.util.Base64 (java.util.Base64 needs Android 8+ and would crash on Android 6–7 with minSdk 23).
 - Live fault injection now reads the core pid from pid / worker_pid / core_pid / worker.pid, falling back to pgrep -f sing-box.
