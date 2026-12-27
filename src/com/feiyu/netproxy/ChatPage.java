@@ -145,6 +145,8 @@ final class ChatPage {
         try {
             android.widget.ImageView av = (android.widget.ImageView) findViewById(R.id.chatAvatar);
             if (av != null) av.setImageResource(Characters.resolveAvatar(host));
+            TextView title = (TextView) findViewById(R.id.chatTitle);
+            if (title != null) title.setText(Characters.nickname(host) + " · " + I18n.t(host, "管家"));
         } catch (Exception ignored) {}
     }
 

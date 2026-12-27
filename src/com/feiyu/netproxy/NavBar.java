@@ -20,6 +20,9 @@ final class NavBar {
             ic[i] = null;
             tx[i] = (TextView) a.findViewById(texts[i]);
         }
+        for (int j = 0; j < tx.length; j++) {
+            if (j == 2 && tx[j] != null) tx[j].setText(Characters.nickname(a));
+        }
         pager.setOnPageChangedListener(new PagerLayout.OnPageChangedListener() {
             @Override public void onPageSelected(int index) {
                 highlight(index, ic, tx, accent, muted);

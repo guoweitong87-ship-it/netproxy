@@ -7,6 +7,10 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 7.6.0 — Text follows the character card with community nicknames
+- Home subtitle, the bottom "Dafeiyu" tab and the chat "Dafeiyu · Butler" title now use the current card's community nickname: Dafeiyu (Whale girl) / White Dragon (GPT) / Claude-chan / Gemini twins / Qwen lady / Qingyan (GLM) / Moonshot (Kimi) / Conch girl (MiniMax) / Stepfun / Little G (Grok).
+- Nicknames come from the aigengtu.com character wiki; switching the card manually or changing the butler model updates titles and tabs; English UI shows English names.
+
 ## 7.5.1 — Removed duplicate night character image
 - The night character image is identical to the day one; removed the duplicate drawable-night copy, shrinking the APK by ~0.9 MB without recompressing or lowering image quality.
 

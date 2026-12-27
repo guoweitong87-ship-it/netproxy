@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.6.0 — 文本跟着角色卡换社区爱称
+- 首页副标题、底部「大肥鱼」标签、聊天页「大肥鱼 · 管家」标题，改为按当前角色卡显示社区爱称：大肥鱼（鲸鱼娘）/ 白龙娘（GPT）/ 克劳德娘（Claude）/ 双子星娘（Gemini）/ 千问大小姐（Qwen）/ 清言娘（GLM）/ 月之暗面娘（Kimi）/ 海螺少女（MiniMax）/ 阶跃娘（StepFun）/ 小G娘（Grok）。
+- 爱称取自 aigengtu.com 角色百科；手动选角色卡或切换管家模型后，标题与标签同步变化；英文界面给对应英文名。
+
 ## 7.5.0 — Q 版头像换成站内官方 Q 版图
 - 从 aigengtu.com 的角色 Q 版三视图里裁出 7 位（Claude、Gemini、GLM、GPT、Grok、Kimi、Qwen）的 Q 版圆头像；DeepSeek 从万圣节 Q 版群像里裁。MiniMax、StepFun 站内没有 Q 版，暂留卡片头像。
 - 头像仍按角色卡选择逻辑切换（跟随模型 / 手动）。

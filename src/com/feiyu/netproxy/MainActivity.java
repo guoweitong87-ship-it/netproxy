@@ -59,7 +59,7 @@ public class MainActivity extends Activity {
     private ChatPage chatPage;
     private LogPage logPage;
     private TextView txtKernelNotice;
-    private TextView txtVersions;
+    private TextView txtVersions, txtHeroSub;
     private TextView pillStatus, txtUpdated, txtService, txtExit, txtDaemon, txtPaused,
             txtForeground, txtGameState, txtGameCount, txtOutput, txtMood, txtCredit, txtGameHint, txtRoot, txtLang;
     private Switch switchLog;
@@ -213,6 +213,7 @@ public class MainActivity extends Activity {
         txtGameHint = findViewById(R.id.txtGameHint);
         txtRoot = findViewById(R.id.txtRoot);
         txtLang = findViewById(R.id.txtLang);
+        txtHeroSub = findViewById(R.id.txtHeroSub);
         switchLog = findViewById(R.id.switchLog);
         editPkg = findViewById(R.id.editPkg);
         listGames = findViewById(R.id.listGames);
@@ -929,6 +930,7 @@ public class MainActivity extends Activity {
         try {
             int res = Characters.resolve(this);
             if (whaleGirl != null) whaleGirl.setImageResource(res);
+            if (txtHeroSub != null) txtHeroSub.setText(Characters.display(this) + " · " + I18n.t(this, "自动选路"));
             if (chatPage != null) chatPage.refreshCharacter();
         } catch (Exception ignored) {}
     }

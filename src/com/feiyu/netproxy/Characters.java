@@ -86,4 +86,38 @@ final class Characters {
         if (!"auto".equals(k)) return avatarFor(k);
         return avatarFor(modelKey(new AiManager(c).getModel()));
     }
+
+    /** 社区爱称（站内角色百科的称呼）。与 KEYS 对齐。 */
+    static final String[] NICKNAMES = {"大肥鱼", "大肥鱼", "大肥鱼", "白龙娘", "克劳德娘", "双子星娘", "千问大小姐", "清言娘", "月之暗面娘", "海螺少女", "阶跃娘", "小G娘"};
+
+    static int indexOfKey(String key) {
+        for (int i = 0; i < KEYS.length; i++) if (KEYS[i].equals(key)) return i;
+        return 1;
+    }
+
+    static String nicknameFor(String key) {
+        return NICKNAMES[indexOfKey(key)];
+    }
+
+    static String nickname(Context c) {
+        return nicknameFor(currentKey(c));
+    }
+
+    /** 展示名：社区爱称（官方/模型名）。 */
+    static String displayFor(String key) {
+        if ("gpt".equals(key)) return "白龙娘（GPT）";
+        if ("claude".equals(key)) return "克劳德娘（Claude）";
+        if ("gemini".equals(key)) return "双子星娘（Gemini）";
+        if ("qwen".equals(key)) return "千问大小姐（Qwen）";
+        if ("glm".equals(key)) return "清言娘（GLM）";
+        if ("kimi".equals(key)) return "月之暗面娘（Kimi）";
+        if ("minimax".equals(key)) return "海螺少女（MiniMax）";
+        if ("stepfun".equals(key)) return "阶跃娘（StepFun）";
+        if ("grok".equals(key)) return "小G娘（Grok）";
+        return "大肥鱼（鲸鱼娘）";
+    }
+
+    static String display(Context c) {
+        return displayFor(currentKey(c));
+    }
 }
