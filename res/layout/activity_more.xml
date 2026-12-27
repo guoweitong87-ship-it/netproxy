@@ -282,6 +282,41 @@
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="配置分享码" style="@style/RowTitle" />
                 <TextView android:id="@+id/txtShareHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="把规则、定时、AI 记忆打包成带校验的短码" style="@style/RowHint" />
             </LinearLayout>
+            <LinearLayout android:id="@+id/rowTx" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="配置事务快照" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtTxHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="改前自动留档，可按时间线还原" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowDrill" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="网络消防演习" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtDrillHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="体检式演练：API、探测、守护、脚本、配置" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowPrivacy" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="隐私泄漏体检" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtPrivacyHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="出口 IP、IPv6、DNS 对照" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowVpn" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VPN 通道冲突" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtVpnHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="检测其他 VPN/加速器是否抢占通道" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowProfile" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="节点画像" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtProfileHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="按地区挑最快，标出到期/流量伪节点" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowConn" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="连接看板" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtConnHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="当前活动连接与流量排行" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowSync" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="WebDAV 同步" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtSyncHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="上传/下载规则、定时、AI 记忆、游戏列表" style="@style/RowHint" />
+            </LinearLayout>
+
         </LinearLayout>
 
         <TextView

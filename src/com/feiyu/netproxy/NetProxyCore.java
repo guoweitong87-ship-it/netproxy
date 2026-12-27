@@ -364,6 +364,16 @@ public final class NetProxyCore {
         return new JSONObject(sb.toString());
     }
 
+    /** Clash API 的连接列表（给流量看板用）。 */
+    public JSONObject clashConnections() {
+        try {
+            loadKeys();
+            return getRaw(clashBase + "/connections", clashKey);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     /** Auto 组的节点列表（tag + 最近测速延迟），供节点面板使用。 */
     public JSONArray autoNodes() {
         JSONArray out = new JSONArray();
@@ -532,7 +542,9 @@ public final class NetProxyCore {
 
     public String repairConfig() throws Exception {
         long t0 = System.currentTimeMillis();
+        String txId = Ops.txSnapshot("repair");
         StringBuilder report = new StringBuilder();
+        if (!txId.isEmpty()) report.append("事务快照 ").append(txId).append("；");
         boolean changed = false;
         String netRaw = root("cat /data/adb/netproxy/config/netproxy.json 2>/dev/null");
         if (!netRaw.isEmpty()) {

@@ -2,6 +2,15 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 5.1.0 — Transaction snapshots, drill, privacy check, VPN conflict, node profile, WebDAV sync, connections board
+- Config transaction snapshots: before repair, archive netproxy.json, sing-box config, auto rules and game list to /data/adb/netproxy-tx/<time>; restore by ID and restart NetProxy.
+- Network fire drill (health-check style): checks NetProxy API, 204 probe, guard and rules daemon, script files and config presence.
+- Privacy leak check: exit IP, IPv6 reachability, DNS comparison, flags IPv6 bypass risk.
+- VPN channel conflict: counts VPN networks and tun interfaces to detect another VPN/accelerator taking the channel.
+- Node profile: groups Auto nodes by region, flags fake (expired/traffic/official) nodes, lists fastest per region and top 5.
+- WebDAV sync: upload/download rules, schedules, AI memory and game list; credentials stay on device.
+- Connections board: active connections from Clash API, top 8 hosts by traffic.
+
 ## 5.0.0 — New: copilot, experience scores, event automation, diagnosis, LAN console, share code
 - Network copilot: analyses success rate and latency per app/node, suggests node switches / avoiding bad nodes / a preferred node; applies Speed only after you confirm.
 - Experience score & weekly report: samples every 5 minutes (or tap "Probe"), scores nodes 0–100 by success rate and latency, shows a 7-day ranking.

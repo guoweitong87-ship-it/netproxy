@@ -283,11 +283,125 @@ final class MorePage {
                         }, "关闭");
             }
         });
+        findViewById(R.id.rowTx).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                final String list = Ops.txList();
+                final EditText et = styledInput("", "快照 ID（如 20261227-183500）");
+                LinearLayout box = new LinearLayout(host);
+                box.setOrientation(LinearLayout.VERTICAL);
+                int pad = dp(18);
+                box.setPadding(pad, dp(6), pad, dp(4));
+                TextView tv = new TextView(host);
+                tv.setText(list);
+                tv.setTextColor(ThemeManager.color(host, R.color.muted));
+                tv.setTextSize(12);
+                box.addView(tv);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.topMargin = dp(10);
+                box.addView(et, lp);
+                FeiyuDialog.withBody(host, "配置事务快照", "改前自动留档，可按 ID 还原并重启 NetProxy", box,
+                        "还原", new DialogInterface.OnClickListener() {
+                            @Override public void onClick(DialogInterface d, int w) {
+                                final String id = et.getText().toString().trim();
+                                okRestore(id);
+                            }
+                        }, null, null, "关闭");
+                String first = list.split("\n")[0].trim();
+                if (!first.isEmpty() && !first.startsWith("还没有")) et.setText(first.split("\\s+")[0]);
+            }
+        });
+        findViewById(R.id.rowDrill).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                run("网络消防演习", new Callable<String>() {
+                    @Override public String call() { return Ops.drill(new NetProxyCore()); }
+                });
+            }
+        });
+        findViewById(R.id.rowPrivacy).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                run("隐私泄漏体检", new Callable<String>() {
+                    @Override public String call() { return Ops.privacyCheck(); }
+                });
+            }
+        });
+        findViewById(R.id.rowVpn).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                run("VPN 通道检查", new Callable<String>() {
+                    @Override public String call() { return Ops.vpnCheck(host); }
+                });
+            }
+        });
+        findViewById(R.id.rowProfile).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                run("节点画像", new Callable<String>() {
+                    @Override public String call() { return Ops.nodeProfile(new NetProxyCore()); }
+                });
+            }
+        });
+        findViewById(R.id.rowConn).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                run("连接看板", new Callable<String>() {
+                    @Override public String call() { return Ops.connections(new NetProxyCore()); }
+                });
+            }
+        });
+        findViewById(R.id.rowSync).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { syncDialog(); }
+        });
         refreshDevUi();
         addChevrons();
         refreshHints();
         I18n.localize(host);
 
+    }
+
+
+    private void okRestore(final String id) {
+        if (id == null || id.isEmpty()) { showResult(I18n.t(host, "先填快照 ID")); return; }
+        confirm("还原配置快照", "会用快照 " + id + " 覆盖当前配置并重启 NetProxy，继续吗？", new Runnable() {
+            @Override public void run() {
+                MorePage.this.run("还原快照", new Callable<String>() {
+                    @Override public String call() { return Ops.txRestore(id); }
+                });
+            }
+        });
+    }
+
+    private void syncDialog() {
+        LinearLayout box = new LinearLayout(host);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = dp(18);
+        box.setPadding(pad, dp(6), pad, dp(4));
+        final EditText url = styledInput(Ops.p(host).getString("davUrl", ""), "https://dav.example.com/feiyu/settings.json");
+        final EditText user = styledInput(Ops.p(host).getString("davUser", ""), "用户名（可空）");
+        final EditText pass = styledInput(Ops.p(host).getString("davPass", ""), "密码 / 应用专用密码");
+        pass.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        box.addView(url);
+        box.addView(user);
+        box.addView(pass);
+        FeiyuDialog.withBody(host, "WebDAV 同步", "凭据只存本机；上传/下载的是规则、定时、AI 记忆、游戏列表。", box,
+                "上传", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        saveDav(url, user, pass);
+                        run("WebDAV 上传", new Callable<String>() {
+                            @Override public String call() { return Ops.webdavUpload(host); }
+                        });
+                    }
+                }, "下载", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        saveDav(url, user, pass);
+                        run("WebDAV 下载", new Callable<String>() {
+                            @Override public String call() { return Ops.webdavDownload(host); }
+                        });
+                    }
+                }, "关闭");
+    }
+
+    private void saveDav(EditText url, EditText user, EditText pass) {
+        Ops.p(host).edit().putString("davUrl", url.getText().toString().trim())
+                .putString("davUser", user.getText().toString().trim())
+                .putString("davPass", pass.getText().toString()).commit();
     }
 
     private void addChevrons() {
