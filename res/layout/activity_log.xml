@@ -123,13 +123,20 @@
         android:paddingLeft="18dp"
         android:paddingRight="18dp"
         android:paddingTop="8dp">
-        <Button android:id="@+id/btnLogRefresh" style="@style/BtnSecondary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="刷新" />
+        <Button android:id="@+id/btnLogRefresh" style="@style/BtnSecondary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:singleLine="true" android:textSize="12sp" android:text="刷新" />
         <Space android:layout_width="6dp" android:layout_height="1dp" />
-        <Button android:id="@+id/btnLogCopy" style="@style/BtnSecondary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="复制" />
+        <Button android:id="@+id/btnLogCopy" style="@style/BtnSecondary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:singleLine="true" android:textSize="12sp" android:text="复制" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:paddingTop="6dp">
+        <Button android:id="@+id/btnLogShare" style="@style/BtnSecondary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:singleLine="true" android:textSize="12sp" android:text="分享" />
         <Space android:layout_width="6dp" android:layout_height="1dp" />
-        <Button android:id="@+id/btnLogShare" style="@style/BtnSecondary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="分享" />
-        <Space android:layout_width="6dp" android:layout_height="1dp" />
-        <Button android:id="@+id/btnLogClear" style="@style/BtnDanger" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="清空" />
+        <Button android:id="@+id/btnLogClear" style="@style/BtnDanger" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:singleLine="true" android:textSize="12sp" android:text="清空" />
     </LinearLayout>
 
     <LinearLayout
@@ -139,9 +146,9 @@
         android:paddingLeft="18dp"
         android:paddingRight="18dp"
         android:paddingTop="6dp">
-        <Button android:id="@+id/btnLogAi" style="@style/BtnPrimary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="转发给 AI 管家" />
+        <Button android:id="@+id/btnLogAi" style="@style/BtnPrimary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:singleLine="true" android:textSize="12sp" android:text="转发给 AI 管家" />
         <Space android:layout_width="8dp" android:layout_height="1dp" />
-        <Button android:id="@+id/btnLogRepair" style="@style/BtnSecondary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="一键自修复" />
+        <Button android:id="@+id/btnLogRepair" style="@style/BtnSecondary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:singleLine="true" android:textSize="12sp" android:text="一键自修复" />
     </LinearLayout>
 
     <ScrollView

@@ -838,8 +838,13 @@ final class MorePage {
         box.setOrientation(LinearLayout.VERTICAL);
         int pad = dp(18);
         box.setPadding(pad, dp(6), pad, dp(4));
+        final boolean isNewer = Extras.compareVer(rel.tag, cur) > 0;
         TextView head = new TextView(host);
-        head.setText(I18n.t(host, "发现新版本 ") + rel.tag + I18n.t(host, "（当前版本 v") + cur + "）");
+        if (isNewer) {
+            head.setText(I18n.t(host, "发现新版本 ") + rel.tag + I18n.t(host, "（当前版本 v") + cur + "）");
+        } else {
+            head.setText(I18n.t(host, "当前版本 v") + cur + " · " + I18n.t(host, "最新 ") + rel.tag);
+        }
         head.setTextColor(ThemeManager.accent(host));
         head.setTextSize(13);
         box.addView(head);
@@ -904,7 +909,7 @@ final class MorePage {
         hint.setTextSize(11);
         hint.setPadding(0, dp(12), 0, 0);
         box.addView(hint);
-        FeiyuDialog.withBody(host, "发现新版本", null, box,
+        FeiyuDialog.withBody(host, I18n.t(host, isNewer ? "发现新版本" : "最新版本"), null, box,
                 "复制链接", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) {
                         copyText(rel.url.isEmpty() ? Extras.RELEASES_URL : rel.url);

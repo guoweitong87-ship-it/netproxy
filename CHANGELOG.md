@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.3.0 — 英文适配与日志页按钮修复
+- 英文：权限弹窗的状态行（通知/root/应用列表/网络）全部按当前语言拼；更新弹窗标题与同版本时改为「最新版本」和「当前版本 vX · 最新 vY」，不再误称发现新版本；日志页按钮文案缩短。
+- 日志页四个操作按钮改为 2×2（刷新/复制、分享/清空）并单行 12sp，英文不再折行截断；AI 转发与自修复按钮同样单行。
+- 仓库新增英文文档：README_EN.md、DISCLAIMER_EN.md、CHANGELOG_EN.md，中文 README 加语言切换链接。
+
 ## 4.2.1 — 适配 Android 17
 - targetSdk 35 → 36（Android 16 行为基线），运行覆盖 Android 6–17；application 显式 resizeableActivity。
 - 返回键改用 OnBackInvokedDispatcher（API 33+）回调，适配 Android 16/17 默认启用的预测性返回；非首页仍回首页，首页退出。

@@ -29,10 +29,12 @@ final class Perms {
 
     static String status(Context c) {
         StringBuilder sb = new StringBuilder();
-        sb.append("通知权限：").append(notifGranted(c) ? "已授权" : (Build.VERSION.SDK_INT >= 33 ? "未授权" : "系统无需"));
-        sb.append("\nroot 权限：").append(rootGranted() ? "已授权" : "未授权");
-        sb.append("\n应用列表：已声明 QUERY_ALL_PACKAGES（安装即可见）");
-        sb.append("\n网络状态/前台识别：随 root 可用");
+        sb.append(I18n.t(c, "通知权限：")).append(notifGranted(c)
+                ? I18n.t(c, "已授权") : I18n.t(c, Build.VERSION.SDK_INT >= 33 ? "未授权" : "系统无需"));
+        sb.append("\n").append(I18n.t(c, "root 权限：")).append(rootGranted()
+                ? I18n.t(c, "已授权") : I18n.t(c, "未授权"));
+        sb.append("\n").append(I18n.t(c, "应用列表：已声明 QUERY_ALL_PACKAGES（安装即可见）"));
+        sb.append("\n").append(I18n.t(c, "网络状态/前台识别：随 root 可用"));
         return sb.toString();
     }
 

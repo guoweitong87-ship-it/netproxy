@@ -1,5 +1,7 @@
 # 鲸鱼代理 · FeiyuNetProxy
 
+**简体中文** | [English](README_EN.md)
+
 [![Release](https://img.shields.io/github/v/release/guoweitong87-ship-it/netproxy?color=00b4d8)](https://github.com/guoweitong87-ship-it/netproxy/releases/latest)
 [![License](https://img.shields.io/github/license/guoweitong87-ship-it/netproxy?color=00b4d8)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/guoweitong87-ship-it/netproxy?color=00b4d8)](https://github.com/guoweitong87-ship-it/netproxy/stargazers)
@@ -7,7 +9,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/guoweitong87-ship-it/netproxy?color=00b4d8)](https://github.com/guoweitong87-ship-it/netproxy/commits/main)
 
 
-**当前版本：4.2.1（versionCode 421）** · Android 6.0+ · 已 Root 设备 · 控制台 + 自动化 + AI 管家
+**当前版本：4.3.0（versionCode 430）** · Android 6.0+ · 已 Root 设备 · 控制台 + 自动化 + AI 管家
 
 [下载最新 APK 与源码包（Releases）](https://github.com/guoweitong87-ship-it/netproxy/releases/latest)
 
