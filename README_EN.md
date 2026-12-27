@@ -16,12 +16,17 @@
 [Download latest APK and source zip (Releases)](https://github.com/guoweitong87-ship-it/netproxy/releases/latest)
 
 
-### What's new in 6.x
-- **Command-deck hero**: 288dp card with an orb and three rings behind the whale girl.
-- **Command deck**: type one line on the home screen to run locally (proxy on/off, game mode, switch node, diagnose, probe, weekly report, drill, node profile, connections, rollback, optimal) without an AI key.
-- **Autopilot**: when on, a status refresh restarts NetProxy if it is not ready (and not manually paused).
-- **New features**: network copilot, experience score & weekly report, event automation (Wi-Fi SSID / foreground app / DNS failures / dryrun), diagnosis, LAN web console (random token), config share code (FY1. checksum), config transaction snapshots, fire drill (health-check / live injection), privacy leak check, VPN channel conflict, node profile, connections board, WebDAV sync.
-- **All screens rebuilt**: home, more, chat, logs rewritten; bottom nav is a floating dock.
+### What's new in 8.x
+- **Butler is an agent**: up to 5 observe → decide → act rounds per question; action results are fed back to the model. It gathers evidence first (diagnosis, logs, latency, node profile, privacy check, connections) and picks targeted actions instead of always restarting or running full optimization.
+- **Progress card**: while waiting it shows "working N s · ~N s left", the model's interim judgment, the action being executed and each step's result.
+- **Privacy leak check upgraded**: multi-source exit IP with city/ISP; node region vs exit country; VPN transport and system DNS servers; IPv6-specific probe with country comparison; system DNS resolution vs Cloudflare DoH; verdict and attention list at the top.
+- **Theme system rebuilt**: light/dark/system modes plus five accents (cyan / purple / pink / green / amber) all driven by the accentColor theme attribute; picker with color dots and a check mark.
+- **Character cards and community nicknames**: ten AI-girl cards (Dafeiyu, White Dragon, Claude-sama, Hakimi, Qwen lady, Qingyan, Moonshot, Conch girl, Stepfun, Little G); auto-selected from the butler model or picked manually under Appearance & theme → Character card; home subtitle, chat title and top tab follow the nickname, and chibi avatars switch together.
+- **Result bar**: More-page output now sits in a bottom bar with Expand and Close.
+- **UI**: editorial layout with top tabs; chat bubbles have their own fill and border; active tab is bold with an underline; press-scale feedback and entrance animations.
+- **Autopilot**: besides the in-app refresh check, a resident `netproxy-autopilot.sh` daemon (after installing backend components) checks every 30 s and restarts the core when not ready; log at `/data/adb/netproxy-autopilot.log`.
+
+> Promo copy: [docs/PROMO.md](docs/PROMO.md).
 
 ## Features
 
@@ -40,20 +45,21 @@
 - **Delay history**: records node latency; nodes that keep getting slower can be avoided.
 
 ### AI butler (Dafeiyu / whale girl)
-- **Deep integration**: reads live state and can toggle proxy/game mode, switch Speed/Proxy nodes, add/remove games, list nodes, export/import settings, toggle developer mode, self-repair, one-tap optimize, config repair, rollback, check updates, remember preferences and set schedules.
-- **Three permission switches** (model settings): Network (on by default: proxy/game/nodes/games), Rules & lists (off: auto toggles, rules, schedules), Advanced (off: full rules, direct apps, import/export, developer mode, update check).
-- **Model config**: DeepSeek or any OpenAI-compatible endpoint; Key stays on-device; model picker from `/models`.
-- **Chat history**: last 80 messages kept locally; 12 sent as context when chatting; clearable.
-- **Logs & repair**: forward filtered logs to the butler; default self-repair; errors (insufficient balance, bad key, rate limit, unreachable) get friendly hints.
+- **Agent loop**: reads state and a live quick diagnosis, then calls read-only actions (diagnose, logs, delays, node profile, privacy, connections, score, copilot) and decides the next step from results; up to 5 rounds, no repeated action. One reply can chain actions with `|`.
+- **Cause-based treatment**: service not ready → restart/self-repair; paused → clear pause; slow node → switch to faster; bad config → config repair; can't connect / DNS failures → diagnose, privacy, VPN first; "optimal" only when asked.
+- **Actions**: proxy/game toggles, switch Speed/Proxy node, list nodes, restart service, clear pause, self-repair, config repair, optimize, rollback, add/remove games, export/import, auto-detect/auto-node toggles, conditional rules, direct apps, clear schedules/delays, developer mode, check update, remember, schedules, privacy/drill/profile/connections.
+- **Three permission switches** (in model settings): Network (on by default), Rules & lists (off), Advanced (off); overreach is refused with a hint.
+- **Model config**: DeepSeek or any OpenAI-compatible endpoint; key stays on device; model picker from `/models`; English UI asks the model to reply in English.
+- **Progress & history**: waiting bubble shows step, action and ETA; replies and receipts are stored in the current language; last 80 messages kept locally, 12 sent as context.
 
 ### UI & experience
-- **Single Activity + custom PagerLayout**: Home / More / Dafeiyu / Logs with follow-finger drag, snap and inertia; nav highlight, entrance animations, dialog scale/fade.
-- **Themes**: Auto / Light / Dark + four accent colours (cyan / purple / pink / green) under More → Appearance & theme.
-- **Character card**: whale-girl artwork blended into gradient + radial glow (light/dark variants); numbered status grid 01–05; chibi avatar in header, bubbles and bottom nav.
-- **App icon**: custom badge — deep-sea gradient, neon ring with nodes, wave arcs and chibi whale girl.
-- **Edge-to-edge**: safe insets for cutouts and system bars, transparent bars with light/dark icons, wide-screen (≥600dp) content narrowed and centred.
-- **Bilingual**: Chinese / English switch; UI, dialogs, dynamic receipts and the butler follow the language.
-- **More**: theme, node panel, changelog (bundled from `CHANGELOG.md`), permissions, AI memory, kernel version, check updates, asset downloads, about, conditional rules, per-app direct, delay history, game list/settings export & import, rollback/diff, state cache, developer mode (edit configs/rules, `.bak` first).
+- **Top tab navigation**: Home / More / Butler / Logs, swipe between pages; active tab bold with underbar.
+- **Theme**: System / Light / Dark + five accents (cyan / purple / pink / green / amber), all via the accentColor attribute, applied globally.
+- **Character cards**: ten AI-girl cards, auto by butler model or manual; home illustration, chat avatar, chibi avatar and community nickname switch together.
+- **Chat experience**: AI bubbles have their own light/dark fill and border, user bubbles use the accent; progress card shows steps and ETA.
+- **Chinese & English**: UI, buttons, dialogs, dynamic receipts and release notes stay in sync; a build-time i18n audit fails the build when added Chinese text lacks an English entry.
+- **Edge-to-edge**: notch insets, system bar icon contrast, content capped at 600dp on wide screens, gesture inset padding.
+- **More features**: appearance & theme, character card, node panel, changelog, permissions, AI memory, kernel version, check updates, conditional rules, per-app direct, delay history, game list and settings export/import, rollback/diff, state cache, developer mode (edit configs/rules with `.bak` and transaction snapshot first).
 
 ### System integration
 - Home-screen widget (FeiyuNetProxy), Quick Settings tiles (proxy / game mode), notifications (guard down / kernel update / script update).
@@ -152,12 +158,15 @@ build.sh               Gradle-free build script (copies CHANGELOG.md into assets
 - Kernel/script update checks compare GitHub latest release and bundled script version; unavailable network shows unknown and does not raise false alerts.
 - Node panel depends on NetProxy API; shows a message when unavailable.
 - Accent colour only changes the `accentColor` attribute, not image assets.
+- Butler quality depends on the configured model; actions remain gated by the three permission switches.
+- Privacy/DNS checks compare public probes with system resolution; with split routing an exit/node-region mismatch is not necessarily a leak.
+- The resident autopilot script is installed by tapping "Install / update components" once.
 
 ## Artwork credits & licenses
 
 - Character: concept 上善无形; maid whale-girl redesign ZipZipPipe; community assembly TreapGoGo / bloodarea etc. See `assets/WHALE_GIRL_ATTRIBUTION.md` and `assets/WHALE_GIRL_LICENSE.md`.
 - Gallery: `github.com/Iphsiibl/deepseek-whale-girl-gallery` (CC BY-NC-SA 4.0, each artwork belongs to its author); wallpapers `dsh-whale-girl-wallpaper` (MIT).
-- Code: MIT License (see `LICENSE`). Markdown and UI text: freely reusable with attribution.
+- Code: MIT License (see `LICENSE`). Markdown and UI text: freely reusable with attribution. AI-girl character cards and Q avatars come from aigengtu.com (梗鲸), copyright their authors; no commercial use, do not impersonate official.
 
 ## Changelog
 
