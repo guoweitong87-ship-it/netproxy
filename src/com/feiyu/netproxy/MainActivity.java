@@ -293,6 +293,9 @@ public class MainActivity extends Activity {
         checkRootOnStart();
         askPermissionsOnFirstRun();
         maybeCheckKernel();
+        exec.execute(new Runnable() {
+            @Override public void run() { Extras.autoCheckAppUpdate(MainActivity.this); }
+        });
 
         I18n.localize(this);
         morePage = new MorePage(this, moreRoot);

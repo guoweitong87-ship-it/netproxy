@@ -24,7 +24,9 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
 /** 7.0 extras: cache, guard notice, script version, condition rules, delay history,
@@ -304,31 +306,94 @@ final class Extras {
         return r.isEmpty() ? DEFAULT_REPO : r;
     }
 
+    static class ReleaseInfo {
+        String tag = "", name = "", body = "", url = "", publishedAt = "";
+        final List<String> assetNames = new ArrayList<String>();
+        final List<String> assetUrls = new ArrayList<String>();
+        final List<Long> assetSizes = new ArrayList<Long>();
+    }
+
+    static ReleaseInfo fetchLatestRelease(Context c) throws Exception {
+        String repo = updateRepo(c);
+        HttpURLConnection hc = (HttpURLConnection) new URL("https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
+        hc.setConnectTimeout(8000);
+        hc.setReadTimeout(12000);
+        hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
+        hc.setRequestProperty("Accept", "application/vnd.github+json");
+        int code = hc.getResponseCode();
+        InputStream in = code >= 400 ? hc.getErrorStream() : hc.getInputStream();
+        StringBuilder sb = new StringBuilder();
+        if (in != null) {
+            BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            String line;
+            while ((line = r.readLine()) != null) sb.append(line).append('\n');
+            r.close();
+        }
+        hc.disconnect();
+        if (code >= 400) throw new Exception("HTTP " + code);
+        JSONObject j = new JSONObject(sb.toString());
+        ReleaseInfo rel = new ReleaseInfo();
+        rel.tag = j.optString("tag_name", "");
+        rel.name = j.optString("name", "");
+        rel.body = j.optString("body", "");
+        rel.url = j.optString("html_url", "");
+        rel.publishedAt = j.optString("published_at", "");
+        JSONArray assets = j.optJSONArray("assets");
+        if (assets != null) {
+            for (int i = 0; i < assets.length(); i++) {
+                JSONObject a = assets.optJSONObject(i);
+                if (a == null) continue;
+                rel.assetNames.add(a.optString("name", ""));
+                rel.assetUrls.add(a.optString("browser_download_url", ""));
+                rel.assetSizes.add(a.optLong("size", 0));
+            }
+        }
+        return rel;
+    }
+
     static String checkUpdate(Context c) {
         try {
-            String repo = updateRepo(c);
-            HttpURLConnection hc = (HttpURLConnection) new URL("https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
-            hc.setConnectTimeout(8000);
-            hc.setReadTimeout(12000);
-            hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
-            int code = hc.getResponseCode();
-            InputStream in = code >= 400 ? hc.getErrorStream() : hc.getInputStream();
-            StringBuilder sb = new StringBuilder();
-            if (in != null) {
-                BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
-                String line;
-                while ((line = r.readLine()) != null) sb.append(line).append('\n');
-                r.close();
-            }
-            hc.disconnect();
-            if (code >= 400) return "检查失败：HTTP " + code;
-            JSONObject j = new JSONObject(sb.toString());
-            String tag = j.optString("tag_name", "");
-            String url = j.optString("html_url", "");
-            return "最新版本 " + tag + "\n" + url;
+            ReleaseInfo r = fetchLatestRelease(c);
+            return "最新版本 " + r.tag + "\n" + r.url;
         } catch (Exception e) {
             return "检查失败：" + e.getMessage();
         }
+    }
+
+    static String downloadReleaseAsset(Context c, String assetName, String url) {
+        try {
+            if (url == null || url.isEmpty()) return "下载地址为空";
+            android.app.DownloadManager dm = (android.app.DownloadManager)
+                    c.getSystemService(Context.DOWNLOAD_SERVICE);
+            android.app.DownloadManager.Request req = new android.app.DownloadManager.Request(
+                    android.net.Uri.parse(url));
+            req.setTitle("FeiyuNetProxy " + assetName);
+            req.setDescription("APK 更新包");
+            req.setMimeType("application/vnd.android.package-archive");
+            req.setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            req.setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS,
+                    "FeiyuNetProxy/" + assetName);
+            dm.enqueue(req);
+            return "开始下载：" + assetName + " → Download/FeiyuNetProxy/" + assetName;
+        } catch (Exception e) {
+            return "下载失败：" + e.getMessage();
+        }
+    }
+
+    static void autoCheckAppUpdate(Context c) {
+        try {
+            long last = p(c).getLong("appUpdateCheckedAt", 0);
+            if (System.currentTimeMillis() - last < 24L * 3600L * 1000L) return;
+            p(c).edit().putLong("appUpdateCheckedAt", System.currentTimeMillis()).commit();
+            ReleaseInfo r = fetchLatestRelease(c);
+            String ver = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName;
+            if (compareVer(r.tag, ver) > 0) {
+                if (!r.tag.equals(p(c).getString("appUpdateNotifiedTag", ""))) {
+                    p(c).edit().putString("appUpdateNotifiedTag", r.tag).commit();
+                    notifyGuard(c, "发现新版本 " + r.tag, "打开 FeiyuNetProxy：更多功能 → 检查更新，查看更新说明并可下载");
+                }
+            }
+        } catch (Exception ignored) {}
     }
 
     // ---------- 9.1 内核版本更新提醒 ----------

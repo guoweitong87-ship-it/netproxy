@@ -553,6 +553,17 @@ final class I18n {
         EN.put("GitHub Releases：APK 与源码压缩包", "GitHub Releases: APK and source zip");
         EN.put("在浏览器打开 Releases", "Open Releases in browser");
         EN.put("打开失败（没有浏览器？）", "Could not open (no browser?)");
+        EN.put("当前版本 ", "Current version ");
+        EN.put("从 GitHub Releases 检查新版本", "Check GitHub Releases for a newer version");
+        EN.put("检查", "Check");
+        EN.put("正在检查更新…", "Checking for updates…");
+        EN.put("已是最新版本 v", "Already up to date: v");
+        EN.put("发现新版本 ", "New version found: ");
+        EN.put("（当前版本 v", " (current v");
+        EN.put("（无更新说明）", "(No release notes)");
+        EN.put("下载完成后在通知栏或 Download/FeiyuNetProxy 里安装；旧签名用户请选 oldkey 包。", "After download, install from the notification or Download/FeiyuNetProxy. Old-signature users should choose the oldkey APK.");
+        EN.put("打开发布页", "Open release page");
+        EN.put("关闭", "Close");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

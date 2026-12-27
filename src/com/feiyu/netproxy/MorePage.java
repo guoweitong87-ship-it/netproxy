@@ -15,6 +15,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import java.util.Locale;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -655,10 +656,18 @@ final class MorePage {
         box.setOrientation(LinearLayout.VERTICAL);
         int pad = dp(18);
         box.setPadding(pad, dp(6), pad, dp(4));
+        String cur = "";
+        try { cur = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) {}
+        TextView curTv = new TextView(host);
+        curTv.setText(I18n.t(host, "当前版本 ") + "v" + cur);
+        curTv.setTextColor(ThemeManager.color(host, R.color.text));
+        curTv.setTextSize(13);
+        box.addView(curTv);
         TextView hint = new TextView(host);
-        hint.setText(I18n.t(host, "填 GitHub 仓库 owner/repo，从 Releases 取最新版本号"));
+        hint.setText(I18n.t(host, "从 GitHub Releases 检查新版本"));
         hint.setTextColor(ThemeManager.color(host, R.color.muted));
         hint.setTextSize(12);
+        hint.setPadding(0, dp(8), 0, 0);
         box.addView(hint);
         final EditText et = styledInput(Extras.updateRepo(host), "owner/repo");
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -675,15 +684,105 @@ final class MorePage {
         });
         box.addView(link);
         FeiyuDialog.withBody(host, "检查更新", null, box,
-                "保存并检查", new DialogInterface.OnClickListener() {
+                "检查", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) {
-                        final String repo = et.getText().toString().trim();
+                        String repo = et.getText().toString().trim();
                         Extras.p(host).edit().putString("updateRepo", repo).commit();
-                        run("检查更新", new Callable<String>() {
-                            @Override public String call() { return Extras.checkUpdate(host); }
-                        });
+                        d.dismiss();
+                        checkUpdateNow();
                     }
                 }, null, null, "取消");
+    }
+
+    private void checkUpdateNow() {
+        showResult(I18n.t(host, "正在检查更新…"));
+        exec.execute(new Runnable() {
+            @Override public void run() {
+                Extras.ReleaseInfo rel = null;
+                String err = "";
+                String cur = "";
+                try {
+                    cur = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+                    rel = Extras.fetchLatestRelease(host);
+                } catch (Exception e) {
+                    err = e.getMessage();
+                }
+                final Extras.ReleaseInfo frel = rel;
+                final String ferr = err;
+                final String fcur = cur;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        if (frel == null) {
+                            showInfo("检查更新", "检查失败：" + ferr);
+                            return;
+                        }
+                        if (Extras.compareVer(frel.tag, fcur) <= 0) {
+                            showInfo("检查更新", I18n.t(host, "已是最新版本 v") + fcur);
+                            return;
+                        }
+                        showUpdateDialog(fcur, frel);
+                    }
+                });
+            }
+        });
+    }
+
+    private void showUpdateDialog(String cur, final Extras.ReleaseInfo rel) {
+        LinearLayout box = new LinearLayout(host);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = dp(18);
+        box.setPadding(pad, dp(6), pad, dp(4));
+        TextView head = new TextView(host);
+        head.setText(I18n.t(host, "发现新版本 ") + rel.tag + I18n.t(host, "（当前版本 v") + cur + "）");
+        head.setTextColor(ThemeManager.accent(host));
+        head.setTextSize(13);
+        box.addView(head);
+        ScrollView sv = new ScrollView(host);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(230));
+        slp.topMargin = dp(10);
+        TextView notes = new TextView(host);
+        String body = rel.body == null ? "" : rel.body.trim();
+        notes.setText(body.isEmpty() ? I18n.t(host, "（无更新说明）") : body);
+        notes.setTextColor(ThemeManager.color(host, R.color.text));
+        notes.setTextSize(12);
+        notes.setLineSpacing(dp(4), 1.15f);
+        sv.addView(notes);
+        box.addView(sv, slp);
+        for (int i = 0; i < rel.assetNames.size(); i++) {
+            String an = rel.assetNames.get(i);
+            if (an == null || !an.toLowerCase().endsWith(".apk")) continue;
+            final String fname = an;
+            final String furl = rel.assetUrls.get(i);
+            long sz = i < rel.assetSizes.size() ? rel.assetSizes.get(i) : 0;
+            TextView row = new TextView(host);
+            String size = sz > 0 ? String.format(Locale.US, "%.1f MB", sz / 1048576.0) : "";
+            row.setText("⬇ " + an + (size.isEmpty() ? "" : "  (" + size + ")"));
+            row.setTextColor(ThemeManager.accent(host));
+            row.setTextSize(13);
+            row.setPadding(0, dp(12), 0, 0);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    showResult(Extras.downloadReleaseAsset(host, fname, furl));
+                }
+            });
+            box.addView(row);
+        }
+        TextView hint = new TextView(host);
+        hint.setText(I18n.t(host, "下载完成后在通知栏或 Download/FeiyuNetProxy 里安装；旧签名用户请选 oldkey 包。"));
+        hint.setTextColor(ThemeManager.color(host, R.color.muted));
+        hint.setTextSize(11);
+        hint.setPadding(0, dp(12), 0, 0);
+        box.addView(hint);
+        FeiyuDialog.withBody(host, "发现新版本", null, box,
+                "打开发布页", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        d.dismiss();
+                        openReleases();
+                    }
+                }, "关闭", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) { d.dismiss(); }
+                }, null);
     }
 
 }

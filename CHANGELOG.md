@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.5 — 应用内更新体验重做
+- 「检查更新」：先显示当前版本，检查后若发现新版，弹窗展示版本对比、Release 更新说明（可滚动）、各 APK 附件与大小，点附件直接用系统下载管理器下载到 Download/FeiyuNetProxy/，另有「打开发布页」。
+- 自动检查：每 24 小时最多一次静默查询 GitHub Releases，发现新版本发通知（同一版本只提醒一次）。
+- README 增加 Release / License / Stars / Android / 最近提交 徽章。
+
 ## 3.2.4 — 软件内加下载与源码链接
 - 更多功能 → 系统新增「下载与源码」行，点击用浏览器打开 GitHub Releases 最新版本；「检查更新」弹窗里也加了「在浏览器打开 Releases」链接。
 - 更新仓库默认填 guoweitong87-ship-it/netproxy，不必手填也能检查更新。
