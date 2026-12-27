@@ -1,5 +1,8 @@
 # Changelog
 
+## 8.1.1 — 识别缩写模型名（gpt6.3a / cl5.6 / df4.1f1214 等）
+- 角色卡自动切换现在认得更多模型名写法：gpt 开头 → 白龙娘；cl 开头 / claude / sonnet / opus / haiku → 克大小姐；df、ds、deepseek、r1 → 大肥鱼；gem/gemini → 哈基米；qw/qwen/tongyi → 千问大小姐；glm/zhipu → 清言娘；kimi/moonshot → 月之暗面娘；mm/minimax/abab → 海螺少女；step → 阶跃娘；grok/xai → 小G娘。
+
 ## 8.1.0 — 管家模型适配与「……」修复
 - 修复截图里反复只回「……」：模型输出不是 JSON 时以前会被吞掉，现在把正文当回答；JSON 前后带解释、带代码围栏也能解析。
 - 默认模型改为 deepseek-reasoner（新装用户），普通模型 temperature 0.4、max_tokens 2048、超时 90s；推理模型不传 temperature，只回 reasoning_content 时也能接住。

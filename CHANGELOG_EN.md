@@ -7,6 +7,9 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 8.1.1 — Recognize abbreviated model names (gpt6.3a / cl5.6 / df4.1f1214 etc.)
+- Automatic character-card matching now understands more naming styles: gpt* → White Dragon; cl*, claude, sonnet, opus, haiku → Claude-sama; df*, ds*, deepseek, r1 → Dafeiyu; gem*/gemini → Hakimi; qw*/qwen/tongyi → Qwen lady; glm*/zhipu → Qingyan; kimi/moonshot → Moonshot; mm*/minimax/abab → Conch girl; step* → Stepfun; grok/xai → Little G.
+
 ## 8.1.0 — Butler model handling and the "……" fix
 - Fixed repeated "……" replies: non-JSON model output was swallowed before; plain text is now used as the reply, and JSON wrapped in fences or surrounded by prose is still parsed.
 - Default model is now deepseek-reasoner for fresh installs; normal models use temperature 0.4, max_tokens 2048, 90 s timeout; reasoning models get no temperature and reasoning_content is accepted when content is empty.

@@ -40,17 +40,22 @@ final class Characters {
 
     /** 从模型名猜对应角色；认不出就回鲸鱼娘。 */
     static String modelKey(String model) {
-        String m = model == null ? "" : model.toLowerCase(Locale.US);
-        if (m.contains("deepseek")) return "deepseek";
-        if (m.contains("claude") || m.contains("anthropic")) return "claude";
-        if (m.contains("gemini") || m.contains("google")) return "gemini";
-        if (m.contains("qwen") || m.contains("tongyi") || m.contains("qwq") || m.contains("dashscope")) return "qwen";
-        if (m.contains("glm") || m.contains("chatglm") || m.contains("zhipu")) return "glm";
-        if (m.contains("kimi") || m.contains("moonshot")) return "kimi";
-        if (m.contains("minimax") || m.contains("abab")) return "minimax";
-        if (m.contains("step")) return "stepfun";
+        String m = model == null ? "" : model.trim().toLowerCase(Locale.US);
+        if (m.isEmpty()) return "whale";
+        if (m.contains("deepseek") || m.contains("deep-seek") || m.contains("ds-") || m.contains("ds_")
+                || m.startsWith("ds") || m.startsWith("df") || m.contains("r1")) return "deepseek";
+        if (m.contains("claude") || m.contains("anthropic") || m.contains("sonnet") || m.contains("opus")
+                || m.contains("haiku") || m.startsWith("cl") || m.startsWith("cld")) return "claude";
         if (m.contains("grok") || m.contains("xai")) return "grok";
-        if (m.contains("gpt") || m.contains("openai") || m.contains("o1") || m.contains("o3") || m.contains("chatgpt")) return "gpt";
+        if (m.contains("gemini") || m.contains("google") || m.startsWith("gem") || m.startsWith("gmn")) return "gemini";
+        if (m.contains("qwen") || m.contains("tongyi") || m.contains("qwq") || m.contains("dashscope")
+                || m.startsWith("qw") || m.startsWith("ty")) return "qwen";
+        if (m.contains("glm") || m.contains("chatglm") || m.contains("zhipu") || m.startsWith("zp")) return "glm";
+        if (m.contains("kimi") || m.contains("moonshot") || m.startsWith("km") || m.startsWith("ms-")) return "kimi";
+        if (m.contains("minimax") || m.contains("abab") || m.contains("mm-") || m.startsWith("mm")) return "minimax";
+        if (m.contains("step") || m.contains("jieyue")) return "stepfun";
+        if (m.contains("gpt") || m.contains("openai") || m.contains("chatgpt") || m.startsWith("o1")
+                || m.startsWith("o3") || m.startsWith("o4") || m.startsWith("o5")) return "gpt";
         return "whale";
     }
 
