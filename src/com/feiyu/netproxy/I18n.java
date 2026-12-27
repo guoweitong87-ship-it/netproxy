@@ -157,7 +157,29 @@ final class I18n {
         {"已删除", "Removed"},
         {"后台脚本 v", "Script v"},
         {"记录于 ", "Recorded at "},
-        {" 个包名", " packages"}
+        {" 个包名", " packages"},
+        {"日本", "JP"},
+        {"在跑", "running"},
+        {"韩国", "KR"},
+        {"套餐", "plan"},
+        {"东京", "Tokyo"},
+        {"未在跑", "not running"},
+        {"其他", "Other"},
+        {"香港", "Hong Kong"},
+        {"缺失", "missing"},
+        {"读不到", "unavailable"},
+        {"台湾", "Taiwan"},
+        {"新加坡", "Singapore"},
+        {"流量", "traffic"},
+        {"到期", "expired"},
+        {"美国", "US"},
+        {"官网", "official"},
+        {"剩余", "remaining"},
+        {" 个；", " present; "},
+        {" 个\\n", " present\\n"},
+        {" 个；伪节点 ", " present; fake nodes "},
+        {"   手动重启也失败：", "   Manual restart also failed: "},
+        {"   已手动重启，请刷新状态确认", "   Manually restarted; refresh to confirm"},
     };
 
     static {
@@ -864,6 +886,62 @@ final class I18n {
         EN.put("已导入 ", "Imported ");
         EN.put("已导出到 ", "Exported to ");
         EN.put("还开着", "still on");
+        EN.put("点「采纳建议」会把 Speed 切到上面推荐节点。", "Adopting the suggestion switches Speed to the recommended node.");
+        EN.put("支持键：", "Supported keys:");
+        EN.put("wifi / cell：网络类型动作", "wifi / cell: network-type action");
+        EN.put("night_start / night_end / night：夜间时段", "night_start / night_end / night: night window");
+        EN.put("lowbatt / lowbatt_action：电量阈值", "lowbatt / lowbatt_action: battery threshold");
+        EN.put("wifi_ssid / wifi_ssid_action：连上某 WiFi", "wifi_ssid / wifi_ssid_action: on a specific Wi-Fi");
+        EN.put("app / app_action：打开某应用", "app / app_action: on a specific app");
+        EN.put("dnsfail / dnsfail_action：DNS 失败次数达到阈值", "dnsfail / dnsfail_action: DNS failure count reaches threshold");
+        EN.put("dryrun=1：只记日志不动手", "dryrun=1: log only, do not act");
+        EN.put("导出：把规则、定时、AI 记忆、游戏列表打成带校验的短码，发给朋友即可导入。", "Export: pack rules, schedules, AI memory and game list into a checksummed code to share.");
+        EN.put("导入：粘贴对方发来的 FY1. 开头的码。", "Import: paste a code starting with FY1.");
+        EN.put("发现：", "Findings: ");
+        EN.put("建议一步：", "Next step: ");
+        EN.put("放大", "Expand");
+        EN.put("执行结果", "Result");
+        EN.put("（", "(");
+        EN.put("想说什么…", "Say something…");
+        EN.put("搜索日志…", "Search logs…");
+        EN.put("点「采纳建议」会把 Speed 切到上面推荐节点。", "Adopting the suggestion switches Speed to the recommended node.");
+        EN.put("在电脑浏览器打开这个地址就能看状态、开关代理；token 每次启动都会变。", "Open this address in a PC browser to view status and toggle the proxy; the token changes on every start.");
+        EN.put("日本", "JP");
+        EN.put("在跑", "running");
+        EN.put("韩国", "KR");
+        EN.put("套餐", "plan");
+        EN.put("东京", "Tokyo");
+        EN.put("未在跑", "not running");
+        EN.put("其他", "Other");
+        EN.put("香港", "Hong Kong");
+        EN.put("缺失", "missing");
+        EN.put("读不到", "unavailable");
+        EN.put("台湾", "Taiwan");
+        EN.put("新加坡", "Singapore");
+        EN.put("流量", "traffic");
+        EN.put("到期", "expired");
+        EN.put("美国", "US");
+        EN.put("官网", "official");
+        EN.put("剩余", "remaining");
+        EN.put(" 个；", " present; ");
+        EN.put(" 个\\n", " present\\n");
+        EN.put(" 个；伪节点 ", " present; fake nodes ");
+        EN.put("   手动重启也失败：", "   Manual restart also failed: ");
+        EN.put("   已手动重启，请刷新状态确认", "   Manually restarted; refresh to confirm");
+        EN.put("代理控制", "Proxy control");
+        EN.put("脚本 v", "Script v");
+        EN.put(" 旧: ", " old: ");
+        EN.put(" 新: ", " new: ");
+        EN.put("出口 / Auto / Speed", "Exit / Auto / Speed");
+        EN.put(" · 游戏模式 ", " · Game mode ");
+        EN.put("失败 ", "Failed ");
+        EN.put("暂停 / 游戏模式", "Paused / Game mode");
+        EN.put("服务", "Service");
+        EN.put("暂停 ", "Paused ");
+        EN.put("就绪", "Ready");
+        EN.put("鲸鱼代理 · 局域网控制台", "FeiyuNetProxy · LAN console");
+        EN.put(" 个", " items");
+        EN.put(" 覆盖当前配置并重启 NetProxy，继续吗？", " Overwrite the current config and restart NetProxy. Continue?");
         EN.put("革新实验", "New features");
         EN.put("网络副驾", "Network copilot");
         EN.put("看样本提建议，确认后才换节点", "Suggests from samples; switches only after you confirm");
@@ -1131,6 +1209,11 @@ final class I18n {
         if (s.startsWith("确认添加（") && s.endsWith("）")) return "Add selected (" + s.substring(5, s.length() - 1) + ")";
         if (s.startsWith("已用 .bak 还原：")) return "Restored from .bak: " + s.substring(11);
         if (s.startsWith("失败：")) return "Failed: " + s.substring(3);
+        if (s.startsWith("发现：")) return "Findings: " + tr(c, s.substring(3));
+        if (s.startsWith("建议一步：")) return "Next step: " + tr(c, s.substring(5));
+        if (s.startsWith("支持键：")) return "Supported keys:" + s.substring(4);
+        if (s.startsWith("导出：")) return "Export: pack rules, schedules, AI memory and game list into a checksummed code to share.";
+        if (s.startsWith("导入：粘贴")) return "Import: paste a code starting with FY1.";
         // 最后一步：按短语翻译报告类动态输出里剩下的中文
         if (s.matches(".*[\u4e00-\u9fff].*")) s = phrases(s);
         return s;
@@ -1145,7 +1228,9 @@ final class I18n {
             if (out.contains(k)) out = out.replace(k, PHRASES[i][1]);
         }
         // 剩下的单字/短词
-        out = out.replace("在跑", "running").replace("未在跑", "not running")
+        out = out.replace("=否", "=no").replace("=是", "=yes").replace("=开", "=on").replace("=关", "=off")
+                .replace("（", " (").replace("）", ")").replace(" 条", " entries")
+                .replace("在跑", "running").replace("未在跑", "not running")
                 .replace("配置：在", "Config: yes").replace("：在", ": yes")
                 .replace("项", " items")
                 .replace("缺失", "missing").replace("到期", "expired").replace("流量", "traffic")

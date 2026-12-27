@@ -205,20 +205,56 @@
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
-    <TextView
-        android:id="@+id/txtMoreResult"
+    <LinearLayout
+        android:id="@+id/resultBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="14dp"
         android:layout_marginRight="14dp"
         android:layout_marginTop="8dp"
         android:layout_marginBottom="10dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
         android:background="@drawable/bg_row"
-        android:padding="13dp"
-        android:textColor="@color/text"
-        android:textSize="12sp"
-        android:lineSpacingExtra="2dp"
-        android:maxLines="7"
-        android:ellipsize="end"
-        android:visibility="gone" />
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/txtMoreResult"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/text"
+            android:textSize="12sp"
+            android:lineSpacingExtra="2dp"
+            android:maxLines="6"
+            android:ellipsize="end"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/btnResultExpand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:padding="6dp"
+            android:text="放大"
+            android:textColor="?attr/accentColor"
+            android:textSize="12sp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/btnResultClose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="2dp"
+            android:padding="6dp"
+            android:text="×"
+            android:textColor="@color/muted"
+            android:textSize="16sp"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+
 </LinearLayout>

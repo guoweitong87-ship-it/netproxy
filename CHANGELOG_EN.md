@@ -2,6 +2,11 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 6.8.0 — Expandable and closable result bar, more English
+- More-page bottom result bar: tap the text or Expand to open a scrollable full-text dialog with a close button; the × on the right hides the bar.
+- More English: input hints (search logs, chat input, command example), copilot hint line, event automation key list, share-code export/import text, diagnosis findings/next step, paused/game values, full-width brackets and the "条" counter.
+- Build gate: build.sh runs tools/i18n_audit.py --strict first; any new Chinese UI string without an English entry fails the build.
+
 ## 6.7.0 — English coverage (new features, dynamic output, release notes)
 - English added for new-feature UI, dialogs and buttons: new experiments, snapshots, fire drill, privacy check, VPN conflict, WebDAV, share code, LAN console and more.
 - Phrase-level English for dynamic Ops / Brain / NetProxyCore / Extras output: drill reports, live injection, score weekly report, copilot advice, node profile, connections board, clipboard/install/repair messages.

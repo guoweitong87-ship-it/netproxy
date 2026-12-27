@@ -27,6 +27,7 @@ else
   exit 1
 fi
 
+python3 tools/i18n_audit.py --strict >/tmp/i18n_audit.log || { cat /tmp/i18n_audit.log; echo "i18n audit failed: 请给新增文案补英文"; exit 1; }
 VERSION=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml | head -1)
 rm -rf build
 mkdir -p build/classes build/dex build/gen build/apk

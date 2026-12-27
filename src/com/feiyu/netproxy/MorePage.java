@@ -46,11 +46,25 @@ final class MorePage {
 
     private final ExecutorService exec = Executors.newSingleThreadExecutor();
     private TextView result;
+    private View resultBar;
     private TextView cacheHint, versionHint, updateHint, exportHint, txtDevMode;
     private View rowEditNet, rowEditSing, rowDevRules, rowDevSchedules, rowDevDelays;
 
     private void init() {
         result = (TextView) findViewById(R.id.txtMoreResult);
+        resultBar = findViewById(R.id.resultBar);
+        View.OnClickListener expand = new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (result.getText() != null && result.getText().length() > 0) {
+                    FeiyuDialog.info(host, "执行结果", result.getText().toString());
+                }
+            }
+        };
+        result.setOnClickListener(expand);
+        findViewById(R.id.btnResultExpand).setOnClickListener(expand);
+        findViewById(R.id.btnResultClose).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { resultBar.setVisibility(View.GONE); }
+        });
         cacheHint = (TextView) findViewById(R.id.txtCacheHint);
         versionHint = (TextView) findViewById(R.id.txtVersionHint);
         updateHint = (TextView) findViewById(R.id.txtUpdateHint);
@@ -374,7 +388,7 @@ final class MorePage {
 
     private void okRestore(final String id) {
         if (id == null || id.isEmpty()) { showResult(I18n.t(host, "先填快照 ID")); return; }
-        confirm("还原配置快照", "会用快照 " + id + " 覆盖当前配置并重启 NetProxy，继续吗？", new Runnable() {
+        confirm("还原配置快照", "会用快照 " + id + "覆盖当前配置并重启 NetProxy，继续吗？", new Runnable() {
             @Override public void run() {
                 MorePage.this.run("还原快照", new Callable<String>() {
                     @Override public String call() { return Ops.txRestore(id); }
@@ -860,10 +874,11 @@ final class MorePage {
     }
 
     private void showResult(String text) {
+        resultBar.setVisibility(View.VISIBLE);
         result.setVisibility(View.VISIBLE);
         result.setText(text);
         I18n.localize(host);
-        Anim.resultIn(result);
+        Anim.resultIn(resultBar);
     }
 
     private void run(final String label, final Callable<String> task) {
