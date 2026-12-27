@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.3.0 — Q 版管家头像
+- 10 位 AI 娘各裁一张圆形 Q 版头像（从对应角色卡头部裁出、圆形蒙版），放入 drawable-nodpi/avatar_char_*.png。
+- 聊天页头部头像、AI 气泡头像改为跟角色卡同一个选择逻辑：默认跟随管家模型，手动选了哪张角色卡就用对应头像，鲸鱼娘用原头像。
+
 ## 7.2.0 — 角色卡图包上线：按模型切换 + 手动切换
 - 装进用户提供的 10 张 AI 娘角色卡（Claude / DeepSeek / Gemini / GLM / GPT / Grok / Kimi / MiniMax / Qwen / StepFun），全部放大到 1280 宽并锐化后打包。
 - 角色卡默认跟随管家模型自动切换（模型名含 deepseek / gpt / claude / gemini / qwen / glm / kimi / minimax / step / grok 时匹配对应卡，认不出用鲸鱼娘）。

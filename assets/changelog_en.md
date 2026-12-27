@@ -7,6 +7,10 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 7.3.0 — Chibi butler avatars
+- A round chibi avatar for each of the ten AI girls (cropped from the matching character card head, circular mask), stored as drawable-nodpi/avatar_char_*.png.
+- Chat header avatar and AI bubble avatar follow the same character-card choice: auto by butler model, or the manually picked card; the whale girl keeps the original avatar.
+
 ## 7.2.0 — Character card pack: auto by model + manual switch
 - Added the ten AI-girl character cards (Claude / DeepSeek / Gemini / GLM / GPT / Grok / Kimi / MiniMax / Qwen / StepFun), upscaled to 1280 px wide and sharpened.
 - Cards follow the butler model automatically by default (deepseek / gpt / claude / gemini / qwen / glm / kimi / minimax / step / grok; unknown falls back to the whale girl).

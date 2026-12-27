@@ -85,6 +85,7 @@ final class ChatPage {
         input = (EditText) findViewById(R.id.chatInput);
         send = (Button) findViewById(R.id.chatSend);
         modelLabel = (TextView) findViewById(R.id.chatModel);
+        refreshCharacter();
         findViewById(R.id.chatSettings).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showSettings(); }
         });
@@ -143,7 +144,7 @@ final class ChatPage {
     void refreshCharacter() {
         try {
             android.widget.ImageView av = (android.widget.ImageView) findViewById(R.id.chatAvatar);
-            if (av != null) av.setImageResource(Characters.resolve(host));
+            if (av != null) av.setImageResource(Characters.resolveAvatar(host));
         } catch (Exception ignored) {}
     }
 
@@ -189,7 +190,7 @@ final class ChatPage {
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(android.view.Gravity.BOTTOM);
             android.widget.ImageView av = new android.widget.ImageView(host);
-            av.setImageResource(Characters.resolve(host));
+            av.setImageResource(Characters.resolveAvatar(host));
             LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(dp(34), dp(34));
             alp.rightMargin = dp(6);
             row.addView(av, alp);

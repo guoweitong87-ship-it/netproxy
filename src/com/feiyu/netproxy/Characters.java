@@ -65,4 +65,25 @@ final class Characters {
         if (!"auto".equals(k)) return k;
         return modelKey(new AiManager(c).getModel());
     }
+
+    /** Q 版管家头像（圆形），按同一个角色 key 取。 */
+    static int avatarFor(String k) {
+        if ("deepseek".equals(k)) return R.drawable.avatar_char_deepseek;
+        if ("gpt".equals(k)) return R.drawable.avatar_char_gpt;
+        if ("claude".equals(k)) return R.drawable.avatar_char_claude;
+        if ("gemini".equals(k)) return R.drawable.avatar_char_gemini;
+        if ("qwen".equals(k)) return R.drawable.avatar_char_qwen;
+        if ("glm".equals(k)) return R.drawable.avatar_char_glm;
+        if ("kimi".equals(k)) return R.drawable.avatar_char_kimi;
+        if ("minimax".equals(k)) return R.drawable.avatar_char_minimax;
+        if ("stepfun".equals(k)) return R.drawable.avatar_char_stepfun;
+        if ("grok".equals(k)) return R.drawable.avatar_char_grok;
+        return R.drawable.avatar_dafeiyu;
+    }
+
+    static int resolveAvatar(Context c) {
+        String k = key(c);
+        if (!"auto".equals(k)) return avatarFor(k);
+        return avatarFor(modelKey(new AiManager(c).getModel()));
+    }
 }
