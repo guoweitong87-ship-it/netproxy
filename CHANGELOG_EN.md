@@ -7,6 +7,9 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 7.5.1 — Removed duplicate night character image
+- The night character image is identical to the day one; removed the duplicate drawable-night copy, shrinking the APK by ~0.9 MB without recompressing or lowering image quality.
+
 ## 7.5.0 — Q-version avatars from the site's own Q art
 - Cropped round Q avatars for seven characters (Claude, Gemini, GLM, GPT, Grok, Kimi, Qwen) from the Q-version turnaround sheets on aigengtu.com; DeepSeek from the Halloween Q group illustration. MiniMax and StepFun have no Q art on the site, so their card-cropped avatars stay.
 - Avatar switching still follows the character-card setting (auto by model / manual).
