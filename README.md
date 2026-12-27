@@ -7,7 +7,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/guoweitong87-ship-it/netproxy?color=00b4d8)](https://github.com/guoweitong87-ship-it/netproxy/commits/main)
 
 
-**当前版本：4.1.1（versionCode 411）** · Android 6.0+ · 已 Root 设备 · 控制台 + 自动化 + AI 管家
+**当前版本：4.2.0（versionCode 420）** · Android 6.0+ · 已 Root 设备 · 控制台 + 自动化 + AI 管家
 
 [下载最新 APK 与源码包（Releases）](https://github.com/guoweitong87-ship-it/netproxy/releases/latest)
 
@@ -66,7 +66,7 @@
 
 | 项目 | 要求 |
 | --- | --- |
-| Android | 6.0+（minSdk 23，targetSdk 30）；设计覆盖 Android 6–15 |
+| Android | 6.0+（minSdk 23，targetSdk 35）；运行覆盖 Android 6–16 |
 | Root | Magisk / KernelSU / SukiSU / APatch 等任选；探测 `/data/adb/ksu/bin/su` 等路径 |
 | NetProxy | 已安装并运行；App 用 root 读 `/data/adb/netproxy/config/netproxy.json` 的 `api.secret` 和端口 |
 | AI 管家（可选） | 一个 OpenAI 兼容接口 + API Key |

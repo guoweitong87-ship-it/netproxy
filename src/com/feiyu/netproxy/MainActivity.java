@@ -94,6 +94,15 @@ public class MainActivity extends Activity {
         try {
             boolean night = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
                     == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+            if (Build.VERSION.SDK_INT >= 30) {
+                android.view.WindowInsetsController ctrl = getWindow().getInsetsController();
+                if (ctrl != null) {
+                    int mask = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                            | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                    ctrl.setSystemBarsAppearance(night ? 0 : mask, mask);
+                }
+                return;
+            }
             android.view.View decor = getWindow().getDecorView();
             int flags = decor.getSystemUiVisibility();
             if (Build.VERSION.SDK_INT >= 23) {
@@ -106,6 +115,49 @@ public class MainActivity extends Activity {
             }
             decor.setSystemUiVisibility(flags);
         } catch (Exception ignored) {}
+    }
+
+    private void setupEdgeToEdge() {
+        try {
+            if (Build.VERSION.SDK_INT >= 30) {
+                getWindow().setDecorFitsSystemWindows(false);
+            } else {
+                android.view.View decor = getWindow().getDecorView();
+                decor.setSystemUiVisibility(decor.getSystemUiVisibility()
+                        | android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        | android.view.View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                        | android.view.View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+            }
+            try {
+                getWindow().setStatusBarColor(0);
+                getWindow().setNavigationBarColor(0);
+            } catch (Exception ignored) {}
+            if (Build.VERSION.SDK_INT >= 29) {
+                try { getWindow().setNavigationBarContrastEnforced(false); } catch (Exception ignored) {}
+            }
+        } catch (Exception ignored) {}
+        final android.view.View root = findViewById(R.id.pagerRoot);
+        if (root == null) return;
+        root.setOnApplyWindowInsetsListener(new android.view.View.OnApplyWindowInsetsListener() {
+            @Override public android.view.WindowInsets onApplyWindowInsets(
+                    android.view.View v, android.view.WindowInsets in) {
+                int l, t, r, b;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    android.graphics.Insets ins = in.getInsets(
+                            android.view.WindowInsets.Type.systemBars()
+                                    | android.view.WindowInsets.Type.displayCutout());
+                    l = ins.left; t = ins.top; r = ins.right; b = ins.bottom;
+                } else {
+                    l = in.getSystemWindowInsetLeft();
+                    t = in.getSystemWindowInsetTop();
+                    r = in.getSystemWindowInsetRight();
+                    b = in.getSystemWindowInsetBottom();
+                }
+                v.setPadding(l, t, r, b);
+                return in;
+            }
+        });
+        root.requestApplyInsets();
     }
 
     @Override protected void attachBaseContext(android.content.Context base) {
@@ -126,6 +178,7 @@ public class MainActivity extends Activity {
         packDir = new File(getFilesDir(), "pack");
         core = new NetProxyCore();
         setContentView(R.layout.activity_pager);
+        setupEdgeToEdge();
         pager = (PagerLayout) findViewById(R.id.pager);
         android.view.LayoutInflater inflater = android.view.LayoutInflater.from(this);
         android.view.View mainRoot = inflater.inflate(R.layout.activity_main, pager, false);

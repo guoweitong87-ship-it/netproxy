@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.2.0 — 适配 Android 6 到最新版本
+- targetSdk 30 → 35（Android 15），运行覆盖 Android 6–16；MainActivity 补 android:exported，满足 Android 12+ 安装要求。
+- 全面屏改为统一 Insets：API 30+ 用 Window.setDecorFitsSystemWindows(false) + WindowInsetsController，API 23–29 用 layout flags；顶/底/刘海安全区由根布局按系统栏与刘海 insets 统一留白，不再依赖 fitsSystemWindows。
+- 状态栏/导航栏透明且图标深浅随日夜模式，Android 15 强制沉浸式下不再顶到状态栏文字；导航栏对比遮罩关闭。
+- 网格单元/图块/小组件/磁贴与 Android 15/16 权限与广播规则复核。
+
 ## 4.1.1 — 修内核版本显示尾巴与检查 403
 - 当前内核版本显示清理末尾多余的 true/false（读缓存时也清理），旧版本留下的「sing-box 1.15.0-beta.6-reF1nd true」不再显示。
 - 内核版本检查同样加 ETag 缓存 + 403/429/5xx 时退回 releases.atom 与上次缓存，不再直接报 HTTP 403。
