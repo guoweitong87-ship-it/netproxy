@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.2.0 — 角色卡图包上线：按模型切换 + 手动切换
+- 装进用户提供的 10 张 AI 娘角色卡（Claude / DeepSeek / Gemini / GLM / GPT / Grok / Kimi / MiniMax / Qwen / StepFun），全部放大到 1280 宽并锐化后打包。
+- 角色卡默认跟随管家模型自动切换（模型名含 deepseek / gpt / claude / gemini / qwen / glm / kimi / minimax / step / grok 时匹配对应卡，认不出用鲸鱼娘）。
+- 外观与主题里新增「角色卡」：跟随模型 / 鲸鱼娘 / 10 个 AI 娘，手动点选立即生效；首页立绘与聊天头像同步切换。
+
 ## 7.1.0 — 橙色主题修复与角色图白底清理
 - 修复选「橙」仍显示青的问题：ThemeManager.apply 漏了 amber 分支，现已接上 ThemeAccent_Amber。
 - 角色立绘重抠白底：连通区域去底后，再清掉发丝间、手臂内侧残留的纯白空隙（围裙区域保留），日/夜两套图都换新。

@@ -140,6 +140,13 @@ final class ChatPage {
         }
     }
 
+    void refreshCharacter() {
+        try {
+            android.widget.ImageView av = (android.widget.ImageView) findViewById(R.id.chatAvatar);
+            if (av != null) av.setImageResource(Characters.resolve(host));
+        } catch (Exception ignored) {}
+    }
+
     private int col(int id) {
         return getResources().getColor(id, getTheme());
     }
@@ -182,7 +189,7 @@ final class ChatPage {
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(android.view.Gravity.BOTTOM);
             android.widget.ImageView av = new android.widget.ImageView(host);
-            av.setImageResource(R.drawable.avatar_dafeiyu);
+            av.setImageResource(Characters.resolve(host));
             LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(dp(34), dp(34));
             alp.rightMargin = dp(6);
             row.addView(av, alp);
@@ -723,6 +730,8 @@ final class ChatPage {
         FeiyuDialog.withBody(host, "模型设置", null, sv, "保存", new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface dialog, int which) {
                 ai.save(base.getText().toString(), model.getText().toString(), key.getText().toString());
+                refreshCharacter();
+                host.refreshCharacter();
                 Prefs.setAiLogs(host, logs.isChecked());
                 Prefs.setAiSelfRepair(host, repair.isChecked());
                 Prefs.setAiNetwork(host, netSwitch.isChecked());

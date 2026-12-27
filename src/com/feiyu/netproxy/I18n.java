@@ -942,6 +942,8 @@ final class I18n {
         EN.put("鲸鱼代理 · 局域网控制台", "FeiyuNetProxy · LAN console");
         EN.put(" 个", " items");
         EN.put(" 覆盖当前配置并重启 NetProxy，继续吗？", " Overwrite the current config and restart NetProxy. Continue?");
+        EN.put("角色卡", "Character card");
+        EN.put("跟随模型", "Follow model");
         EN.put("革新实验", "New features");
         EN.put("网络副驾", "Network copilot");
         EN.put("看样本提建议，确认后才换节点", "Suggests from samples; switches only after you confirm");

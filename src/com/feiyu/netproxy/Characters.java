@@ -1,0 +1,68 @@
+package com.feiyu.netproxy;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import java.util.Locale;
+
+/** 角色卡：按管家模型自动选，也可手动指定。 */
+final class Characters {
+    private Characters() {}
+
+    static final String[] KEYS = {"auto", "whale", "deepseek", "gpt", "claude", "gemini", "qwen", "glm", "kimi", "minimax", "stepfun", "grok"};
+    static final String[] NAMES = {"跟随模型", "鲸鱼娘", "DeepSeek", "GPT", "Claude", "Gemini", "Qwen", "GLM", "Kimi", "MiniMax", "StepFun", "Grok"};
+
+    private static SharedPreferences p(Context c) {
+        return c.getSharedPreferences("theme", Context.MODE_PRIVATE);
+    }
+
+    static String key(Context c) {
+        return p(c).getString("character", "auto");
+    }
+
+    static void setKey(Context c, String k) {
+        p(c).edit().putString("character", k).commit();
+    }
+
+    static int resFor(String k) {
+        if ("deepseek".equals(k)) return R.drawable.char_deepseek;
+        if ("gpt".equals(k)) return R.drawable.char_gpt;
+        if ("claude".equals(k)) return R.drawable.char_claude;
+        if ("gemini".equals(k)) return R.drawable.char_gemini;
+        if ("qwen".equals(k)) return R.drawable.char_qwen;
+        if ("glm".equals(k)) return R.drawable.char_glm;
+        if ("kimi".equals(k)) return R.drawable.char_kimi;
+        if ("minimax".equals(k)) return R.drawable.char_minimax;
+        if ("stepfun".equals(k)) return R.drawable.char_stepfun;
+        if ("grok".equals(k)) return R.drawable.char_grok;
+        return R.drawable.whale_girl;
+    }
+
+    /** 从模型名猜对应角色；认不出就回鲸鱼娘。 */
+    static String modelKey(String model) {
+        String m = model == null ? "" : model.toLowerCase(Locale.US);
+        if (m.contains("deepseek")) return "deepseek";
+        if (m.contains("claude") || m.contains("anthropic")) return "claude";
+        if (m.contains("gemini") || m.contains("google")) return "gemini";
+        if (m.contains("qwen") || m.contains("tongyi") || m.contains("qwq") || m.contains("dashscope")) return "qwen";
+        if (m.contains("glm") || m.contains("chatglm") || m.contains("zhipu")) return "glm";
+        if (m.contains("kimi") || m.contains("moonshot")) return "kimi";
+        if (m.contains("minimax") || m.contains("abab")) return "minimax";
+        if (m.contains("step")) return "stepfun";
+        if (m.contains("grok") || m.contains("xai")) return "grok";
+        if (m.contains("gpt") || m.contains("openai") || m.contains("o1") || m.contains("o3") || m.contains("chatgpt")) return "gpt";
+        return "whale";
+    }
+
+    static int resolve(Context c) {
+        String k = key(c);
+        if (!"auto".equals(k)) return resFor(k);
+        return resFor(modelKey(new AiManager(c).getModel()));
+    }
+
+    static String currentKey(Context c) {
+        String k = key(c);
+        if (!"auto".equals(k)) return k;
+        return modelKey(new AiManager(c).getModel());
+    }
+}

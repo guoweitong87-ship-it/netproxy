@@ -688,7 +688,35 @@ final class MorePage {
             });
             box.addView(rowBox);
         }
+        TextView charLabel = new TextView(host);
+        charLabel.setText(I18n.t(host, "角色卡"));
+        charLabel.setTextSize(12);
+        charLabel.setTextColor(ThemeManager.color(host, R.color.muted));
+        charLabel.setPadding(0, dp(14), 0, 0);
+        box.addView(charLabel);
+        String curChar = Characters.key(host);
+        String autoKey = Characters.modelKey(new AiManager(host).getModel());
+        for (int i = 0; i < Characters.KEYS.length; i++) {
+            final String key = Characters.KEYS[i];
+            boolean sel = key.equals(curChar);
+            String label = I18n.t(host, Characters.NAMES[i]);
+            if ("auto".equals(key)) label = label + "（" + I18n.t(host, Characters.NAMES[indexOfKey(autoKey)]) + "）";
+            TextView row = themeRow((sel ? "● " : "○ ") + label, sel);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Characters.setKey(host, key);
+                    host.recreate();
+                }
+            });
+            box.addView(row);
+        }
         FeiyuDialog.infoWithBody(host, "外观与主题", box);
+    }
+
+
+    private int indexOfKey(String key) {
+        for (int i = 0; i < Characters.KEYS.length; i++) if (Characters.KEYS[i].equals(key)) return i;
+        return 1;
     }
 
     private TextView themeRow(String text, boolean selected) {

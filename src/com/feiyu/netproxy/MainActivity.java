@@ -206,6 +206,7 @@ public class MainActivity extends Activity {
         txtMood = findViewById(R.id.txtMood);
         txtCredit = findViewById(R.id.txtCredit);
         whaleGirl = findViewById(R.id.whaleGirl);
+        whaleGirl.setImageResource(Characters.resolve(this));
         switchGame = findViewById(R.id.switchGame);
         switchAutoDetect = findViewById(R.id.switchAutoDetect);
         switchAutoNode = findViewById(R.id.switchAutoNode);
@@ -466,6 +467,7 @@ public class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         if (logPage != null) logPage.pageResume();
+        refreshCharacter();
         refreshHandler.removeCallbacks(refreshTick);
         Anim.pressAll(getWindow().getDecorView());
         Anim.pressRows(getWindow().getDecorView());
@@ -921,6 +923,14 @@ public class MainActivity extends Activity {
                 try { execRoot("sh /data/adb/netproxy-autopilot.sh " + (on ? "on" : "off")); } catch (Exception ignored) {}
             }
         });
+    }
+
+    void refreshCharacter() {
+        try {
+            int res = Characters.resolve(this);
+            if (whaleGirl != null) whaleGirl.setImageResource(res);
+            if (chatPage != null) chatPage.refreshCharacter();
+        } catch (Exception ignored) {}
     }
 
     private void confirm(String title, String message, final Runnable onOk) {

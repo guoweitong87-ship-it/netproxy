@@ -7,6 +7,11 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 7.2.0 — Character card pack: auto by model + manual switch
+- Added the ten AI-girl character cards (Claude / DeepSeek / Gemini / GLM / GPT / Grok / Kimi / MiniMax / Qwen / StepFun), upscaled to 1280 px wide and sharpened.
+- Cards follow the butler model automatically by default (deepseek / gpt / claude / gemini / qwen / glm / kimi / minimax / step / grok; unknown falls back to the whale girl).
+- New "Character card" section in Appearance & theme: follow model / whale girl / ten cards, manual pick applies immediately; home illustration and chat avatar follow.
+
 ## 7.1.0 — Amber theme fix and character background cleanup
 - Fixed picking "amber" still showing cyan: ThemeManager.apply was missing the amber branch; now wired to ThemeAccent_Amber.
 - Re-cut the character art background: after clearing the connected background, white pockets between hair strands and inside the arm are removed too (apron kept); both day and night images updated.
