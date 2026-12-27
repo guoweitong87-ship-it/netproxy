@@ -313,25 +313,7 @@ final class Extras {
         final List<Long> assetSizes = new ArrayList<Long>();
     }
 
-    static ReleaseInfo fetchLatestRelease(Context c) throws Exception {
-        String repo = updateRepo(c);
-        HttpURLConnection hc = (HttpURLConnection) new URL("https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
-        hc.setConnectTimeout(8000);
-        hc.setReadTimeout(12000);
-        hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
-        hc.setRequestProperty("Accept", "application/vnd.github+json");
-        int code = hc.getResponseCode();
-        InputStream in = code >= 400 ? hc.getErrorStream() : hc.getInputStream();
-        StringBuilder sb = new StringBuilder();
-        if (in != null) {
-            BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
-            String line;
-            while ((line = r.readLine()) != null) sb.append(line).append('\n');
-            r.close();
-        }
-        hc.disconnect();
-        if (code >= 400) throw new Exception("HTTP " + code);
-        JSONObject j = new JSONObject(sb.toString());
+    private static ReleaseInfo parseRelease(JSONObject j) {
         ReleaseInfo rel = new ReleaseInfo();
         rel.tag = j.optString("tag_name", "");
         rel.name = j.optString("name", "");
@@ -349,6 +331,99 @@ final class Extras {
             }
         }
         return rel;
+    }
+
+    private static String readAll(InputStream in) throws Exception {
+        StringBuilder sb = new StringBuilder();
+        if (in != null) {
+            BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            String line;
+            while ((line = r.readLine()) != null) sb.append(line).append('\n');
+            r.close();
+        }
+        return sb.toString();
+    }
+
+    private static ReleaseInfo fetchAtomRelease(Context c, String repo) {
+        try {
+            HttpURLConnection hc = (HttpURLConnection) new URL(
+                    "https://github.com/" + repo + "/releases.atom").openConnection();
+            hc.setConnectTimeout(8000);
+            hc.setReadTimeout(12000);
+            hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
+            if (hc.getResponseCode() >= 400) { hc.disconnect(); return null; }
+            String xml = readAll(hc.getInputStream());
+            hc.disconnect();
+            int es = xml.indexOf("<entry>");
+            if (es < 0) return null;
+            int ee = xml.indexOf("</entry>", es);
+            String e = ee > es ? xml.substring(es, ee) : xml.substring(es);
+            ReleaseInfo rel = new ReleaseInfo();
+            java.util.regex.Matcher mt = java.util.regex.Pattern.compile("<title>([^<]*)</title>").matcher(e);
+            if (mt.find()) rel.tag = mt.group(1).trim();
+            java.util.regex.Matcher ml = java.util.regex.Pattern.compile("href=\"([^\"]*/releases/tag/[^\"]*)\"").matcher(e);
+            if (ml.find()) rel.url = ml.group(1);
+            java.util.regex.Matcher mc = java.util.regex.Pattern.compile("<content[^>]*>(.*?)</content>", java.util.regex.Pattern.DOTALL).matcher(e);
+            if (mc.find()) {
+                String body = mc.group(1);
+                body = body.replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"")
+                        .replace("&#39;", "'").replace("&amp;", "&");
+                body = body.replaceAll("<br\\s*/?>", "\n").replaceAll("</p>", "\n")
+                        .replaceAll("<li>", "• ").replaceAll("<[^>]+>", "").trim();
+                rel.body = body;
+            }
+            if (rel.url.isEmpty() && !rel.tag.isEmpty()) {
+                rel.url = "https://github.com/" + repo + "/releases/tag/" + rel.tag;
+            }
+            if (rel.tag.isEmpty()) return null;
+            return rel;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    static ReleaseInfo fetchLatestRelease(Context c) throws Exception {
+        String repo = updateRepo(c);
+        String cache = p(c).getString("releaseCacheJson", "");
+        String etag = p(c).getString("releaseEtag", "");
+        String body = "";
+        try {
+            HttpURLConnection hc = (HttpURLConnection) new URL(
+                    "https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
+            hc.setConnectTimeout(8000);
+            hc.setReadTimeout(12000);
+            hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
+            hc.setRequestProperty("Accept", "application/vnd.github+json");
+            if (!etag.isEmpty()) hc.setRequestProperty("If-None-Match", etag);
+            int code = hc.getResponseCode();
+            body = readAll(code >= 400 ? hc.getErrorStream() : hc.getInputStream());
+            String newEtag = hc.getHeaderField("ETag");
+            hc.disconnect();
+            if (code == 304 && !cache.isEmpty()) {
+                return parseRelease(new JSONObject(cache));
+            }
+            if (code == 200) {
+                JSONObject j = new JSONObject(body);
+                p(c).edit().putString("releaseCacheJson", body)
+                        .putString("releaseEtag", newEtag == null ? "" : newEtag).commit();
+                return parseRelease(j);
+            }
+            // 限流/被拒：退回 Atom feed（无 API 配额），再退回上次缓存
+            if (code == 403 || code == 429 || code >= 500) {
+                ReleaseInfo atom = fetchAtomRelease(c, repo);
+                if (atom != null) return atom;
+                if (!cache.isEmpty()) return parseRelease(new JSONObject(cache));
+                if (code == 403 || code == 429) {
+                    throw new Exception("HTTP " + code + "（GitHub API 限流，稍后再试或打开发布页）");
+                }
+            }
+            throw new Exception("HTTP " + code);
+        } catch (org.json.JSONException je) {
+            if (!cache.isEmpty()) {
+                try { return parseRelease(new JSONObject(cache)); } catch (Exception ignored) {}
+            }
+            throw je;
+        }
     }
 
     static String checkUpdate(Context c) {

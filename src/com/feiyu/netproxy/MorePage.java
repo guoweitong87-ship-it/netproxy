@@ -811,9 +811,11 @@ final class MorePage {
         notes.setLineSpacing(dp(4), 1.15f);
         sv.addView(notes);
         box.addView(sv, slp);
+        boolean anyAsset = false;
         for (int i = 0; i < rel.assetNames.size(); i++) {
             String an = rel.assetNames.get(i);
             if (an == null || !an.toLowerCase().endsWith(".apk")) continue;
+            anyAsset = true;
             final String fname = an;
             final String furl = rel.assetUrls.get(i);
             long sz = i < rel.assetSizes.size() ? rel.assetSizes.get(i) : 0;
@@ -829,6 +831,26 @@ final class MorePage {
                 }
             });
             box.addView(row);
+        }
+        if (!anyAsset && rel.tag != null && rel.tag.startsWith("v")) {
+            String ver = rel.tag.substring(1);
+            String[] names = new String[] {"FeiyuNetProxy-" + ver + ".apk", "FeiyuNetProxy-" + ver + "-oldkey.apk"};
+            for (int i = 0; i < names.length; i++) {
+                final String fname = names[i];
+                final String furl = "https://github.com/" + Extras.updateRepo(host)
+                        + "/releases/download/" + rel.tag + "/" + fname;
+                TextView row = new TextView(host);
+                row.setText("⬇ " + fname);
+                row.setTextColor(ThemeManager.accent(host));
+                row.setTextSize(13);
+                row.setPadding(0, dp(12), 0, 0);
+                row.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        showResult(Extras.downloadReleaseAsset(host, fname, furl));
+                    }
+                });
+                box.addView(row);
+            }
         }
         TextView hint = new TextView(host);
         hint.setText(I18n.t(host, "下载完成后在通知栏或 Download/FeiyuNetProxy 里安装；旧签名用户请选 oldkey 包。"));
