@@ -797,7 +797,7 @@ final class I18n {
         if (s.startsWith("复制失败：")) return "Copy failed: " + tr(c, s.substring(5));
         if (s.startsWith("安装完成")) return "Install complete" + s.substring(4);
         if (s.endsWith(" · 已配置")) return s.substring(0, s.length() - 5) + " · configured";
-        if (s.startsWith("当前直连：")) return "Current direct: " + s.substring(5);
+        if (s.startsWith("当前直连：")) return "Current direct: " + tr(c, s.substring(5));
         if (s.startsWith("记录于 ")) return "Recorded " + s.substring(4);
         if (s.startsWith("后台脚本 v")) return "Script v" + s.substring(6);
         if (s.startsWith("仓库 ")) return "Repo " + s.substring(3);
@@ -823,7 +823,7 @@ final class I18n {
         if (s.startsWith("仓库 ")) return "Repo " + s.substring(3);
         if (s.startsWith("AI 记忆：")) return "AI memory: " + s.substring(7);
         if (s.startsWith("未知（点安装/更新后台组件）")) return "Unknown (tap Install / update components)";
-        if (s.startsWith("当前直连：")) return "Current direct: " + s.substring(5);
+        if (s.startsWith("当前直连：")) return "Current direct: " + tr(c, s.substring(5));
         if (s.startsWith("最新版本 ")) return "Latest " + s.substring(5);
         if (s.startsWith("已导出 ")) return "Exported " + s.substring(4);
         if (s.startsWith("已导入 ")) return "Imported " + s.substring(4);
@@ -854,7 +854,7 @@ final class I18n {
         if (s.startsWith("上次 ")) return "Last " + tr(c, s.substring(3));
         if (s.startsWith("后台脚本 v")) return "Script v" + s.substring(6);
         if (s.startsWith("仓库 ")) return "Repo " + s.substring(3);
-        if (s.startsWith("当前直连：")) return "Current direct: " + s.substring(5);
+        if (s.startsWith("当前直连：")) return "Current direct: " + tr(c, s.substring(5));
         if (s.startsWith("最新版本 ")) return "Latest " + s.substring(5);
         if (s.startsWith("已导出 ")) return "Exported " + s.substring(4);
         if (s.startsWith("已导入 ")) return "Imported " + s.substring(4);

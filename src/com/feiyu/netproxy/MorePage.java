@@ -854,6 +854,8 @@ final class MorePage {
         slp.topMargin = dp(10);
         TextView notes = new TextView(host);
         String body = rel.body == null ? "" : rel.body.trim();
+        String local = Extras.localChangelogForTag(host, rel.tag);
+        if (!local.isEmpty()) body = local;
         notes.setText(body.isEmpty() ? I18n.t(host, "（无更新说明）") : body);
         notes.setTextColor(ThemeManager.color(host, R.color.text));
         notes.setTextSize(12);

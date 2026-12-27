@@ -189,25 +189,20 @@ final class FeiyuDialog {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.END);
         row.setPadding(0, dp(a, 16), 0, 0);
-        View spacer = new View(a);
-        LinearLayout.LayoutParams spLp = new LinearLayout.LayoutParams(0, 1);
-        spLp.weight = 1;
-        row.addView(spacer, spLp);
+        final java.util.List<Button> buttons = new java.util.ArrayList<Button>();
         if (negativeText != null) {
             Button b = button(a, negativeText, false);
             b.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) { d.dismiss(); }
             });
-            row.addView(b, btnLp(a));
+            buttons.add(b);
         }
         if (neutralText != null && neutral != null) {
             Button b = button(a, neutralText, false);
             b.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) { neutral.onClick(d, 0); d.dismiss(); }
             });
-            LinearLayout.LayoutParams lp = btnLp(a);
-            lp.leftMargin = dp(a, 8);
-            row.addView(b, lp);
+            buttons.add(b);
         }
         if (okText != null && ok != null) {
             Button b = button(a, okText, true);
@@ -219,9 +214,23 @@ final class FeiyuDialog {
                     if (!keepOpen) d.dismiss();
                 }
             });
-            LinearLayout.LayoutParams lp = btnLp(a);
-            lp.leftMargin = dp(a, 8);
-            row.addView(b, lp);
+            buttons.add(b);
+        }
+        if (buttons.size() >= 2) {
+            row.setOrientation(LinearLayout.VERTICAL);
+            row.setGravity(Gravity.END);
+            for (int i = 0; i < buttons.size(); i++) {
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                if (i > 0) lp.topMargin = dp(a, 8);
+                row.addView(buttons.get(i), lp);
+            }
+        } else {
+            View spacer = new View(a);
+            LinearLayout.LayoutParams spLp = new LinearLayout.LayoutParams(0, 1);
+            spLp.weight = 1;
+            row.addView(spacer, spLp);
+            if (buttons.size() == 1) row.addView(buttons.get(0), btnLp(a));
         }
         root.addView(row);
 

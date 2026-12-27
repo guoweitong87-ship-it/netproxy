@@ -439,6 +439,37 @@ final class Extras {
         }
     }
 
+    /** 从随包 CHANGELOG（按当前语言）里取某个 tag 的条目，取不到返回空。 */
+    static String localChangelogForTag(Context c, String tag) {
+        try {
+            if (tag == null) return "";
+            String ver = tag.startsWith("v") || tag.startsWith("V") ? tag.substring(1) : tag;
+            if (ver.isEmpty()) return "";
+            String file = I18n.isEnglish(c) ? "changelog_en.md" : "changelog.md";
+            InputStream in = c.getAssets().open(file);
+            BufferedReader br = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            StringBuilder out = new StringBuilder();
+            boolean inSec = false;
+            String line;
+            while ((line = br.readLine()) != null) {
+                String t = line.trim();
+                if (t.startsWith("## ")) {
+                    if (inSec) break;
+                    if (t.contains(ver)) { inSec = true; }
+                    continue;
+                }
+                if (inSec) {
+                    if (t.startsWith("- ") || t.startsWith("* ")) out.append("• ").append(t.substring(2).trim()).append('\n');
+                    else if (!t.isEmpty()) out.append(t).append('\n');
+                }
+            }
+            br.close();
+            return out.toString().trim();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
     static String checkUpdate(Context c) {
         try {
             ReleaseInfo r = fetchLatestRelease(c);

@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.3.3 — 更新说明按语言取随包日志、英文弹窗按钮不再被裁
+- 更新弹窗的更新说明优先取随包 CHANGELOG（中文界面读中文、英文界面读英文）里对应版本的条目，取不到才退回 GitHub Release 说明，中文界面不再显示英文说明。
+- 弹窗有两个以上按钮时改为纵向满宽排列，英文长按钮（Remove from direct / Add to direct / Cancel）不再互相挤压或把 Cancel 裁成「cel」。
+- 「Current direct: （无）」补成英文「(none)」。
+
 ## 4.3.2 — 修更新说明里的 HTML 转义残留
 - Atom 回退时 Release 说明先还原 `&amp;` 再还原其余实体，`-&gt;`、`&amp;` 这类不再露出来；`</li>` 转成换行。
 
