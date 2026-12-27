@@ -7,6 +7,13 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 8.0.0 — Privacy leak check expanded
+- Exit IP with multiple fallbacks (ipify / ipwho.is / ipinfo / ip-api / ifconfig.me), plus city and ISP; exit country still resolves when ipinfo is blocked.
+- New node-region comparison: warns when the exit country differs from the chosen node region (another exit or split routing).
+- Shows whether the system network is captured by a VPN and the system DNS servers; warns when NetProxy is ready without a VPN transport.
+- IPv6 tested via v6-only endpoints; when reachable, its country is compared with the IPv4 exit to tell proper capture from a direct leak.
+- DNS test compares system resolution with Cloudflare DoH to detect local DNS rewriting; a verdict line now leads with no obvious anomaly or N issues.
+
 ## 7.9.0 — Visible butler progress: thoughts, actions and ETA
 - The waiting bubble becomes a live progress card: "working N s · ~N s left", with lines "Think: …", "Do: action" and "✓ result summary", refreshed every second.
 - ETA is computed from this turn's model latency and average completed action time, capped at 20 s; the card is removed when done, leaving the final reply and receipts.

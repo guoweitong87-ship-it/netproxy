@@ -673,7 +673,7 @@ final class ChatPage {
             if ("probe".equals(action)) return Brain.probe(host, core);
             if ("score".equals(action)) return Brain.scoreReport(host);
             if ("copilot".equals(action)) return Brain.copilotReport(host);
-            if ("privacy".equals(action)) return Ops.privacyCheck();
+            if ("privacy".equals(action)) return Ops.privacyCheck(host);
             if ("vpn".equals(action)) return Ops.vpnCheck(host);
             if ("profile".equals(action)) return Ops.nodeProfile(core);
             if ("connections".equals(action)) return Ops.connections(core);

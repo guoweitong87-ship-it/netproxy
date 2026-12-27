@@ -350,7 +350,7 @@ final class MorePage {
         findViewById(R.id.rowPrivacy).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 run("隐私泄漏体检", new Callable<String>() {
-                    @Override public String call() { return Ops.privacyCheck(); }
+                    @Override public String call() { return Ops.privacyCheck(host); }
                 });
             }
         });

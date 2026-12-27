@@ -5,6 +5,8 @@ import android.content.SharedPreferences;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
+import android.net.LinkProperties;
+import java.net.InetAddress;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -172,29 +174,185 @@ final class Ops {
     }
 
     // ---------- 3. 隐私体检 ----------
-    static String privacyCheck() {
-        StringBuilder sb = new StringBuilder("隐私泄漏体检\n");
-        String ip = httpGet("https://api.ipify.org");
-        sb.append("出口 IP：").append(ip.isEmpty() ? "取不到（网络不通或接口被拦）" : ip.trim()).append("\n");
-        String v6 = httpGet("https://api64.ipify.org");
-        boolean hasV6 = v6.contains(":");
-        sb.append(hasV6 ? "IPv6：可达（" + v6.trim() + "）——若节点只走 IPv4，存在 IPv6 直连泄漏风险\n"
-                : "IPv6：不可达或已被接管，未见泄漏\n");
-        String dns = httpGet("https://dns.google/resolve?name=www.example.com&type=A");
-        boolean dnsOk = dns.contains("\"Status\":0") || dns.contains("\"Status\": 0");
-        sb.append("DNS 解析（DoH 对照）：").append(dnsOk ? "正常" : "失败").append("\n");
-        String geo = httpGet("https://ipinfo.io/json");
-        String country = "";
-        if (geo.contains("\"country\"")) {
-            int i = geo.indexOf("\"country\"");
-            int q1 = geo.indexOf('"', geo.indexOf(':', i) + 1);
-            int q2 = geo.indexOf('"', q1 + 1);
-            if (q1 > 0 && q2 > q1) country = geo.substring(q1 + 1, q2);
+    static String privacyCheck(Context c) {
+        List<String> issues = new ArrayList<String>();
+        StringBuilder body = new StringBuilder();
+        String ip = httpGet("https://api.ipify.org").trim();
+        String geo = httpGet("https://ipwho.is/");
+        String country = jstr(geo, "country_code");
+        String isp = jstr(geo, "isp");
+        String city = jstr(geo, "city");
+        if (country.isEmpty()) {
+            geo = httpGet("https://ipinfo.io/json");
+            country = jstr(geo, "country");
+            if (isp.isEmpty()) isp = jstr(geo, "org");
+            if (ip.isEmpty()) ip = jstr(geo, "ip");
         }
-        sb.append("出口国家：").append(country.isEmpty() ? "未知（ipinfo 不通）" : country).append("\n");
-        sb.append("WebRTC：Android App 无浏览器 WebRTC，不适用\n");
-        sb.append("建议：IPv6 可达时在 NetProxy 里确认 IPv6 组与路由接管生效；DNS 失败先查分流规则。");
+        if (country.isEmpty()) {
+            String geo2 = httpGet("http://ip-api.com/json/?fields=status,country,countryCode,city,isp,query");
+            country = jstr(geo2, "countryCode");
+            if (isp.isEmpty()) isp = jstr(geo2, "isp");
+            if (ip.isEmpty()) ip = jstr(geo2, "query");
+        }
+        if (ip.isEmpty()) ip = httpGet("https://ifconfig.me/ip").trim();
+        body.append("出口 IPv4：").append(ip.isEmpty() ? "取不到（网络不通或接口被拦）" : ip).append("\n");
+        body.append("出口国家/地区：").append(country.isEmpty() ? "未知" : country);
+        if (!city.isEmpty()) body.append(" · ").append(city);
+        if (!isp.isEmpty()) body.append(" · ").append(isp);
+        body.append("\n");
+        NetProxyCore.State st = new NetProxyCore().readState();
+        String node = !st.speed.isEmpty() ? st.speed : (!st.proxy.isEmpty() ? st.proxy : st.auto);
+        String region = regionCode(node);
+        if (!region.isEmpty()) {
+            if (!country.isEmpty() && !region.equalsIgnoreCase(country)) {
+                body.append("节点地区：").append(region).append("（与出口 ").append(country).append(" 不一致，可能走了别的出口）\n");
+                issues.add("出口国家与节点地区不一致");
+            } else if (!country.isEmpty()) {
+                body.append("节点地区：").append(region).append("（与出口一致）\n");
+            }
+        }
+        try {
+            ConnectivityManager cm = (ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm != null) {
+                Network an = cm.getActiveNetwork();
+                NetworkCapabilities cap = cm.getNetworkCapabilities(an);
+                boolean vpn = cap != null && cap.hasTransport(NetworkCapabilities.TRANSPORT_VPN);
+                LinkProperties lp = cm.getLinkProperties(an);
+                StringBuilder dnsSys = new StringBuilder();
+                if (lp != null && lp.getDnsServers() != null) {
+                    for (InetAddress a : lp.getDnsServers()) {
+                        if (dnsSys.length() > 0) dnsSys.append(", ");
+                        dnsSys.append(a.getHostAddress());
+                    }
+                }
+                body.append("系统网络：").append(vpn ? "VPN 接管中" : "未见 VPN 接管");
+                if (dnsSys.length() > 0) body.append(" · 系统 DNS ").append(dnsSys);
+                body.append("\n");
+                if (!vpn && "ready".equals(st.serviceState)) issues.add("NetProxy 就绪但系统未见 VPN 接管");
+            }
+        } catch (Exception ignored) {}
+        String v6 = httpGet("https://api6.ipify.org").trim();
+        if (v6.isEmpty()) v6 = httpGet("https://v6.ident.me").trim();
+        boolean v6ok = v6.contains(":");
+        if (!v6ok) {
+            body.append("IPv6：不可达（未见直连泄漏）\n");
+        } else {
+            String v6geo = httpGet("https://ipwho.is/" + v6);
+            String v6country = jstr(v6geo, "country_code");
+            body.append("IPv6：可达 · ").append(v6);
+            if (!v6country.isEmpty()) body.append("（").append(v6country).append("）");
+            if (!country.isEmpty() && !v6country.isEmpty() && !v6country.equalsIgnoreCase(country)) {
+                body.append("——与 IPv4 出口不一致，可能绕过代理泄漏\n");
+                issues.add("IPv6 出口与 IPv4 不一致");
+            } else {
+                body.append("\n");
+                issues.add("IPv6 可达，需确认 NetProxy 已接管 IPv6");
+            }
+        }
+        String doh = httpGet("https://cloudflare-dns.com/dns-query?name=www.google.com&type=A", "application/dns-json");
+        List<String> remoteIps = dohIps(doh);
+        StringBuilder localIps = new StringBuilder();
+        try {
+            InetAddress[] addrs = InetAddress.getAllByName("www.google.com");
+            for (InetAddress a : addrs) {
+                String h = a.getHostAddress();
+                if (h != null && h.indexOf(':') < 0) {
+                    if (localIps.length() > 0) localIps.append(",");
+                    localIps.append(h);
+                }
+            }
+        } catch (Exception ignored) {}
+        if (remoteIps.isEmpty()) {
+            body.append("DNS 泄漏测试：DoH 对照失败（网络不通或接口被拦）\n");
+        } else if (localIps.length() == 0) {
+            body.append("DNS：系统解析失败，DoH 正常\n");
+            issues.add("系统 DNS 解析失败");
+        } else {
+            boolean overlap = false;
+            String[] locals = localIps.toString().split(",");
+            for (String a : locals) if (remoteIps.contains(a.trim())) overlap = true;
+            body.append("DNS：系统解析与 DoH ").append(overlap ? "结果一致（未见改写）" : "结果不一致（可能被本地 DNS 改写或分流）").append("\n");
+            if (!overlap) issues.add("DNS 结果与 DoH 不一致");
+        }
+        body.append("WebRTC：Android App 无浏览器 WebRTC，不适用\n");
+        StringBuilder sb = new StringBuilder();
+        sb.append(issues.isEmpty() ? "隐私泄漏体检 · 未见明显异常\n" : "隐私泄漏体检 · 发现 " + issues.size() + " 项需注意\n");
+        sb.append(body);
+        if (!issues.isEmpty()) {
+            StringBuilder iss = new StringBuilder();
+            for (String x : issues) { if (iss.length() > 0) iss.append("；"); iss.append(x); }
+            sb.append("需注意：").append(iss).append("\n");
+        }
+        sb.append("建议：IPv6 可达时确认 NetProxy 的 IPv6 组与路由接管生效；DNS 异常先查分流/DoH 配置；出口与节点地区不一致时检查规则组。");
         return sb.toString().trim();
+    }
+
+    private static String jstr(String json, String key) {
+        if (json == null) return "";
+        int i = json.indexOf("\"" + key + "\"");
+        if (i < 0) return "";
+        int c = json.indexOf(':', i + key.length() + 2);
+        if (c < 0) return "";
+        int q1 = json.indexOf('"', c + 1);
+        if (q1 < 0) return "";
+        int q2 = json.indexOf('"', q1 + 1);
+        if (q2 < 0) return "";
+        return json.substring(q1 + 1, q2);
+    }
+
+    private static String regionCode(String tag) {
+        if (tag == null) return "";
+        String t = tag.toUpperCase(Locale.US);
+        if (t.contains("HONG KONG") || t.contains("香港") || t.contains(" HK ")) return "HK";
+        if (t.contains("JAPAN") || t.contains("日本") || t.contains(" JP ")) return "JP";
+        if (t.contains("SINGAPORE") || t.contains("新加坡") || t.contains(" SG ")) return "SG";
+        if (t.contains("TAIWAN") || t.contains("台湾") || t.contains(" TW ")) return "TW";
+        if (t.contains("UNITED STATES") || t.contains("美国") || t.contains(" USA") || t.contains(" US ")) return "US";
+        if (t.contains("KOREA") || t.contains("韩国") || t.contains(" KR ")) return "KR";
+        if (t.contains("MALAYSIA") || t.contains("马来西亚") || t.contains(" MY ")) return "MY";
+        if (t.contains("UNITED KINGDOM") || t.contains("英国") || t.contains(" UK") || t.contains(" GB ")) return "GB";
+        if (t.contains("GERMANY") || t.contains("德国") || t.contains(" DE ")) return "DE";
+        if (t.contains("NETHERLANDS") || t.contains("荷兰") || t.contains(" NL ")) return "NL";
+        if (t.contains("FRANCE") || t.contains("法国") || t.contains(" FR ")) return "FR";
+        if (t.contains("CANADA") || t.contains("加拿大") || t.contains(" CA ")) return "CA";
+        if (t.contains("AUSTRALIA") || t.contains("澳大利亚") || t.contains(" AU ")) return "AU";
+        return "";
+    }
+
+    private static List<String> dohIps(String json) {
+        List<String> out = new ArrayList<String>();
+        try {
+            JSONArray ans = new JSONObject(json).optJSONArray("Answer");
+            if (ans == null) return out;
+            for (int i = 0; i < ans.length(); i++) {
+                Object d = ans.optJSONObject(i) == null ? null : ans.optJSONObject(i).opt("data");
+                if (d == null) continue;
+                String v = String.valueOf(d).trim();
+                if (v.matches("^[0-9]{1,3}(\\.[0-9]{1,3}){3}$")) out.add(v);
+            }
+        } catch (Exception ignored) {}
+        return out;
+    }
+
+    private static String httpGet(String u, String accept) {
+        try {
+            HttpURLConnection hc = (HttpURLConnection) new URL(u).openConnection();
+            hc.setConnectTimeout(6000);
+            hc.setReadTimeout(8000);
+            hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
+            if (accept != null) hc.setRequestProperty("Accept", accept);
+            int code = hc.getResponseCode();
+            InputStream in = code >= 400 ? hc.getErrorStream() : hc.getInputStream();
+            StringBuilder sb = new StringBuilder();
+            if (in != null) {
+                BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+                String line;
+                while ((line = r.readLine()) != null) sb.append(line);
+                r.close();
+            }
+            hc.disconnect();
+            return code >= 400 ? "" : sb.toString().trim();
+        } catch (Exception e) { return ""; }
     }
 
     private static String httpGet(String u) {

@@ -199,6 +199,25 @@ final class I18n {
         {"（事务快照 ", " (snapshot "},
         {"配置修复失败：", "Config repair failed: "},
         {"最优配置失败：", "Optimal setup failed: "},
+        {"出口 IPv4：", "Exit IPv4: "},
+        {"出口国家/地区：", "Exit country/region: "},
+        {"节点地区：", "Node region: "},
+        {"（与出口 ", " (vs exit "},
+        {"（与出口一致）", " (matches exit)"},
+        {" 不一致，可能走了别的出口）", " differs, possibly another exit)"},
+        {"系统网络：", "System network: "},
+        {" · 系统 DNS ", " · system DNS "},
+        {"需注意：", "Attention: "},
+        {"隐私泄漏体检 · 未见明显异常", "Privacy leak check · no obvious anomaly"},
+        {"隐私泄漏体检 · 发现 ", "Privacy leak check · found "},
+        {" 项需注意", " issue(s) to check"},
+        {"马来西亚", "Malaysia"},
+        {"德国", "Germany"},
+        {"法国", "France"},
+        {"加拿大", "Canada"},
+        {"英国", "UK"},
+        {"荷兰", "Netherlands"},
+        {"澳大利亚", "Australia"},
     };
 
     static {
@@ -988,6 +1007,41 @@ final class I18n {
         EN.put("哈基米（Gemini）", "Hakimi (Gemini)");
         EN.put("克大小姐", "Claude-sama");
         EN.put("克大小姐（Claude）", "Claude-sama (Claude)");
+        EN.put("DNS 泄漏测试：DoH 对照失败（网络不通或接口被拦）\\n", "DNS leak test: DoH cross-check failed (network down or blocked)\\n");
+        EN.put("结果一致（未见改写）", "result matches (no rewriting seen)");
+        EN.put("出口 IPv4：", "Exit IPv4: ");
+        EN.put("NetProxy 就绪但系统未见 VPN 接管", "NetProxy is ready but no VPN transport is active");
+        EN.put("隐私泄漏体检 · 未见明显异常\\n", "Privacy leak check · no obvious anomaly\\n");
+        EN.put("未见 VPN 接管", "no VPN transport");
+        EN.put("DNS 结果与 DoH 不一致", "DNS result differs from DoH");
+        EN.put("马来西亚", "Malaysia");
+        EN.put("结果不一致（可能被本地 DNS 改写或分流）", "result differs (local DNS rewrite or split routing?)");
+        EN.put("（与出口 ", " (vs exit ");
+        EN.put("法国", "France");
+        EN.put("需注意：", "Attention: ");
+        EN.put("建议：IPv6 可达时确认 NetProxy 的 IPv6 组与路由接管生效；DNS 异常先查分流/DoH 配置；出口与节点地区不一致时检查规则组。", "Hints: if IPv6 is reachable, confirm the IPv6 group and routing are active in NetProxy; for DNS anomalies check split/DoH config; if the exit region differs from the node region, check the rule groups.");
+        EN.put("VPN 接管中", "VPN captured");
+        EN.put("加拿大", "Canada");
+        EN.put("节点地区：", "Node region: ");
+        EN.put(" · 系统 DNS ", " · system DNS ");
+        EN.put(" 项需注意\\n", " issue(s) to check\\n");
+        EN.put("德国", "Germany");
+        EN.put("出口国家与节点地区不一致", "exit country differs from node region");
+        EN.put("英国", "UK");
+        EN.put("出口国家/地区：", "Exit country/region: ");
+        EN.put("澳大利亚", "Australia");
+        EN.put("IPv6：不可达（未见直连泄漏）\\n", "IPv6: unreachable (no direct leak seen)\\n");
+        EN.put("系统 DNS 解析失败", "system DNS resolution failed");
+        EN.put("（与出口一致）\\n", " (matches exit)\\n");
+        EN.put("DNS：系统解析失败，DoH 正常\\n", "DNS: system resolution failed, DoH normal\\n");
+        EN.put("荷兰", "Netherlands");
+        EN.put("DNS：系统解析与 DoH ", "DNS: system resolution vs DoH ");
+        EN.put(" 不一致，可能走了别的出口）\\n", " differs, possibly another exit)\\n");
+        EN.put("系统网络：", "System network: ");
+        EN.put("隐私泄漏体检 · 发现 ", "Privacy leak check · found ");
+        EN.put("DNS 泄漏测试：DoH 对照失败（网络不通或接口被拦）\n", "DNS leak test: DoH cross-check failed (network down or blocked)\n");
+        EN.put("IPv6：不可达（未见直连泄漏）\n", "IPv6: unreachable (no direct leak seen)\n");
+        EN.put("DNS：系统解析失败，DoH 正常\n", "DNS: system resolution failed, DoH normal\n");
         EN.put("革新实验", "New features");
         EN.put("网络副驾", "Network copilot");
         EN.put("看样本提建议，确认后才换节点", "Suggests from samples; switches only after you confirm");

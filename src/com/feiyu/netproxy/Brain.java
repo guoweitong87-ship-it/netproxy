@@ -305,7 +305,7 @@ final class Brain {
             if (s.contains("最优") || s.contains("优化")) return core.fullOptimize();
             if (s.contains("自修复") || s.contains("修复")) return core.selfRepair();
             if (s.contains("回滚")) return Extras.rollback(c);
-            if (s.contains("隐私")) return Ops.privacyCheck();
+            if (s.contains("隐私")) return Ops.privacyCheck(c);
             if (s.contains("vpn") || s.contains("通道")) return Ops.vpnCheck(c);
             if (s.contains("节点画像") || s.equals("节点")) return Ops.nodeProfile(core);
             if (s.contains("连接") || s.contains("流量")) return Ops.connections(core);
