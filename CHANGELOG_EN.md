@@ -2,6 +2,13 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 6.2.0 — All screens rebuilt
+- Home: command-deck hero, command deck, 2x2 status tiles, separate cards for game mode, proxy control, game list, backend components, recent output.
+- More: ABYSS / SETTINGS header, grouped cards (Automation / Config & backup / System / New features / Developer).
+- Chat: orb avatar, 20sp title, pill settings button, quick chips and input row.
+- Logs: 24sp title, local-only pill, reorganized filters and action rows, card log area.
+- Bottom nav: floating dock.
+
 ## 6.1.0 — Command deck and autopilot
 - New Command deck card on the home: a local command bar that executes one-line commands (proxy on/off, game mode, switch node, diagnose, drill, probe, score report, node profile, connections, rollback, self-repair, optimal) with no AI key needed.
 - New Autopilot switch: when on, a status refresh that finds NetProxy not ready (and not manually paused) restarts the service and re-reads state.

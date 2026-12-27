@@ -2,72 +2,39 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:background="@drawable/bg_header"
+    android:orientation="vertical"
+    android:background="@color/bg"
+    android:paddingLeft="14dp"
+    android:paddingRight="14dp"
     android:paddingTop="6dp"
-    android:paddingBottom="8dp">
+    android:paddingBottom="12dp">
 
     <LinearLayout
-        android:id="@+id/navHome"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_dock"
         android:paddingTop="6dp"
-        android:paddingBottom="4dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:foreground="?android:attr/selectableItemBackground">
-        <ImageView android:id="@+id/navHomeIcon" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_nav_home" android:contentDescription="首页" />
-        <TextView android:id="@+id/navHomeText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="首页" android:textColor="@color/muted" android:textSize="10sp" />
-    </LinearLayout>
+        android:paddingBottom="6dp">
 
-    <LinearLayout
-        android:id="@+id/navMore"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:paddingTop="6dp"
-        android:paddingBottom="4dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:foreground="?android:attr/selectableItemBackground">
-        <ImageView android:id="@+id/navMoreIcon" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_nav_more" android:contentDescription="更多" />
-        <TextView android:id="@+id/navMoreText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="更多" android:textColor="@color/muted" android:textSize="10sp" />
-    </LinearLayout>
+        <LinearLayout android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:paddingTop="4dp" android:paddingBottom="4dp" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+            <ImageView android:id="@+id/navHomeIcon" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_nav_home" android:contentDescription="首页" />
+            <TextView android:id="@+id/navHomeText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="首页" android:textColor="@color/muted" android:textSize="10sp" />
+        </LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/navChat"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:paddingTop="6dp"
-        android:paddingBottom="4dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:foreground="?android:attr/selectableItemBackground">
-        <ImageView android:id="@+id/navChatIcon" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/avatar_dafeiyu" android:contentDescription="大肥鱼" />
-        <TextView android:id="@+id/navChatText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="大肥鱼" android:textColor="@color/muted" android:textSize="10sp" />
-    </LinearLayout>
+        <LinearLayout android:id="@+id/navMore" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:paddingTop="4dp" android:paddingBottom="4dp" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+            <ImageView android:id="@+id/navMoreIcon" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_nav_more" android:contentDescription="更多" />
+            <TextView android:id="@+id/navMoreText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="更多" android:textColor="@color/muted" android:textSize="10sp" />
+        </LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/navLog"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:paddingTop="6dp"
-        android:paddingBottom="4dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:foreground="?android:attr/selectableItemBackground">
-        <ImageView android:id="@+id/navLogIcon" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_nav_log" android:contentDescription="日志" />
-        <TextView android:id="@+id/navLogText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="日志" android:textColor="@color/muted" android:textSize="10sp" />
+        <LinearLayout android:id="@+id/navChat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:paddingTop="4dp" android:paddingBottom="4dp" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+            <ImageView android:id="@+id/navChatIcon" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/avatar_dafeiyu" android:contentDescription="大肥鱼" />
+            <TextView android:id="@+id/navChatText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="大肥鱼" android:textColor="@color/muted" android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/navLog" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:paddingTop="4dp" android:paddingBottom="4dp" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+            <ImageView android:id="@+id/navLogIcon" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_nav_log" android:contentDescription="日志" />
+            <TextView android:id="@+id/navLogText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="日志" android:textColor="@color/muted" android:textSize="10sp" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>
