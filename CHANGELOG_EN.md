@@ -2,6 +2,10 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 5.3.0 — Guard core liveness check
+- netproxy-guard.sh now checks /api/v1/service state first each loop; if not ready for 45 s it restarts the core (previously it only reacted when Baidu worked but IPv6 didn't, so a killed core could wait up to 3 minutes).
+- Guard poll reduced from 60 s to 30 s; script version bumped to 7.1 so the app prompts to update components.
+
 ## 5.2.0 — Live fault injection and 5.x polish
 - Fire drill in two modes: health-check (read-only) and live injection (kills the core, waits up to 55 s for the guard to recover, restarts manually if not, reports the result).
 - Transaction snapshots kept to the latest 20 (older auto-pruned); One-tap optimal also snapshots first and includes the snapshot ID in the result.

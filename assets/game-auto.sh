@@ -1,5 +1,5 @@
 #!/system/bin/sh
-SCRIPT_VERSION=7.0
+SCRIPT_VERSION=7.1
 export PATH=/system/bin:/system/xbin:/data/adb/ksu/bin:/data/adb/ap/bin:/data/adb/magisk:/debug_ramdisk:/sbin
 STATE=/data/adb/game-auto.state
 PIDFILE=/data/adb/game-auto.pid

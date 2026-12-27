@@ -1,5 +1,5 @@
 #!/system/bin/sh
-SCRIPT_VERSION=7.0
+SCRIPT_VERSION=7.1
 export PATH=/system/bin:/system/xbin:/data/adb/ksu/bin:/data/adb/ap/bin:/data/adb/magisk:/debug_ramdisk:/sbin
 LOGGING=/data/adb/netproxy.logging
 LOG=/data/adb/netproxy-guard.log
@@ -34,6 +34,15 @@ api_post() {
     { printf '%b' "$req"; sleep 1; } | timeout 20 nc 127.0.0.1 9090 >/dev/null 2>&1
   fi
 }
+api_state() {
+  k=$(api_key)
+  [ -n "$k" ] || return 0
+  if [ -n "$BB" ]; then
+    "$BB" wget -q -T 8 -O - --header="Authorization: Bearer $k" "http://127.0.0.1:9090/api/v1/service" 2>/dev/null
+  else
+    wget -q -T 8 -O - --header="Authorization: Bearer $k" "http://127.0.0.1:9090/api/v1/service" 2>/dev/null
+  fi
+}
 status() {
   fetch "http://www.baidu.com/" && echo "baidu=ok" || echo "baidu=fail"
   fetch "http://[2404:6800:4001:c03::64]/generate_204" && echo "google_ipv6=ok" || echo "google_ipv6=fail"
@@ -56,6 +65,21 @@ while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 5; done
 last=0
 while true; do
   if [ -f "$PAUSE1" ] || [ -f "$PAUSE2" ]; then sleep 10; continue; fi
+  st=$(api_state)
+  case "$st" in
+    *'"state":"ready"'*|*'"state": "ready"'*) ;;
+    *)
+      now=$(date +%s)
+      if [ $((now-last)) -ge 45 ]; then
+        log "api-not-ready -> restart"
+        api_post restart
+        last=$now
+        sleep 10
+      fi
+      sleep 10
+      continue
+      ;;
+  esac
   if fetch "http://www.baidu.com/"; then
     if ! fetch "http://[2404:6800:4001:c03::64]/generate_204"; then
       sleep 3
@@ -71,5 +95,5 @@ while true; do
       fi
     fi
   fi
-  sleep 60
+  sleep 30
 done
