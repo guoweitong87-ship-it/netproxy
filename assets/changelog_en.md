@@ -7,6 +7,9 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 7.4.0 — Chibi avatars as WebP, smaller release
+- Chibi avatars now stored as WebP (~20 KB each instead of ~130 KB), bringing the APK from 7.8 MB down to 7.0 MB to avoid upload timeouts.
+
 ## 7.3.0 — Chibi butler avatars
 - A round chibi avatar for each of the ten AI girls (cropped from the matching character card head, circular mask), stored as drawable-nodpi/avatar_char_*.png.
 - Chat header avatar and AI bubble avatar follow the same character-card choice: auto by butler model, or the manually picked card; the whale girl keeps the original avatar.
