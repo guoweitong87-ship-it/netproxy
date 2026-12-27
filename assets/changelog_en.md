@@ -7,6 +7,10 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 7.1.0 — Amber theme fix and character background cleanup
+- Fixed picking "amber" still showing cyan: ThemeManager.apply was missing the amber branch; now wired to ThemeAccent_Amber.
+- Re-cut the character art background: after clearing the connected background, white pockets between hair strands and inside the arm are removed too (apron kept); both day and night images updated.
+
 ## 7.0.0 — Theme system overhaul
 - Fixed "cyan" showing orange: default cyan is now real cyan (#0891B2 day, #22D3EE night); orange is a separate preset.
 - All screens, buttons, selected states, tab underline, chat bubbles, dialogs, switches and node panel now use the accentColor theme attribute, so switching accents updates everything.

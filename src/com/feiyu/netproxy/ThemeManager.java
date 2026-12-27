@@ -65,6 +65,7 @@ final class ThemeManager {
         if ("purple".equals(k)) style = R.style.ThemeAccent_Purple;
         else if ("pink".equals(k)) style = R.style.ThemeAccent_Pink;
         else if ("green".equals(k)) style = R.style.ThemeAccent_Green;
+        else if ("amber".equals(k)) style = R.style.ThemeAccent_Amber;
         a.getTheme().applyStyle(style, true);
     }
 
