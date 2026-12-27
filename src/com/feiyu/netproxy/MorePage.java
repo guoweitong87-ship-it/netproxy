@@ -863,6 +863,7 @@ final class MorePage {
         result.setVisibility(View.VISIBLE);
         result.setText(text);
         I18n.localize(host);
+        Anim.resultIn(result);
     }
 
     private void run(final String label, final Callable<String> task) {

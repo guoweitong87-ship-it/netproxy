@@ -467,6 +467,8 @@ public class MainActivity extends Activity {
         super.onResume();
         if (logPage != null) logPage.pageResume();
         refreshHandler.removeCallbacks(refreshTick);
+        Anim.pressAll(getWindow().getDecorView());
+        Anim.pressRows(getWindow().getDecorView());
         refreshStatus();
         refreshHandler.postDelayed(refreshTick, 8000);
     }

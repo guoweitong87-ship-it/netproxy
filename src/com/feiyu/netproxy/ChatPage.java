@@ -172,8 +172,10 @@ final class ChatPage {
     }
 
     private void addBubble(String text, boolean user) {
+        View added;
         if (user) {
-            chatList.addView(bubble(text, true));
+            added = bubble(text, true);
+            chatList.addView(added);
         } else {
             LinearLayout row = new LinearLayout(host);
             row.setOrientation(LinearLayout.HORIZONTAL);
@@ -185,7 +187,9 @@ final class ChatPage {
             row.addView(av, alp);
             row.addView(bubble(text, false));
             chatList.addView(row);
+            added = row;
         }
+        Anim.fadeUp(added, 0);
         scroll.post(new Runnable() {
             @Override public void run() { scroll.fullScroll(View.FOCUS_DOWN); }
         });
@@ -215,6 +219,7 @@ final class ChatPage {
         send.setEnabled(false);
         final TextView thinking = bubble("……", false);
         chatList.addView(thinking);
+        Anim.fadeUp(thinking, 0);
         scroll.post(new Runnable() { @Override public void run() { scroll.fullScroll(View.FOCUS_DOWN); } });
 
         new Thread(new Runnable() {

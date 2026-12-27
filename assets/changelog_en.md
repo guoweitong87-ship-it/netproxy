@@ -2,6 +2,10 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 6.6.0 — Persistent result bar + global motion
+- More-page results no longer sit at the very bottom: a result bar is fixed above the bottom edge, so tapping any row shows "running…" then the result immediately, even with developer mode expanded.
+- New Anim helper: buttons, rows and tabs press-scale to 0.96 and bounce back, chat bubbles and log refreshes fade up, the result bar slides in; all 90–280ms with deceleration easing.
+
 ## 6.5.0 — Autopilot is a real daemon; every config write snapshots first
 - Autopilot no longer depends on UI refreshes: new netproxy-autopilot.sh daemon (checks /api/v1/service every 30 s, restarts when not ready and not manually paused, logs) started/stopped by the app switch; flag /data/adb/netproxy-autopilot.on, booted via service.d, installed with components.
 - Config snapshots completed: rule edits, direct-app edits and manual netproxy.json / sing-box edits snapshot first too.

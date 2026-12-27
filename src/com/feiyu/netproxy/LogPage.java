@@ -230,6 +230,7 @@ final class LogPage {
         }
         current = sb.toString();
         logText.setText(current.isEmpty() ? (raw.isEmpty() ? "暂无日志" : "没有匹配的日志") : current);
+        Anim.fadeUp(logText, 0);
         logMeta.setText("显示 " + kept + " / " + total + " 条");
         scroll.post(new Runnable() {
             @Override public void run() { scroll.fullScroll(View.FOCUS_DOWN); }
