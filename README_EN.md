@@ -7,7 +7,7 @@
 [![Stars](https://img.shields.io/github/stars/guoweitong87-ship-it/netproxy?color=00b4d8)](https://github.com/guoweitong87-ship-it/netproxy/stargazers)
 [![Android](https://img.shields.io/badge/Android-6.0%2B-3DDC84?logo=android&logoColor=white)](#requirements)
 
-**Current version: 8.4.0 (versionCode 840)** · Android 6.0+ (API 23–37) · Rooted devices
+**Current version: 8.4.1 (versionCode 841)** · Android 6.0+ (API 23–37) · Rooted devices
 
 > A control center for **NetProxy** on rooted Android phones: proxy toggles, game mode, node switching, background guard, logs, themes and an AI butler — all in one app, without needing DSH Go.
 >

@@ -1,5 +1,8 @@
 # Changelog
 
+## 8.4.1 — 修复流式回复满屏 null
+- 流式 SSE 里 `content` 为 JSON null 时，optString 被转成字符串「null」并反复拼进回复；现在对 content、reasoning_content、tool_calls 的 id/name/arguments 都先判 isNull，非流式 content 同理。
+
 ## 8.4.0 — 专家级网络管家与多模态截图
 - 新增专家网络工具：ping_host（丢包/延迟）、dns_lookup（系统解析 vs Cloudflare DoH）、http_probe（URL 状态码与耗时）、rules_show（条件规则）、expert_report（诊断+隐私体检+VPN 冲突综合报告）。
 - 系统提示加入专家排查法：链路/丢包 → DNS → 代理/规则/节点 → 隐私与系统冲突，先给证据与结论，再做最小有效动作，修完复验。

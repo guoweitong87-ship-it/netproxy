@@ -106,7 +106,7 @@ public final class AiManager {
         // content 可能为空（工具调用）；纯文本使用时再判断
         if (!msg.has("tool_calls") || msg.optJSONArray("tool_calls") == null
                 || msg.optJSONArray("tool_calls").length() == 0) {
-            String content = msg.optString("content", "");
+            String content = msg.isNull("content") ? "" : msg.optString("content", "");
             if (content == null || content.trim().isEmpty()) {
                 throw new Exception("模型返回为空（可能只给了思考内容），请重试或换模型");
             }
@@ -178,8 +178,8 @@ public final class AiManager {
                 if (ch == null || ch.length() == 0) continue;
                 JSONObject delta = ch.getJSONObject(0).optJSONObject("delta");
                 if (delta == null) continue;
-                String d = delta.optString("content", "");
-                String rc = delta.optString("reasoning_content", "");
+                String d = delta.isNull("content") ? "" : delta.optString("content", "");
+                String rc = delta.isNull("reasoning_content") ? "" : delta.optString("reasoning_content", "");
                 if (!d.isEmpty()) { content.append(d); if (cb != null) cb.onDelta(d, rc); }
                 else if (!rc.isEmpty() && cb != null) cb.onDelta("", rc);
                 JSONArray tcs = delta.optJSONArray("tool_calls");
@@ -190,13 +190,13 @@ public final class AiManager {
                         int idx = tc.optInt("index", i);
                         String[] part = toolParts.get(idx);
                         if (part == null) { part = new String[] { "", "", "" }; toolParts.put(idx, part); }
-                        String id = tc.optString("id", "");
+                        String id = tc.isNull("id") ? "" : tc.optString("id", "");
                         if (!id.isEmpty()) part[0] = id;
                         JSONObject fn = tc.optJSONObject("function");
                         if (fn != null) {
-                            String nm = fn.optString("name", "");
+                            String nm = fn.isNull("name") ? "" : fn.optString("name", "");
                             if (!nm.isEmpty()) part[1] += nm;
-                            String ar = fn.optString("arguments", "");
+                            String ar = fn.isNull("arguments") ? "" : fn.optString("arguments", "");
                             if (!ar.isEmpty()) part[2] += ar;
                         }
                     }

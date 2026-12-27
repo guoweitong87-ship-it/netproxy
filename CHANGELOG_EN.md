@@ -7,6 +7,9 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 8.4.1 — Fix "null" spam in streamed replies
+- In SSE streams a JSON null `content` was turned into the literal string "null" and appended over and over; content, reasoning_content and tool_call id/name/arguments are now guarded with isNull, as is non-streamed content.
+
 ## 8.4.0 — Expert network butler and multimodal images
 - New expert tools: ping_host (loss/latency), dns_lookup (system resolution vs Cloudflare DoH), http_probe (URL status & timing), rules_show (conditional rules), expert_report (diagnosis + privacy check + VPN conflict).
 - System prompt adds a layered troubleshooting method: link/loss → DNS → proxy/rules/nodes → privacy & system conflicts; evidence and conclusion first, minimal effective action, re-verify after fixing.

@@ -312,7 +312,7 @@ final class ChatPage {
                                 final long[] lastUi = new long[] { 0 };
                                 nativeMsg = ai.chatMessageStream(messages, toolDefs(), new AiManager.StreamCb() {
                                     @Override public void onDelta(String d, String r) {
-                                        if (d == null || d.isEmpty()) return;
+                                        if (d == null || d.isEmpty() || "null".equals(d)) return;
                                         sBuf.append(d);
                                         long now = System.currentTimeMillis();
                                         if (now - lastUi[0] > 250) {
