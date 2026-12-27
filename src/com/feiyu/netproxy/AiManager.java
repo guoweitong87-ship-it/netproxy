@@ -40,7 +40,7 @@ public final class AiManager {
 
     public String chat(JSONArray messages) throws Exception {
         JSONObject msg = chatMessage(messages, null);
-        String content = msg.optString("content", "");
+        String content = msg.isNull("content") ? "" : msg.optString("content", "");
         return content == null ? "" : content;
     }
 
