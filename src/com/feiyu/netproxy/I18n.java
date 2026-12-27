@@ -588,6 +588,11 @@ final class I18n {
         EN.put("请求太频繁了，稍等一会儿再试。", "Too many requests. Wait a moment and try again.");
         EN.put("连不上模型接口：检查网络或接口地址后再试。", "Cannot reach the model endpoint. Check the network or endpoint URL and try again.");
         EN.put("出了点问题：", "Something went wrong: ");
+        EN.put("来了。网络的事问吧。", "Here. Ask me about the network.");
+        EN.put("在。今天网络还好吧？", "I'm here. Network doing okay today?");
+        EN.put("鲸鱼管家在岗。有事说。", "Whale butler on duty. What is it?");
+        EN.put("……又在刷手机？有话就说。", "...on your phone again? Just say it.");
+        EN.put("嗯。我在。", "Mm. I'm here.");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

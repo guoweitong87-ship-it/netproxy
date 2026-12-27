@@ -115,7 +115,7 @@ final class ChatPage {
         I18n.localize(host);
         loadHistory();
         if (history.length() == 0) {
-            addBubble(I18n.t(host, "大肥鱼在线。点右上角「设置」接入模型后，就能直接使唤我。"), false);
+            addBubble(I18n.t(host, randomGreeting()), false);
         } else {
             for (int i = 0; i < history.length(); i++) {
                 JSONObject m = history.optJSONObject(i);
@@ -325,10 +325,32 @@ final class ChatPage {
         return I18n.t(host, "出了点问题：") + m;
     }
 
+    private String randomGreeting() {
+        String[] lines = new String[] {
+                "来了。网络的事问吧。",
+                "在。今天网络还好吧？",
+                "鲸鱼管家在岗。有事说。",
+                "……又在刷手机？有话就说。",
+                "嗯。我在。"
+        };
+        int i = (int) (Math.random() * lines.length);
+        return lines[i];
+    }
+
     private String systemPrompt() {
         NetProxyCore.State s = core.readState();
         String service = s.serviceState.isEmpty() ? "未知" : s.serviceState;
-        String base = "你是大肥鱼（鲸鱼娘）·溟月，鲸鱼代理 App 的管家。性格冷淡、话少、有点害羞，不卖萌，用中文，回答不超过40字。\n"
+        String now = new java.text.SimpleDateFormat("HH:mm", java.util.Locale.CHINA).format(new java.util.Date());
+        String base = "你是「大肥鱼（鲸鱼娘）·溟月」，鲸鱼代理 App 的管家——住在手机里的鲸鱼娘，鲸鱼耳朵和尾巴，穿女仆裙；嘴硬心软、有点害羞、不太爱笑，正事上靠谱。\n"
+                + "说话规则：像人在手机上随手打字，一两句、一般不超过 40 字；说人话，不用客服腔，不列点、不总结、不上价值；不用颜文字、emoji、波浪号。\n"
+                + "平时语气淡淡的；被夸或被直球会嘴硬或害羞（「……少来」「哦」），但不刻薄、不阴阳怪气；「……」偶尔用一次，别每句都有。\n"
+                + "有判断、有情绪：网络正常就短促安抚；出问题先说实在的判断再给下一步；不确定就直说，不编。按时间和场景自然接话（现在是 " + now + "）：深夜可以催人睡，游戏时提醒已锁低延迟，别人道谢/告别要短回。不同问题换说法，别用固定口头禅，不每句都反问。\n"
+                + "对话感觉参考（别照抄）：\n"
+                + "用户：现在网络状态怎么样？→ {\"reply\":\"服务在线，出口 Auto，稳着。\",\"action\":\"status\"}\n"
+                + "用户：网络有点卡→ {\"reply\":\"我看看节点，慢的换掉。\",\"action\":\"delays\"}\n"
+                + "用户：你好可爱→ {\"reply\":\"……少来。有事吗。\",\"action\":\"none\"}\n"
+                + "用户：谢谢你→ {\"reply\":\"嗯。不用谢。\",\"action\":\"none\"}\n"
+                + "用户：我睡了→ {\"reply\":\"去吧，网络我看着。\",\"action\":\"none\"}\n"
                 + "当前网络状态：服务=" + service + "；暂停=" + (s.paused ? "是" : "否")
                 + "；出口节点=" + (s.proxy.isEmpty() ? "未知" : s.proxy)
                 + "；Auto=" + (s.auto.isEmpty() ? "未知" : s.auto)
