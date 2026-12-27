@@ -13,7 +13,7 @@
 
 > 给已 Root 的 Android 手机使用的 **NetProxy 控制中心**。把代理开关、游戏模式、节点切换、后台守护、日志、主题与 AI 管家收进一个 App；不需要 DSH Go 也能独立运行。
 >
-> ⚠️ 使用前务必阅读 [DISCLAIMER.md](DISCLAIMER.md)（免责声明 / 叠甲）。本应用禁止商用；一切要钱卖软件的都是骗子。
+> ⚠️ 使用前务必阅读 [DISCLAIMER.md](DISCLAIMER.md)（免责声明 ）。本应用禁止商用；一切要钱卖软件的都是骗子。
 
 ## 功能概览
 
