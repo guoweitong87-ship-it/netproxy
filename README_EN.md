@@ -7,13 +7,21 @@
 [![Stars](https://img.shields.io/github/stars/guoweitong87-ship-it/netproxy?color=00b4d8)](https://github.com/guoweitong87-ship-it/netproxy/stargazers)
 [![Android](https://img.shields.io/badge/Android-6.0%2B-3DDC84?logo=android&logoColor=white)](#requirements)
 
-**Current version: 4.3.3 (versionCode 433)** · Android 6.0+ (API 23–37) · Rooted devices
+**Current version: 6.2.0 (versionCode 620)** · Android 6.0+ (API 23–37) · Rooted devices
 
 > A control center for **NetProxy** on rooted Android phones: proxy toggles, game mode, node switching, background guard, logs, themes and an AI butler — all in one app, without needing DSH Go.
 >
 > ⚠️ Read [DISCLAIMER_EN.md](DISCLAIMER_EN.md) before use. No commercial use; anyone charging money for this software is a scammer.
 
 [Download latest APK and source zip (Releases)](https://github.com/guoweitong87-ship-it/netproxy/releases/latest)
+
+
+### What's new in 6.x
+- **Command-deck hero**: 288dp card with an orb and three rings behind the whale girl.
+- **Command deck**: type one line on the home screen to run locally (proxy on/off, game mode, switch node, diagnose, probe, weekly report, drill, node profile, connections, rollback, optimal) without an AI key.
+- **Autopilot**: when on, a status refresh restarts NetProxy if it is not ready (and not manually paused).
+- **New features**: network copilot, experience score & weekly report, event automation (Wi-Fi SSID / foreground app / DNS failures / dryrun), diagnosis, LAN web console (random token), config share code (FY1. checksum), config transaction snapshots, fire drill (health-check / live injection), privacy leak check, VPN channel conflict, node profile, connections board, WebDAV sync.
+- **All screens rebuilt**: home, more, chat, logs rewritten; bottom nav is a floating dock.
 
 ## Features
 

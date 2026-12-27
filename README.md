@@ -9,13 +9,21 @@
 [![Last commit](https://img.shields.io/github/last-commit/guoweitong87-ship-it/netproxy?color=00b4d8)](https://github.com/guoweitong87-ship-it/netproxy/commits/main)
 
 
-**当前版本：4.3.3（versionCode 433）** · Android 6.0+ · 已 Root 设备 · 控制台 + 自动化 + AI 管家
+**当前版本：6.2.0（versionCode 620）** · Android 6.0+ · 已 Root 设备 · 指挥舱界面 + 自动化 + AI 管家
 
 [下载最新 APK 与源码包（Releases）](https://github.com/guoweitong87-ship-it/netproxy/releases/latest)
 
 > 给已 Root 的 Android 手机使用的 **NetProxy 控制中心**。把代理开关、游戏模式、节点切换、后台守护、日志、主题与 AI 管家收进一个 App；不需要 DSH Go 也能独立运行。
 >
 > ⚠️ 使用前务必阅读 [DISCLAIMER.md](DISCLAIMER.md)（免责声明 ）。本应用禁止商用；一切要钱卖软件的都是骗子。
+
+
+### 6.x 新界面与新能力
+- **指挥舱主视觉**：288dp 深空卡片，背后光球与三层光环，鲸鱼娘立绘靠右。
+- **指挥台**：首页输入一句话本地执行（开/关代理、游戏模式、切到某节点、诊断、测速、周报、体检、节点画像、连接看板、回滚、最优），不需要 AI Key。
+- **自动驾驶**：开着时状态刷新发现 NetProxy 没就绪（且非手动暂停）会自动重启服务并重读。
+- **革新实验**：网络副驾、体验评分与周报、事件自动化（WiFi SSID / 前台应用 / DNS 失败 / dryrun）、网络诊断、局域网网页控制台（随机 token）、配置分享码（FY1. 校验）、配置事务快照、消防演习（体检式 / 真实注入）、隐私泄漏体检、VPN 通道冲突、节点画像、连接看板、WebDAV 同步。
+- **全部页面重排**：首页、更多功能、聊天、日志四页重写，底部导航改悬浮胶囊。
 
 ## 功能概览
 
