@@ -235,9 +235,9 @@ final class ChatPage {
 
         new Thread(new Runnable() {
             @Override public void run() {
-                String replyText;
+                String replyText = "";
                 String action = "none";
-                String result = "";
+                StringBuilder resultBuilder = new StringBuilder();
                 try {
                     JSONArray messages = new JSONArray();
                     JSONObject sys = new JSONObject();
@@ -245,15 +245,41 @@ final class ChatPage {
                     sys.put("content", systemPrompt());
                     messages.put(sys);
                     for (int i = 0; i < hist.length(); i++) messages.put(hist.get(i));
-                    Reply parsed = parse(ai.chat(messages));
-                    replyText = parsed.text;
-                    action = parsed.action;
-                    long t0 = System.currentTimeMillis();
-                    result = execute(action);
-                    if (!result.isEmpty()) result = result + "（" + (System.currentTimeMillis() - t0) + "ms）";
+                    // 智能体循环：模型可以连续观察—决策—行动，最多 5 轮
+                    int MAX_STEPS = 5;
+                    java.util.HashSet<String> done = new java.util.HashSet<String>();
+                    for (int step = 0; step < MAX_STEPS; step++) {
+                        final Reply parsed = parse(ai.chat(messages));
+                        replyText = parsed.text;
+                        action = parsed.action == null ? "none" : parsed.action.trim();
+                        if (action.isEmpty() || "none".equals(action)) break;
+                        if (done.contains(action)) break;
+                        done.add(action);
+                        final String stepNote = "（" + (step + 1) + "/" + MAX_STEPS + "）" + action;
+                        runOnUiThread(new Runnable() {
+                            @Override public void run() { thinking.setText("… " + stepNote); }
+                        });
+                        long t0 = System.currentTimeMillis();
+                        String obs = execute(action);
+                        String timed = obs == null ? "" : obs;
+                        if (!timed.isEmpty()) timed = timed + " (" + (System.currentTimeMillis() - t0) + "ms)";
+                        if (timed.isEmpty()) continue;
+                        if (resultBuilder.length() > 0) resultBuilder.append("\n");
+                        resultBuilder.append(timed);
+                        JSONObject asstMsg = new JSONObject();
+                        asstMsg.put("role", "assistant");
+                        asstMsg.put("content", "{\"reply\":\"\",\"action\":\"" + action.replace("\"", "'") + "\"}");
+                        messages.put(asstMsg);
+                        JSONObject obsMsg = new JSONObject();
+                        obsMsg.put("role", "user");
+                        obsMsg.put("content", "【系统观察】动作 " + action + " 的结果：\n" + timed
+                                + "\n请基于观察决定下一步：还需要动作就填下一个 action；不需要就 action=none，并在 reply 里给用户最终答复（说清判断、做了什么、下一步）。不要重复已做动作：" + done.toString());
+                        messages.put(obsMsg);
+                    }
                 } catch (Exception e) {
                     replyText = friendlyError(e);
                 }
+                String result = resultBuilder.toString();
                 final String finalReply = replyText;
                 final String finalResult = result;
                 final String finalAction = action;
@@ -398,7 +424,8 @@ final class ChatPage {
                 + (Extras.devMode(host)
                     ? "开发者模式已开启，额外允许：rules_set:条件规则全文；direct_add:包名；direct_remove:包名；clear_schedules；clear_delays。\n"
                     : "开发者模式未开启，规则类修改动作会被拒绝。\n")
-                + "日常闲聊不要动作；用户问网络、抱怨慢/卡/掉线时可以主动做只读诊断并按上面原则执行一两个对症且已授权的修复动作，做完简短说清你判断的原因和下一步。越权会被拒，不要绕过权限。"
+                + "日常闲聊不要动作；用户问网络、抱怨慢/卡/掉线时可以主动做只读诊断并按上面原则执行对症且已授权的修复动作，做完简短说清你判断的原因和下一步。越权会被拒，不要绕过权限。\n"
+                + "你是能多步行动的智能体：每轮只输出一个 JSON。action 不是 none 时系统会执行它，并在下一条消息把观察结果回给你；你可以据此继续判断并给下一个 action，最多 5 轮。不要重复同一个动作；最后不需要动作时 action=none，此时 reply 就是给用户的最终答复。先想清楚目标再动手，必要时先只读检查；证据不足就直说或问一个关键问题，不要编。\n"
                 + "上面「当前网络状态」是刚刚实时读到的，以它为准；最近日志和守护提示可能是旧记录，不要据此断言守护失败。"
                 + (I18n.isEnglish(host) ? "\nIMPORTANT: You must answer in English only. The \"reply\" field must be written in English, even if the user writes Chinese or past examples are Chinese. Do not use Chinese in reply." : "");
         if (Prefs.aiLogs(host)) {

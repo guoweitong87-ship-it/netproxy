@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.8.0 — 管家升级为观察-决策-行动智能体
+- 每次提问改成最多 5 轮的智能体循环：模型给出动作 → 系统执行 → 观察结果回传给模型 → 模型继续判断下一步，直到 action=none 才收尾；重复动作会被拦，气泡显示 (1/5) 当前步骤。
+- 系统提示新增智能体规则：先明确目标、看证据再动手，证据不足就问或直说，不编；每轮只输出一个动作，最终给用户说清判断、做了什么、下一步。
+
 ## 7.7.0 — 管家会先查证再下药
 - 提示词重写：先取证据（status/diagnose/logs/delays/profile/probe/score/connections/privacy/vpn/drill 只读检查），再按病因选 1–2 个对症动作；不再一律 optimize/self_repair；闲聊不乱动。
 - 单次回复可串联多个动作（action 用 | 分隔，最多 4 个，如 diagnose|restart_service、logs|delays|set_speed:节点名），按顺序执行并回显。
