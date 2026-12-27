@@ -474,8 +474,13 @@ final class Extras {
     }
 
     // ---------- 9.1 内核版本更新提醒 ----------
+    static String cleanKernel(String v) {
+        if (v == null) return "";
+        return v.trim().replaceAll("\\s+(true|false)$", "");
+    }
+
     static String kernelCurrent(Context c) {
-        return p(c).getString("kernelCurrent", "");
+        return cleanKernel(p(c).getString("kernelCurrent", ""));
     }
 
     static String kernelLatestTag(Context c) {
@@ -586,30 +591,52 @@ final class Extras {
 
     /** 检查内核是否有新版；notify=true 且首次发现该版本时发通知。返回给界面/用户看的说明。 */
     static String checkKernelUpdate(Context c, boolean notify) {
-        String cur = new NetProxyCore().kernelVersion();
+        String cur = cleanKernel(new NetProxyCore().kernelVersion());
         p(c).edit().putString("kernelCheckedAt", String.valueOf(System.currentTimeMillis())).commit();
         if (cur.isEmpty()) return "读不到当前内核版本（NetProxy 未运行或找不到内核）";
         String low = cur.toLowerCase();
         String repo = (low.contains("mihomo") || low.contains("meta")) ? "MetaCubeX/mihomo" : "SagerNet/sing-box";
         try {
-            HttpURLConnection hc = (HttpURLConnection) new URL("https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
-            hc.setConnectTimeout(8000);
-            hc.setReadTimeout(12000);
-            hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
-            int code = hc.getResponseCode();
-            InputStream in = code >= 400 ? hc.getErrorStream() : hc.getInputStream();
-            StringBuilder sb = new StringBuilder();
-            if (in != null) {
-                BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
-                String line;
-                while ((line = r.readLine()) != null) sb.append(line).append('\n');
-                r.close();
+            String tag = "";
+            String cache = p(c).getString("kernelCacheJson", "");
+            String etag = p(c).getString("kernelEtag", "");
+            String body = "";
+            int code = -1;
+            try {
+                HttpURLConnection hc = (HttpURLConnection) new URL(
+                        "https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
+                hc.setConnectTimeout(8000);
+                hc.setReadTimeout(12000);
+                hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
+                hc.setRequestProperty("Accept", "application/vnd.github+json");
+                if (!etag.isEmpty()) hc.setRequestProperty("If-None-Match", etag);
+                code = hc.getResponseCode();
+                body = readAll(code >= 400 ? hc.getErrorStream() : hc.getInputStream());
+                String newEtag = hc.getHeaderField("ETag");
+                hc.disconnect();
+                if (code == 304 && !cache.isEmpty()) {
+                    tag = new JSONObject(cache).optString("tag_name", "");
+                } else if (code == 200) {
+                    JSONObject j = new JSONObject(body);
+                    tag = j.optString("tag_name", "").trim();
+                    p(c).edit().putString("kernelCacheJson", body)
+                            .putString("kernelEtag", newEtag == null ? "" : newEtag).commit();
+                }
+            } catch (Exception e) {
+                code = -1;
             }
-            hc.disconnect();
-            if (code >= 400) return "检查失败：HTTP " + code;
-            JSONObject j = new JSONObject(sb.toString());
-            String tag = j.optString("tag_name", "").trim();
-            if (tag.isEmpty()) return "检查失败：没拿到最新版本号";
+            if (tag.isEmpty() && (code == 403 || code == 429 || code >= 500 || code == -1)) {
+                ReleaseInfo atom = fetchAtomRelease(c, repo);
+                if (atom != null && !atom.tag.isEmpty()) tag = atom.tag;
+            }
+            if (tag.isEmpty() && (code == 403 || code == 429) && !cache.isEmpty()) {
+                tag = new JSONObject(cache).optString("tag_name", "").trim();
+            }
+            if (tag.isEmpty()) {
+                if (code == 403 || code == 429)
+                    return "检查失败：HTTP " + code + "（GitHub API 限流，稍后再试）";
+                return "检查失败：HTTP " + code;
+            }
             p(c).edit().putString("kernelLatest", tag).putString("kernelCurrent", cur).commit();
             boolean newer = compareVer(tag, cur) > 0;
             if (newer) {
