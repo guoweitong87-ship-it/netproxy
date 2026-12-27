@@ -1,5 +1,9 @@
 # Changelog
 
+## 8.3.0 — 管家流式输出
+- 原生工具调用轮次改用 SSE 流式（stream=true），边生成边把输出显示在进度卡「· 写：…」一行，每 250ms 刷新一次。
+- 流式聚合 content 与 tool_calls（按 index 拼 id/name/arguments），保持 6 轮智能体循环；接口若拒绝 tools 或流式失败仍回退旧 JSON 协议。
+
 ## 8.2.0 — 管家接入原生工具调用与修复后验证
 - 管家请求支持 OpenAI 兼容的 `tools` 函数调用：模型可直接调用 net_status、net_diagnose、read_logs、node_delays、probe_nodes、score_nodes、node_profile、connections_board、privacy_check、vpn_check、network_drill、restart_service、self_repair、config_repair、optimize、rollback、clear_pause、proxy_on/off、game_on/off、list_nodes、set_speed、set_proxy、run_action、remember、schedule。
 - 接口不支持 tools（返回 400/unsupported）时自动退回原来的 JSON 文本协议；返回原生 tool_calls 时按 tool_call_id 回传观察结果，继续下一轮。

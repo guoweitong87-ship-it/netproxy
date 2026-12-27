@@ -7,6 +7,10 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 8.3.0 — Streaming butler output
+- Native tool-calling rounds now use SSE streaming (stream=true); generated text appears live in the progress card on a "writing: …" line, refreshed every 250 ms.
+- Streams aggregate content and tool_calls (id/name/arguments by index) while keeping the 6-round agent loop; endpoints rejecting tools or streaming still fall back to the JSON protocol.
+
 ## 8.2.0 — Native tool calling and post-fix verification for the butler
 - Butler requests now send OpenAI-compatible `tools`: the model can call net_status, net_diagnose, read_logs, node_delays, probe_nodes, score_nodes, node_profile, connections_board, privacy_check, vpn_check, network_drill, restart_service, self_repair, config_repair, optimize, rollback, clear_pause, proxy_on/off, game_on/off, list_nodes, set_speed, set_proxy, run_action, remember, schedule directly.
 - Endpoints that reject tools (400/unsupported) automatically fall back to the JSON text protocol; native tool_calls get observations back via tool_call_id and continue the loop.

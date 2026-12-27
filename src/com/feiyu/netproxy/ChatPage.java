@@ -269,7 +269,25 @@ final class ChatPage {
                         JSONObject nativeMsg = null;
                         if (toolsEnabled) {
                             try {
-                                nativeMsg = ai.chatMessage(messages, toolDefs());
+                                final StringBuilder sBuf = new StringBuilder();
+                                final long[] lastUi = new long[] { 0 };
+                                nativeMsg = ai.chatMessageStream(messages, toolDefs(), new AiManager.StreamCb() {
+                                    @Override public void onDelta(String d, String r) {
+                                        if (d == null || d.isEmpty()) return;
+                                        sBuf.append(d);
+                                        long now = System.currentTimeMillis();
+                                        if (now - lastUi[0] > 250) {
+                                            lastUi[0] = now;
+                                            final String tail = shortLine(sBuf.toString(), 44);
+                                            runOnUiThread(new Runnable() {
+                                                @Override public void run() {
+                                                    renderProgress(thinking, progress, turnStart, eta[0]);
+                                                    thinking.append("\n· 写：" + tail);
+                                                }
+                                            });
+                                        }
+                                    }
+                                });
                             } catch (Exception te) {
                                 String em = te.getMessage() == null ? "" : te.getMessage().toLowerCase();
                                 if (em.contains("tool") || em.contains("function") || em.contains("400")
