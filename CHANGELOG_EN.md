@@ -7,6 +7,11 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 8.2.0 — Native tool calling and post-fix verification for the butler
+- Butler requests now send OpenAI-compatible `tools`: the model can call net_status, net_diagnose, read_logs, node_delays, probe_nodes, score_nodes, node_profile, connections_board, privacy_check, vpn_check, network_drill, restart_service, self_repair, config_repair, optimize, rollback, clear_pause, proxy_on/off, game_on/off, list_nodes, set_speed, set_proxy, run_action, remember, schedule directly.
+- Endpoints that reject tools (400/unsupported) automatically fall back to the JSON text protocol; native tool_calls get observations back via tool_call_id and continue the loop.
+- Context window now carries the last 24 messages (was 12); prompt asks the model to re-check status/diagnose after repair actions and switch plans if still broken.
+
 ## 8.1.2 — Butler model capability handling for strong models
 - Output cap 2048→4096 tokens, read timeout 90s→120s, agent loop up to 6 rounds; normal models use temperature 0.4.
 - When a reasoning model returns only reasoning_content and empty content, the thinking text is no longer used as the answer; it errors clearly so you can retry or switch models. Any OpenAI-style model name works (gpt6.3a, cl5.6, df4.1f1214 etc.).

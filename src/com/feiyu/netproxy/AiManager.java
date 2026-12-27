@@ -39,14 +39,21 @@ public final class AiManager {
     }
 
     public String chat(JSONArray messages) throws Exception {
-        try { return chatOnce(messages); }
+        JSONObject msg = chatMessage(messages, null);
+        String content = msg.optString("content", "");
+        return content == null ? "" : content;
+    }
+
+    /** 发送对话（可带 tools 原生函数定义），返回 choices[0].message。 */
+    public JSONObject chatMessage(JSONArray messages, JSONArray tools) throws Exception {
+        try { return chatMessageOnce(messages, tools); }
         catch (java.io.IOException e) {
             try { Thread.sleep(800); } catch (InterruptedException ignored) {}
-            return chatOnce(messages);
+            return chatMessageOnce(messages, tools);
         }
     }
 
-    private String chatOnce(JSONArray messages) throws Exception {
+    private JSONObject chatMessageOnce(JSONArray messages, JSONArray tools) throws Exception {
         String key = getApiKey();
         if (key.isEmpty()) throw new Exception("还没配置 API Key，点右上角「设置」");
         String base = getBaseUrl();
@@ -63,13 +70,16 @@ public final class AiManager {
         String model = getModel().isEmpty() ? "deepseek-reasoner" : getModel();
         body.put("model", model);
         body.put("messages", messages);
-        // 推理模型不支持 temperature，按模型名区分；普通模型用较低温度减少格式跑偏
         String lowerModel = model.toLowerCase(java.util.Locale.US);
-        if (!lowerModel.contains("reasoner") && !lowerModel.contains("r1") && !lowerModel.contains("o1") && !lowerModel.contains("o3")) {
+        if (!lowerModel.contains("reasoner") && !lowerModel.contains("r1") && !lowerModel.contains("o1") && !lowerModel.contains("o3") && !lowerModel.contains("o4")) {
             body.put("temperature", 0.4);
         }
         body.put("max_tokens", 4096);
         body.put("stream", false);
+        if (tools != null && tools.length() > 0) {
+            body.put("tools", tools);
+            body.put("tool_choice", "auto");
+        }
         OutputStream os = c.getOutputStream();
         os.write(body.toString().getBytes(StandardCharsets.UTF_8));
         os.close();
@@ -92,15 +102,16 @@ public final class AiManager {
         JSONArray choices = raw.optJSONArray("choices");
         if (choices == null || choices.length() == 0) throw new Exception("API 没有返回内容");
         JSONObject msg = choices.getJSONObject(0).optJSONObject("message");
-        if (msg == null) return "";
-        String content = msg.optString("content", "");
-        if (content == null) content = "";
-        content = content.trim();
-        if (content.isEmpty()) {
-            // 推理内容不是回答，不能拿来冒充回复
-            throw new Exception("模型返回为空（可能只给了思考内容），请重试或换模型");
+        if (msg == null) throw new Exception("API 没有返回内容");
+        // content 可能为空（工具调用）；纯文本使用时再判断
+        if (!msg.has("tool_calls") || msg.optJSONArray("tool_calls") == null
+                || msg.optJSONArray("tool_calls").length() == 0) {
+            String content = msg.optString("content", "");
+            if (content == null || content.trim().isEmpty()) {
+                throw new Exception("模型返回为空（可能只给了思考内容），请重试或换模型");
+            }
         }
-        return content;
+        return msg;
     }
 
     /** 从 /models 拉取可用模型列表（OpenAI 兼容接口）。 */

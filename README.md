@@ -9,7 +9,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/guoweitong87-ship-it/netproxy?color=00b4d8)](https://github.com/guoweitong87-ship-it/netproxy/commits/main)
 
 
-**当前版本：8.1.2（versionCode 812）** · Android 6.0+ · 已 Root 设备 · 指挥舱界面 + 自动化 + AI 管家
+**当前版本：8.2.0（versionCode 820）** · Android 6.0+ · 已 Root 设备 · 指挥舱界面 + 自动化 + AI 管家
 
 [下载最新 APK 与源码包（Releases）](https://github.com/guoweitong87-ship-it/netproxy/releases/latest)
 
@@ -19,7 +19,7 @@
 
 
 ### 8.x 最新能力
-- **AI 管家升级成智能体**：每次提问最多 5 轮「观察 → 判断 → 行动」，动作结果会回传给模型继续分析；先查证再下药（诊断、日志、延迟、节点画像、隐私体检、连接看板可组合调用），不再一律「重启 / 全面优化」。
+- **AI 管家升级成智能体**：原生 tools 函数调用 + 最多 6 轮「观察 → 判断 → 行动」，动作结果会回传给模型继续分析；先查证再下药（诊断、日志、延迟、节点画像、隐私体检、连接看板可组合调用），不再一律「重启 / 全面优化」。
 - **进度卡**：等待时显示「处理中 Ns · 预计还要 ~Ns」，逐行列出模型的中间判断、正在执行的动作和每步结果。
 - **隐私泄漏体检加强**：出口 IP 多源回退并带城市/ISP；节点地区与出口国家对照；系统是否被 VPN 接管、系统 DNS 服务器；IPv6 专用接口检测并对照归属；系统 DNS 解析与 Cloudflare DoH 结果对照；顶部给出结论与需注意项。
 - **主题系统重做**：日间/夜间两套色盘 + 跟随系统；五档强调色（青 / 紫 / 粉 / 绿 / 橙）全部走主题属性，切换全局生效；选色窗带色点与勾选。

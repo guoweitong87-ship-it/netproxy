@@ -1,5 +1,10 @@
 # Changelog
 
+## 8.2.0 — 管家接入原生工具调用与修复后验证
+- 管家请求支持 OpenAI 兼容的 `tools` 函数调用：模型可直接调用 net_status、net_diagnose、read_logs、node_delays、probe_nodes、score_nodes、node_profile、connections_board、privacy_check、vpn_check、network_drill、restart_service、self_repair、config_repair、optimize、rollback、clear_pause、proxy_on/off、game_on/off、list_nodes、set_speed、set_proxy、run_action、remember、schedule。
+- 接口不支持 tools（返回 400/unsupported）时自动退回原来的 JSON 文本协议；返回原生 tool_calls 时按 tool_call_id 回传观察结果，继续下一轮。
+- 上下文带最近 24 条（原 12 条）；提示词要求修复类动作后再读状态/诊断验证，没修好就换方案。
+
 ## 8.1.2 — 管家模型能力适配（面向强模型）
 - 回复上限 2048→4096 tokens，读超时 90s→120s，智能体循环最多 5→6 轮；普通模型 temperature 0.4。
 - 推理模型只给 reasoning_content、content 为空时不再把思考内容当回答，会明确报错让人重试或换模型；兼容任意 OpenAI 格式的模型名（gpt6.3a、cl5.6、df4.1f1214 之类都可直接填）。

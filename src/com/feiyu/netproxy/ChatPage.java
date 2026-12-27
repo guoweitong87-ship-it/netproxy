@@ -63,7 +63,7 @@ final class ChatPage {
     private NetProxyCore core;
     private File historyFile;
     private static final int MAX_HISTORY = 80;
-    private static final int MAX_CONTEXT = 12;
+    private static final int MAX_CONTEXT = 24;
     private static final int MAX_MSG_CHARS = 8000;
     private final JSONArray history = new JSONArray();
     private boolean sending = false;
@@ -263,13 +263,83 @@ final class ChatPage {
                     long chatSum = 0, actSum = 0;
                     int acted = 0;
                     java.util.HashSet<String> done = new java.util.HashSet<String>();
+                    boolean toolsEnabled = true;
                     for (int step = 0; step < MAX_STEPS; step++) {
                         long c0 = System.currentTimeMillis();
-                        final Reply parsed = parse(ai.chat(messages));
-                        long chatMs = System.currentTimeMillis() - c0;
-                        chatSum += chatMs;
-                        replyText = parsed.text;
-                        action = parsed.action == null ? "none" : parsed.action.trim();
+                        JSONObject nativeMsg = null;
+                        if (toolsEnabled) {
+                            try {
+                                nativeMsg = ai.chatMessage(messages, toolDefs());
+                            } catch (Exception te) {
+                                String em = te.getMessage() == null ? "" : te.getMessage().toLowerCase();
+                                if (em.contains("tool") || em.contains("function") || em.contains("400")
+                                        || em.contains("unsupported") || em.contains("invalid")) {
+                                    toolsEnabled = false;
+                                } else {
+                                    throw te;
+                                }
+                            }
+                        }
+                        chatSum += System.currentTimeMillis() - c0;
+                        if (nativeMsg != null) {
+                            JSONArray tcs = nativeMsg.optJSONArray("tool_calls");
+                            String content = nativeMsg.optString("content", "").trim();
+                            if (tcs != null && tcs.length() > 0) {
+                                if (!content.isEmpty()) {
+                                    synchronized (progress) { progress.append("· 想：").append(shortLine(content, 36)).append("\n"); }
+                                }
+                                JSONObject keep = new JSONObject();
+                                keep.put("role", "assistant");
+                                keep.put("content", content);
+                                keep.put("tool_calls", tcs);
+                                messages.put(keep);
+                                for (int ci = 0; ci < tcs.length(); ci++) {
+                                    JSONObject tc = tcs.optJSONObject(ci);
+                                    if (tc == null) continue;
+                                    String id = tc.optString("id", "call_" + ci);
+                                    JSONObject fn = tc.optJSONObject("function");
+                                    String name = fn == null ? "" : fn.optString("name", "");
+                                    String argStr = fn == null ? "" : fn.optString("arguments", "");
+                                    JSONObject args = new JSONObject();
+                                    try { if (!argStr.trim().isEmpty()) args = new JSONObject(argStr); } catch (Exception ignored) {}
+                                    String label = name;
+                                    if (args.has("action")) label += "(" + args.optString("action") + ")";
+                                    else if (args.has("node")) label += "(" + args.optString("node") + ")";
+                                    synchronized (progress) { progress.append("· 做：").append(label).append("\n"); }
+                                    renderProgress(thinking, progress, turnStart, eta[0]);
+                                    long t0 = System.currentTimeMillis();
+                                    String obs = runTool(name, args);
+                                    long actMs = System.currentTimeMillis() - t0;
+                                    actSum += actMs; acted++;
+                                    String timed = obs == null ? "" : obs;
+                                    if (!timed.isEmpty()) timed = timed + " (" + actMs + "ms)";
+                                    synchronized (progress) {
+                                        progress.append("  ✓ ").append(shortLine(timed.isEmpty() ? "完成" : timed, 44)).append("\n");
+                                        eta[0] = estimate(chatSum, actSum, acted);
+                                    }
+                                    renderProgress(thinking, progress, turnStart, eta[0]);
+                                    if (!timed.isEmpty()) {
+                                        if (resultBuilder.length() > 0) resultBuilder.append("\n");
+                                        resultBuilder.append(timed);
+                                    }
+                                    JSONObject tm = new JSONObject();
+                                    tm.put("role", "tool");
+                                    tm.put("tool_call_id", id);
+                                    tm.put("content", timed.isEmpty() ? "完成" : timed);
+                                    messages.put(tm);
+                                }
+                                continue;
+                            } else {
+                                replyText = content;
+                                Reply parsed = parse(content);
+                                replyText = parsed.text;
+                                action = parsed.action == null ? "none" : parsed.action.trim();
+                            }
+                        } else {
+                            Reply parsed = parse(ai.chat(messages));
+                            replyText = parsed.text;
+                            action = parsed.action == null ? "none" : parsed.action.trim();
+                        }
                         boolean blank = replyText == null || replyText.replace("…", "").replace(".", "").replace("。", "").replace("？", "").replace("?", "").trim().isEmpty();
                         if (blank && "none".equals(action)) {
                             if (step < MAX_STEPS - 1) {
@@ -348,6 +418,97 @@ final class ChatPage {
         }).start();
     }
 
+
+
+    private JSONObject mkTool(String name, String desc, String[] params) throws Exception {
+        JSONObject f = new JSONObject();
+        f.put("name", name);
+        f.put("description", desc);
+        JSONObject schema = new JSONObject();
+        schema.put("type", "object");
+        JSONObject props = new JSONObject();
+        for (int i = 0; params != null && i < params.length; i++) {
+            JSONObject p = new JSONObject();
+            p.put("type", "string");
+            p.put("description", params[i]);
+            props.put(params[i], p);
+        }
+        schema.put("properties", props);
+        if (params != null && params.length > 0) {
+            JSONArray req = new JSONArray();
+            for (String p : params) req.put(p);
+            schema.put("required", req);
+        }
+        f.put("parameters", schema);
+        JSONObject t = new JSONObject();
+        t.put("type", "function");
+        t.put("function", f);
+        return t;
+    }
+
+    private JSONArray toolDefs() throws Exception {
+        JSONArray a = new JSONArray();
+        a.put(mkTool("net_status", "查看 NetProxy 服务、出口节点、暂停与游戏模式状态", null));
+        a.put(mkTool("net_diagnose", "只读网络体检，返回问题列表与建议", null));
+        a.put(mkTool("read_logs", "读取最近运行日志", null));
+        a.put(mkTool("node_delays", "读取节点延迟历史", null));
+        a.put(mkTool("probe_nodes", "实时测速并给出节点体验报告", null));
+        a.put(mkTool("score_nodes", "读取节点体验评分与周报", null));
+        a.put(mkTool("node_profile", "按地区做节点画像，标出到期/流量伪节点", null));
+        a.put(mkTool("connections_board", "查看当前活动连接与流量排行", null));
+        a.put(mkTool("privacy_check", "隐私泄漏体检：出口 IP/国家、IPv6、DNS、VPN 接管", null));
+        a.put(mkTool("vpn_check", "检查是否被其他 VPN 抢占通道", null));
+        a.put(mkTool("network_drill", "只读网络消防体检", null));
+        a.put(mkTool("restart_service", "重启 NetProxy 服务", null));
+        a.put(mkTool("self_repair", "一键自修复", null));
+        a.put(mkTool("config_repair", "配置修复（改前自动快照）", null));
+        a.put(mkTool("optimize", "一键最优配置（修配置+清暂停+选最快节点）", null));
+        a.put(mkTool("rollback", "回滚到 .bak 备份", null));
+        a.put(mkTool("clear_pause", "清除代理暂停状态", null));
+        a.put(mkTool("proxy_on", "开启代理", null));
+        a.put(mkTool("proxy_off", "关闭代理", null));
+        a.put(mkTool("game_on", "开启游戏模式", null));
+        a.put(mkTool("game_off", "关闭游戏模式", null));
+        a.put(mkTool("list_nodes", "列出 Auto 组节点", null));
+        a.put(mkTool("set_speed", "切换 Speed 节点", new String[] { "node" }));
+        a.put(mkTool("set_proxy", "切换 Proxy 节点（Auto 或节点名）", new String[] { "node" }));
+        a.put(mkTool("run_action", "执行任意已支持的动作字符串", new String[] { "action" }));
+        a.put(mkTool("remember", "记住用户偏好", new String[] { "text" }));
+        a.put(mkTool("schedule", "设定时任务", new String[] { "time", "action" }));
+        return a;
+    }
+
+    private String runTool(String name, JSONObject args) {
+        if (name == null) return "";
+        if ("net_status".equals(name)) return execute("status");
+        if ("net_diagnose".equals(name)) return execute("diagnose");
+        if ("read_logs".equals(name)) return execute("logs");
+        if ("node_delays".equals(name)) return execute("delays");
+        if ("probe_nodes".equals(name)) return execute("probe");
+        if ("score_nodes".equals(name)) return execute("score");
+        if ("node_profile".equals(name)) return execute("profile");
+        if ("connections_board".equals(name)) return execute("connections");
+        if ("privacy_check".equals(name)) return execute("privacy");
+        if ("vpn_check".equals(name)) return execute("vpn");
+        if ("network_drill".equals(name)) return execute("drill");
+        if ("restart_service".equals(name)) return execute("restart_service");
+        if ("self_repair".equals(name)) return execute("self_repair");
+        if ("config_repair".equals(name)) return execute("config_repair");
+        if ("optimize".equals(name)) return execute("optimize");
+        if ("rollback".equals(name)) return execute("rollback");
+        if ("clear_pause".equals(name)) return execute("clear_pause");
+        if ("proxy_on".equals(name)) return execute("proxy_on");
+        if ("proxy_off".equals(name)) return execute("proxy_off");
+        if ("game_on".equals(name)) return execute("game_on");
+        if ("game_off".equals(name)) return execute("game_off");
+        if ("list_nodes".equals(name)) return execute("list_nodes");
+        if ("set_speed".equals(name)) return execute("set_speed:" + args.optString("node"));
+        if ("set_proxy".equals(name)) return execute("set_proxy:" + args.optString("node"));
+        if ("run_action".equals(name)) return execute(args.optString("action"));
+        if ("remember".equals(name)) return execute("remember:" + args.optString("text"));
+        if ("schedule".equals(name)) return execute("schedule:" + args.optString("time") + " " + args.optString("action"));
+        return execute(name);
+    }
 
     private String shortLine(String s, int max) {
         if (s == null) return "";
@@ -498,6 +659,8 @@ final class ChatPage {
                     ? "开发者模式已开启，额外允许：rules_set:条件规则全文；direct_add:包名；direct_remove:包名；clear_schedules；clear_delays。\n"
                     : "开发者模式未开启，规则类修改动作会被拒绝。\n")
                 + "日常闲聊不要动作；用户问网络、抱怨慢/卡/掉线时可以主动做只读诊断并按上面原则执行对症且已授权的修复动作，做完简短说清你判断的原因和下一步。越权会被拒，不要绕过权限。\n"
+                + "如果接口支持原生工具（tools），优先直接调用提供的工具（可一次调多个）；否则按下面的 JSON 协议输出。\n"
+                + "修复类动作做完后，尽量再读一次状态或诊断来验证结果；没修好就换方案，别只凭动作成功回执下结论。\n"
                 + "你是能多步行动的智能体：每轮只输出一个 JSON。action 不是 none 时系统会执行它，并在下一条消息把观察结果回给你；你可以据此继续判断并给下一个 action，最多 6 轮。不要重复同一个动作；最后不需要动作时 action=none，此时 reply 就是给用户的最终答复。先想清楚目标再动手，必要时先只读检查；证据不足就直说或问一个关键问题，不要编。\n"
                 + "上面「当前网络状态」是刚刚实时读到的，以它为准；最近日志和守护提示可能是旧记录，不要据此断言守护失败。"
                 + (I18n.isEnglish(host) ? "\nIMPORTANT: You must answer in English only. The \"reply\" field must be written in English, even if the user writes Chinese or past examples are Chinese. Do not use Chinese in reply." : "");
