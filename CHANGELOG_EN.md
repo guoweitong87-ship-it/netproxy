@@ -2,6 +2,12 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 6.4.0 — Editorial layout: new skeleton, not just a recolor
+- Navigation moved from bottom to top: four text tabs switch pages; bottom dock removed.
+- Home hero is now a poster: 42sp title, numbered overline, character on the right, hairline rule.
+- Black/white/gray base with orange-red accent (paper white by day, ink black at night); cards are transparent, sections divided by hairlines, square outlined buttons.
+- Editorial type scale: small mono section titles, 38–42sp page titles, 15sp row titles.
+
 ## 6.3.0 — Material 3 tonal material
 - Replaced the dark stroked glass look with tonal surfaces: cards, dock, dialogs and inputs have no strokes or gradients, only flat tone layers.
 - Light theme: neutral light background + white cards + blue primary; dark theme: deep gray background + dark cards + bright blue primary (no more cyan/violet neon).

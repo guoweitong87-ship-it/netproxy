@@ -75,81 +75,63 @@
         <FrameLayout
             android:id="@+id/heroCard"
             android:layout_width="match_parent"
-            android:layout_height="288dp"
-            android:layout_marginTop="14dp"
+            android:layout_height="300dp"
+            android:layout_marginTop="10dp"
             android:background="@drawable/bg_hero"
             android:clickable="true"
             android:focusable="true">
 
             <ImageView
                 android:id="@+id/whaleGirl"
-                android:layout_width="150dp"
-                android:layout_height="268dp"
+                android:layout_width="148dp"
+                android:layout_height="300dp"
                 android:layout_gravity="end|bottom"
-                android:paddingTop="8dp"
-                android:paddingBottom="2dp"
-                android:paddingEnd="2dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="6dp"
                 android:src="@drawable/whale_girl"
                 android:scaleType="fitCenter"
                 android:contentDescription="鲸鱼娘" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/bg_hero_fade" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical"
-                android:paddingLeft="22dp"
-                android:paddingTop="24dp"
-                android:paddingRight="164dp"
-                android:paddingBottom="20dp">
+                android:paddingLeft="0dp"
+                android:paddingTop="14dp"
+                android:paddingRight="146dp"
+                android:paddingBottom="14dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="DAFEIYU · NETPROXY"
-                    android:textColor="?attr/accentColor"
-                    android:textSize="10sp"
-                    android:letterSpacing="0.2"
+                    android:text="NO.06 / NETPROXY"
+                    android:textColor="@color/muted"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.16"
                     android:fontFamily="monospace" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="6dp"
                     android:text="鲸鱼代理"
                     android:textColor="@color/text"
-                    android:textSize="34sp"
+                    android:textSize="42sp"
                     android:fontFamily="sans-serif-light"
-                    android:letterSpacing="0.03"
-                    android:lineSpacingExtra="2dp"
-                    android:maxLines="2" />
+                    android:lineSpacingExtra="-4dp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="10dp"
                     android:text="大肥鱼（鲸鱼娘）· 自动选路"
                     android:textColor="@color/muted"
-                    android:textSize="12sp"
-                    android:letterSpacing="0.05" />
+                    android:textSize="12sp" />
 
                 <Space
                     android:layout_width="1dp"
                     android:layout_height="0dp"
                     android:layout_weight="1" />
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="10dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_chip" android:paddingLeft="9dp" android:paddingRight="9dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="LIVE" android:textColor="?attr/accentColor" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.12" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="6dp" android:background="@drawable/bg_chip" android:paddingLeft="9dp" android:paddingRight="9dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="AUTO ROUTE" android:textColor="@color/muted" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.12" />
-                </LinearLayout>
 
                 <TextView
                     android:id="@+id/txtMood"
@@ -158,18 +140,24 @@
                     android:maxWidth="210dp"
                     android:text="网络交给我，你玩你的。"
                     android:textColor="@color/text"
-                    android:textSize="15sp"
+                    android:textSize="14sp"
                     android:lineSpacingExtra="3dp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="8dp"
                     android:text="溟月 · 点击看署名"
                     android:textColor="@color/muted"
-                    android:textSize="10sp" />
+                    android:textSize="10sp"
+                    android:fontFamily="monospace" />
             </LinearLayout>
         </FrameLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/stroke" />
 
         <TextView
             android:id="@+id/txtKernelNotice"

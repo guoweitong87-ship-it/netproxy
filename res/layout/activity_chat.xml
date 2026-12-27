@@ -36,8 +36,8 @@
             android:layout_weight="1"
             android:orientation="vertical"
             android:layout_marginLeft="12dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ABYSS / BUTLER" android:textColor="?attr/accentColor" android:textSize="10sp" android:letterSpacing="0.2" android:fontFamily="monospace" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="大肥鱼 · 管家" android:textColor="@color/text" android:textSize="20sp" android:fontFamily="sans-serif-medium" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DIALOGUE / BUTLER" android:textColor="?attr/accentColor" android:textSize="10sp" android:letterSpacing="0.2" android:fontFamily="monospace" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="大肥鱼 · 管家" android:textColor="@color/text" android:textSize="26sp" android:fontFamily="sans-serif-medium" />
             <TextView android:id="@+id/chatModel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="模型未配置" android:textColor="@color/muted" android:textSize="11sp" />
         </LinearLayout>
 

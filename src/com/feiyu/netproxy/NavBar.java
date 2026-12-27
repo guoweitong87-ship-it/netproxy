@@ -11,14 +11,13 @@ final class NavBar {
 
     static void bindPager(final Activity a, final PagerLayout pager) {
         int[] items = new int[] { R.id.navHome, R.id.navMore, R.id.navChat, R.id.navLog };
-        int[] icons = new int[] { R.id.navHomeIcon, R.id.navMoreIcon, R.id.navChatIcon, R.id.navLogIcon };
         int[] texts = new int[] { R.id.navHomeText, R.id.navMoreText, R.id.navChatText, R.id.navLogText };
         final int accent = a.getResources().getColor(R.color.accent, a.getTheme());
         final int muted = a.getResources().getColor(R.color.muted, a.getTheme());
         final ImageView[] ic = new ImageView[items.length];
         final TextView[] tx = new TextView[items.length];
         for (int i = 0; i < items.length; i++) {
-            ic[i] = (ImageView) a.findViewById(icons[i]);
+            ic[i] = null;
             tx[i] = (TextView) a.findViewById(texts[i]);
         }
         pager.setOnPageChangedListener(new PagerLayout.OnPageChangedListener() {
