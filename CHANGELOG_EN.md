@@ -2,6 +2,14 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 5.0.0 — New: copilot, experience scores, event automation, diagnosis, LAN console, share code
+- Network copilot: analyses success rate and latency per app/node, suggests node switches / avoiding bad nodes / a preferred node; applies Speed only after you confirm.
+- Experience score & weekly report: samples every 5 minutes (or tap "Probe"), scores nodes 0–100 by success rate and latency, shows a 7-day ranking.
+- Event automation: condition daemon now also triggers on a specific Wi-Fi SSID, a foreground app, and recent DNS failure count, plus dryrun=1 to log without acting.
+- Diagnosis: one pass over service, exit, Auto/Speed, pause, root, script version and log errors, returns issue list + one-step fix; AI butler gets a diagnose action.
+- LAN web console: a local web page with a random token; a browser on the same LAN can view state, toggle proxy/game mode, restart and self-repair; stops when the app closes.
+- Config share code: packs rules, schedules, AI memory and game list into a FY1. code with a SHA-256 checksum verified on import.
+
 ## 4.3.1 — Atom fallback tag & English dialog title
 - When GitHub API is rate-limited and the app falls back to releases.atom, take the version from the `/releases/tag/<tag>` link (URL-decoded) instead of the release title; fixes missing APK attachment rows and wrong up-to-date comparison.
 - Add English strings for "Latest version" / "New version found".

@@ -242,6 +242,48 @@
             </LinearLayout>
         </LinearLayout>
 
+        <!-- 革新 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:elevation="2dp"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="革新实验" style="@style/CardTitle" />
+
+            <LinearLayout android:id="@+id/rowCopilot" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="网络副驾" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtCopilotHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="看样本提建议，确认后才换节点" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowScore" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="体验评分与周报" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtScoreHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="按成功率和耗时给节点打分" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowEvents" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="事件自动化" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtEventsHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="按 WiFi、应用、DNS 失败等事件触发，带干跑" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowDiagnose" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="网络诊断" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtDiagnoseHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="查状态、日志、配置，给一步修复建议" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowLan" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="局域网网页控制台" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtLanHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="电脑浏览器凭 token 看状态、切代理" style="@style/RowHint" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/rowShare" style="@style/RowItem">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="配置分享码" style="@style/RowTitle" />
+                <TextView android:id="@+id/txtShareHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="把规则、定时、AI 记忆打包成带校验的短码" style="@style/RowHint" />
+            </LinearLayout>
+        </LinearLayout>
+
         <TextView
             android:id="@+id/txtMoreResult"
             android:layout_width="match_parent"

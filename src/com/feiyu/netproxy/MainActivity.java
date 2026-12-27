@@ -921,6 +921,7 @@ public class MainActivity extends Activity {
                 final String out = execRoot(STATUS_CMD);
                 final NetProxyCore.State nativeState = core.readState();
                 try { Extras.recordDelays(MainActivity.this, core.delays()); } catch (Exception ignored) {}
+                try { Brain.autoSample(MainActivity.this, core); } catch (Exception ignored) {}
                 try { Extras.runDueSchedules(MainActivity.this); } catch (Exception ignored) {}
                 runOnUiThread(new Runnable() {
                     @Override public void run() {

@@ -25,6 +25,7 @@ fire() {
   prev="$(cat "$MODEDIR/$key" 2>/dev/null)"
   [ "$prev" = "$action" ] && return 0
   echo "$action" > "$MODEDIR/$key"
+  if [ "$(val dryrun)" = "1" ]; then log "dryrun $key -> $action"; return 0; fi
   if act "$action"; then log "rule $key -> $action"; else log "rule $key -> $action failed"; fi
 }
 if [ "$1" = "version" ]; then echo "SCRIPT_VERSION=$SCRIPT_VERSION"; exit 0; fi
@@ -45,5 +46,23 @@ while true; do
   fi
   lvl=$(dumpsys battery 2>/dev/null | sed -n 's/.*level:[[:space:]]*\([0-9]*\).*/\1/p' | head -n 1)
   lb=$(val lowbatt); [ -n "$lb" ] && [ -n "$lvl" ] && [ "$lvl" -le "$lb" ] && fire lowbatt "$(val lowbatt_action)" || fire lowbatt ""
+  # 事件：连上指定 WiFi
+  want_ssid=$(val wifi_ssid)
+  if [ -n "$want_ssid" ]; then
+    cur_ssid=$(dumpsys wifi 2>/dev/null | sed -n 's/.*SSID: "\([^"]*\)".*/\1/p' | head -n 1)
+    [ "$cur_ssid" = "$want_ssid" ] && fire ssid "$(val wifi_ssid_action)" || fire ssid ""
+  fi
+  # 事件：打开指定应用（子串匹配包名）
+  want_app=$(val app)
+  if [ -n "$want_app" ]; then
+    fg_app=$(dumpsys activity activities 2>/dev/null | grep -m1 -E 'mResumedActivity|topResumedActivity' | sed -n 's/.* \([A-Za-z0-9_.]*\)\/.*/\1/p')
+    case "$fg_app" in *"$want_app"*) fire app "$(val app_action)" ;; *) fire app "" ;; esac
+  fi
+  # 事件：最近 DNS 解析失败次数
+  dns_th=$(val dnsfail)
+  if [ -n "$dns_th" ]; then
+    dns_n=$(logcat -d -t 300 2>/dev/null | grep -c "Unable to resolve host")
+    [ "$dns_n" -ge "$dns_th" ] && fire dnsfail "$(val dnsfail_action)" || fire dnsfail ""
+  fi
   sleep 30
 done

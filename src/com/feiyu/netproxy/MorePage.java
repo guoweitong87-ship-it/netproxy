@@ -196,6 +196,93 @@ final class MorePage {
                 });
             }
         });
+        findViewById(R.id.rowCopilot).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                final String r = Brain.copilotReport(host);
+                FeiyuDialog.withBody(host, "网络副驾", r, null, "采纳建议", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        run("采纳建议", new Callable<String>() {
+                            @Override public String call() { return Brain.adoptCopilot(host, new NetProxyCore()); }
+                        });
+                    }
+                }, "看体验评分", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) { showInfo("体验评分与周报", Brain.scoreReport(host)); }
+                }, "关闭");
+            }
+        });
+        findViewById(R.id.rowScore).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                FeiyuDialog.withBody(host, "体验评分与周报", Brain.scoreReport(host), null, "测一次", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        run("测一次", new Callable<String>() {
+                            @Override public String call() { return Brain.probe(host, new NetProxyCore()); }
+                        });
+                    }
+                }, null, null, "关闭");
+            }
+        });
+        findViewById(R.id.rowEvents).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                FeiyuDialog.withBody(host, "事件自动化", Brain.eventsHint(), null, "编辑规则", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) { editRules(); }
+                }, null, null, "关闭");
+            }
+        });
+        findViewById(R.id.rowDiagnose).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                run("网络诊断", new Callable<String>() {
+                    @Override public String call() { return Brain.diagnose(host, new NetProxyCore()); }
+                });
+            }
+        });
+        findViewById(R.id.rowLan).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (LanServer.running()) {
+                    final String url = LanServer.url();
+                    FeiyuDialog.withBody(host, "局域网网页控制台", "已开启：\n" + url + "\n\n只在同一局域网下能访问，关闭应用后服务会停。",
+                            null, "复制地址", new DialogInterface.OnClickListener() {
+                                @Override public void onClick(DialogInterface d, int w) { copyText(url); }
+                            }, "关闭服务", new DialogInterface.OnClickListener() {
+                                @Override public void onClick(DialogInterface d, int w) {
+                                    LanServer.stop();
+                                    showResult(I18n.t(host, "局域网控制台已关闭"));
+                                }
+                            }, "返回");
+                } else {
+                    final String r = LanServer.start(host);
+                    showInfo("局域网网页控制台", r + "\n\n在电脑浏览器打开这个地址就能看状态、开关代理；token 每次启动都会变。");
+                }
+            }
+        });
+        findViewById(R.id.rowShare).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                FeiyuDialog.withBody(host, "配置分享码", "导出：把规则、定时、AI 记忆、游戏列表打成带校验的短码，发给朋友即可导入。\n导入：粘贴对方发来的 FY1. 开头的码。",
+                        null, "导出", new DialogInterface.OnClickListener() {
+                            @Override public void onClick(DialogInterface d, int w) {
+                                final String code = Brain.exportCode(host);
+                                if (code.startsWith("FY1.")) copyText(code);
+                                showInfo("配置分享码", code + "\n\n" + (code.startsWith("FY1.") ? "已复制到剪贴板" : ""));
+                            }
+                        }, "导入", new DialogInterface.OnClickListener() {
+                            @Override public void onClick(DialogInterface d, int w) {
+                                final EditText et = styledInput("", "粘贴 FY1. 开头的分享码");
+                                LinearLayout box = new LinearLayout(host);
+                                box.setOrientation(LinearLayout.VERTICAL);
+                                int pad = dp(18);
+                                box.setPadding(pad, dp(6), pad, dp(4));
+                                box.addView(et);
+                                FeiyuDialog.withBody(host, "导入分享码", null, box, "导入", new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface dd, int ww) {
+                                        final String code = et.getText().toString().trim();
+                                        run("导入分享码", new Callable<String>() {
+                                            @Override public String call() { return Brain.importCode(host, code); }
+                                        });
+                                    }
+                                }, null, null, "取消");
+                            }
+                        }, "关闭");
+            }
+        });
         refreshDevUi();
         addChevrons();
         refreshHints();

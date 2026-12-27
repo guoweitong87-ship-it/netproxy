@@ -367,7 +367,7 @@ final class ChatPage {
                 + "已设定时：" + Extras.schedules(host) + "\n"
                 + "全部动作：none|proxy_on|proxy_off|game_on|game_off|set_speed:节点名|set_proxy:节点名|list_nodes|restart_service|clear_pause|self_repair|optimize|config_repair"
                 + "|auto_detect_on|auto_detect_off|auto_node_on|auto_node_off|rollback|status|logs|delays|rules_on|rules_off"
-                + "|export_games|import_games|add_game:包名|remove_game:包名|export_settings|import_settings|dev_on|dev_off|check_update|remember:文本|schedule:HH:MM 动作\n"
+                + "|export_games|import_games|add_game:包名|remove_game:包名|export_settings|import_settings|dev_on|dev_off|check_update|diagnose|remember:文本|schedule:HH:MM 动作\n"
                 + "若用户明确要求或日志异常，只输出一个 JSON 对象，不要解释、不要代码块："
                 + "{\"reply\":\"要对用户说的话\",\"action\":\"上面之一\"}。\n"
                 + "用户说「记住……」用 remember:文本；说「几点做什么」用 schedule:HH:MM proxy_on|proxy_off|game_on|game_off；"
@@ -542,6 +542,7 @@ final class ChatPage {
                 if (!Prefs.aiSelfRepair(host)) return "自修复未开启";
                 return Extras.rollback(host);
             }
+            if ("diagnose".equals(action)) return Brain.diagnose(host, core);
             if ("logs".equals(action)) {
                 String l = core.recentLogs();
                 if (l.length() > 1200) l = l.substring(0, 1200) + "…";
