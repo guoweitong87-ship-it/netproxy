@@ -583,6 +583,11 @@ final class I18n {
         EN.put("复制链接", "Copy link");
         EN.put("链接已复制，可粘贴到浏览器或发给电脑打开", "Link copied. Paste it in a browser or send it to your computer.");
         EN.put("点附件直接在应用内下载（APK 与源码）；若浏览器打开发布页要求登录 GitHub，请改用应用内下载或复制链接。旧签名用户请选 oldkey 包。", "Tap an attachment to download in the app (APK and source). If the browser asks you to sign in to GitHub on the release page, use in-app download or copy the link instead. Old-signature users should choose the oldkey APK.");
+        EN.put("AI 接口余额不足：请到模型平台充值，或在管家「设置」里换一个 Key / 接口。", "The AI endpoint reports insufficient balance. Top up on the model platform, or switch Key / endpoint in butler Settings.");
+        EN.put("API Key 无效或已过期：请到管家「设置」重新填写。", "The API Key is invalid or expired. Enter it again in butler Settings.");
+        EN.put("请求太频繁了，稍等一会儿再试。", "Too many requests. Wait a moment and try again.");
+        EN.put("连不上模型接口：检查网络或接口地址后再试。", "Cannot reach the model endpoint. Check the network or endpoint URL and try again.");
+        EN.put("出了点问题：", "Something went wrong: ");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

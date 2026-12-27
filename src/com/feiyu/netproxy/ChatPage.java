@@ -236,7 +236,7 @@ final class ChatPage {
                     result = execute(action);
                     if (!result.isEmpty()) result = result + "（" + (System.currentTimeMillis() - t0) + "ms）";
                 } catch (Exception e) {
-                    replyText = "出了点问题：" + e.getMessage();
+                    replyText = friendlyError(e);
                 }
                 final String finalReply = replyText;
                 final String finalResult = result;
@@ -307,6 +307,24 @@ final class ChatPage {
         } catch (Exception ignored) {}
     }
 
+    private String friendlyError(Exception e) {
+        String m = e.getMessage() == null ? "" : e.getMessage();
+        String low = m.toLowerCase();
+        if (low.contains("insufficient") || low.contains("balance") || m.contains("余额") || low.contains("402")) {
+            return I18n.t(host, "AI 接口余额不足：请到模型平台充值，或在管家「设置」里换一个 Key / 接口。");
+        }
+        if (low.contains("invalid_api_key") || low.contains("unauthorized") || low.contains("401") || m.contains("无效")) {
+            return I18n.t(host, "API Key 无效或已过期：请到管家「设置」重新填写。");
+        }
+        if (low.contains("rate limit") || low.contains("429") || low.contains("too many")) {
+            return I18n.t(host, "请求太频繁了，稍等一会儿再试。");
+        }
+        if (low.contains("timeout") || low.contains("timed out") || low.contains("connect")) {
+            return I18n.t(host, "连不上模型接口：检查网络或接口地址后再试。");
+        }
+        return I18n.t(host, "出了点问题：") + m;
+    }
+
     private String systemPrompt() {
         NetProxyCore.State s = core.readState();
         String service = s.serviceState.isEmpty() ? "未知" : s.serviceState;
@@ -338,6 +356,7 @@ final class ChatPage {
                     ? "开发者模式已开启，额外允许：rules_set:条件规则全文；direct_add:包名；direct_remove:包名；clear_schedules；clear_delays。\n"
                     : "开发者模式未开启，规则类修改动作会被拒绝。\n")
                 + "只有用户明确要求时才动作，不确定就 none。"
+                + "上面「当前网络状态」是刚刚实时读到的，以它为准；最近日志和守护提示可能是旧记录，不要据此断言守护失败。"
                 + (I18n.isEnglish(host) ? "\n请用英文回答。" : "");
         if (Prefs.aiLogs(host)) {
             String logs = core.recentLogs();
