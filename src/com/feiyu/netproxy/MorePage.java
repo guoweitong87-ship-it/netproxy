@@ -313,9 +313,24 @@ final class MorePage {
         });
         findViewById(R.id.rowDrill).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                run("网络消防演习", new Callable<String>() {
-                    @Override public String call() { return Ops.drill(new NetProxyCore()); }
-                });
+                FeiyuDialog.withBody(host, "网络消防演习", "体检式只读检查；真实注入会 kill 核心进程，等守护自愈（最多 55 秒），期间网络会断。",
+                        null, "体检式", new DialogInterface.OnClickListener() {
+                            @Override public void onClick(DialogInterface d, int w) {
+                                run("网络消防演习", new Callable<String>() {
+                                    @Override public String call() { return Ops.drill(new NetProxyCore()); }
+                                });
+                            }
+                        }, "真实注入", new DialogInterface.OnClickListener() {
+                            @Override public void onClick(DialogInterface d, int w) {
+                                confirm("真实故障注入", "会立刻 kill 掉 NetProxy 核心，网络会断几十秒，等守护自动拉起。确认吗？", new Runnable() {
+                                    @Override public void run() {
+                                        MorePage.this.run("真实故障注入", new Callable<String>() {
+                                            @Override public String call() { return Ops.drillLive(new NetProxyCore()); }
+                                        });
+                                    }
+                                });
+                            }
+                        }, "关闭");
             }
         });
         findViewById(R.id.rowPrivacy).setOnClickListener(new View.OnClickListener() {

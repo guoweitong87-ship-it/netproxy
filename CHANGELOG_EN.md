@@ -2,6 +2,12 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 5.2.0 — Live fault injection and 5.x polish
+- Fire drill in two modes: health-check (read-only) and live injection (kills the core, waits up to 55 s for the guard to recover, restarts manually if not, reports the result).
+- Transaction snapshots kept to the latest 20 (older auto-pruned); One-tap optimal also snapshots first and includes the snapshot ID in the result.
+- Privacy check adds exit country (ipinfo); AI butler gets privacy / vpn / profile / connections actions.
+- English added for the 5.x rows, buttons and common result messages.
+
 ## 5.1.0 — Transaction snapshots, drill, privacy check, VPN conflict, node profile, WebDAV sync, connections board
 - Config transaction snapshots: before repair, archive netproxy.json, sing-box config, auto rules and game list to /data/adb/netproxy-tx/<time>; restore by ID and restart NetProxy.
 - Network fire drill (health-check style): checks NetProxy API, 204 probe, guard and rules daemon, script files and config presence.

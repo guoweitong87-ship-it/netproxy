@@ -48,6 +48,7 @@ final class Ops {
                     + "cp -p " + RULES + " \"$d/rules.conf\" 2>/dev/null; "
                     + "cp -p " + GAMES + " \"$d/games.txt\" 2>/dev/null; "
                     + "printf '%s' " + q(label) + " > \"$d/label\"; echo $id").trim();
+            if (!id.isEmpty()) Extras.root("cd " + TXDIR + " 2>/dev/null && ls -1t | tail -n +21 | while read x; do rm -rf \"$x\"; done");
             return id;
         } catch (Exception e) { return ""; }
     }
@@ -113,6 +114,40 @@ final class Ops {
         return sb.toString().trim();
     }
 
+
+    /** 真实故障注入：kill 核心进程，等守护自愈；超时则手动恢复并把结论写清楚。 */
+    static String drillLive(NetProxyCore core) {
+        StringBuilder sb = new StringBuilder("网络消防演习（真实故障注入）\n");
+        NetProxyCore.State before = core.readState();
+        if (!"ready".equals(before.serviceState)) {
+            return "先让服务就绪再做真实演练（当前：" + (before.serviceState.isEmpty() ? "未知" : before.serviceState) + "）";
+        }
+        JSONObject sd = core.serviceData();
+        long pid = sd == null ? 0 : sd.optLong("pid", 0);
+        if (pid <= 0) return "读不到核心 pid，放弃注入（不做盲杀）";
+        sb.append("① 注入：kill -9 ").append(pid).append("\n");
+        Extras.root("kill -9 " + pid + " 2>/dev/null");
+        long t0 = System.currentTimeMillis();
+        boolean back = false;
+        while (System.currentTimeMillis() - t0 < 55000) {
+            try { Thread.sleep(3000); } catch (InterruptedException e) { break; }
+            NetProxyCore.State st = core.readState();
+            if ("ready".equals(st.serviceState)) { back = true; break; }
+        }
+        long used = (System.currentTimeMillis() - t0) / 1000;
+        if (back) {
+            sb.append("② 自愈：").append(used).append(" 秒后回到 ready ✓\n");
+        } else {
+            sb.append("② 自愈：").append(used).append(" 秒内未恢复 ✗，手动重启补救\n");
+            try { core.restartService(); sb.append("   已手动重启，请刷新状态确认\n"); }
+            catch (Exception e) { sb.append("   手动重启也失败：").append(e.getMessage()).append("\n"); }
+        }
+        boolean net = probe204();
+        sb.append(net ? "③ 探测：204 通 ✓\n" : "③ 探测：204 仍失败 ✗\n");
+        sb.append("结论：").append(back && net ? "守护能在核心被杀后自愈，链路可用。" : "自愈链路有问题，建议看 netproxy-guard.log 并适当调大守护频率。");
+        return sb.toString().trim();
+    }
+
     static boolean probe204() {
         try {
             HttpURLConnection hc = (HttpURLConnection) new URL("https://www.gstatic.com/generate_204").openConnection();
@@ -136,6 +171,15 @@ final class Ops {
         String dns = httpGet("https://dns.google/resolve?name=www.example.com&type=A");
         boolean dnsOk = dns.contains("\"Status\":0") || dns.contains("\"Status\": 0");
         sb.append("DNS 解析（DoH 对照）：").append(dnsOk ? "正常" : "失败").append("\n");
+        String geo = httpGet("https://ipinfo.io/json");
+        String country = "";
+        if (geo.contains("\"country\"")) {
+            int i = geo.indexOf("\"country\"");
+            int q1 = geo.indexOf('"', geo.indexOf(':', i) + 1);
+            int q2 = geo.indexOf('"', q1 + 1);
+            if (q1 > 0 && q2 > q1) country = geo.substring(q1 + 1, q2);
+        }
+        sb.append("出口国家：").append(country.isEmpty() ? "未知（ipinfo 不通）" : country).append("\n");
         sb.append("WebRTC：Android App 无浏览器 WebRTC，不适用\n");
         sb.append("建议：IPv6 可达时在 NetProxy 里确认 IPv6 组与路由接管生效；DNS 失败先查分流规则。");
         return sb.toString().trim();

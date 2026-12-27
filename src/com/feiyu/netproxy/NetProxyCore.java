@@ -245,6 +245,7 @@ public final class NetProxyCore {
     }
 
     public String optimizeAll() throws Exception {
+        String tx = Ops.txSnapshot("optimize");
         clearProxyPause();
         loadKeys();
         JSONObject svc = http(apiBase + "/service", "GET", apiKey, null);
@@ -264,7 +265,7 @@ public final class NetProxyCore {
         root("rm -f /data/adb/game-auto.state /data/adb/game-mode.prev /data/adb/game-auto.paused");
         root("echo off > /data/adb/game-mode-status");
         root("if [ -f /data/adb/start-extras.sh ]; then sh /data/adb/start-extras.sh >/dev/null 2>&1; fi");
-        return "已应用最优配置：Proxy=Auto，Speed=" + (best.isEmpty() ? "保持不变" : best) + "，游戏锁定已清除";
+        return "已应用最优配置：Proxy=Auto，Speed=" + (best.isEmpty() ? "保持不变" : best) + "，游戏锁定已清除" + (tx.isEmpty() ? "" : "（事务快照 " + tx + "）");
     }
 
     public State readState() {
@@ -362,6 +363,15 @@ public final class NetProxyCore {
         c.disconnect();
         if (code >= 400) throw new Exception("HTTP " + code);
         return new JSONObject(sb.toString());
+    }
+
+    /** /api/v1/service 的 data 段（含 state、pid 等）。 */
+    public JSONObject serviceData() {
+        try {
+            loadKeys();
+            JSONObject r = http(apiBase + "/service", "GET", apiKey, null);
+            return r.optJSONObject("data");
+        } catch (Exception e) { return null; }
     }
 
     /** Clash API 的连接列表（给流量看板用）。 */
