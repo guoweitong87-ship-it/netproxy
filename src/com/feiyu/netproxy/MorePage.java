@@ -327,35 +327,69 @@ final class MorePage {
     }
 
     private void showChangelog() {
-        String[] lines = new String[] {
-            "3.1.7  动画：页面淡入上移、弹窗缩放淡入、状态 pill 与台词延迟入场",
-            "3.1.6  图标：深海底 + 霓虹圆环节点 + Q 版大肥鱼徽章",
-            "3.1.5  全面屏：宽屏 600dp 收窄居中、刘海安全区、系统栏图标随日夜变深浅",
-            "3.1.4  角色卡：去掉矩形底板，渐变底 + 角色后柔光，白天/夜间都融合",
-            "3.1.3  修白天模式游戏列表项深底深字",
-            "3.1.2  去掉卡片顶部蓝条，放大管家头像",
-            "3.1.1  修白天模式立绘被遮罩盖住",
-            "3.1.0  Q 版大肥鱼头像进界面（管家头部、气泡、导航），首页重排",
-            "3.0.0  文案更正大肥鱼就是鲸鱼娘",
-            "2.9.0  主题：日夜模式（自动/白天/夜间）+ 主题色（青/紫/粉/绿）",
-            "2.6.0  单 Activity 手写 Pager 跟手滑动，不再切页闪",
-            "2.3.0  内核版本更新提醒与后台脚本更新提示",
-            "2.1.0  AI 管家动作全覆盖 + 三级权限开关",
-            "2.0.0  节点面板、设置导出导入"
-        };
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < lines.length; i++) {
-            if (i > 0) sb.append("\n");
-            sb.append(lines[i]);
-        }
         LinearLayout box = new LinearLayout(host);
         box.setOrientation(LinearLayout.VERTICAL);
-        TextView tv = new TextView(host);
-        tv.setText(sb.toString());
-        tv.setTextSize(12);
-        tv.setTextColor(ThemeManager.color(host, R.color.text));
-        tv.setLineSpacing(dp(5), 1.1f);
-        box.addView(tv);
+        ScrollView sv = new ScrollView(host);
+        LinearLayout list = new LinearLayout(host);
+        list.setOrientation(LinearLayout.VERTICAL);
+        int pad = dp(18);
+        list.setPadding(0, 0, 0, dp(4));
+        try {
+            java.io.InputStream in = getAssets().open("changelog.md");
+            java.io.BufferedReader br = new java.io.BufferedReader(
+                    new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
+            String line;
+            TextView head = null;
+            while ((line = br.readLine()) != null) {
+                String t = line.trim();
+                if (t.isEmpty() || t.startsWith("# ")) continue;
+                if (t.startsWith("## ")) {
+                    head = new TextView(host);
+                    head.setText(t.substring(3).trim());
+                    head.setTextColor(ThemeManager.accent(host));
+                    head.setTextSize(13);
+                    head.setPadding(0, dp(14), 0, dp(4));
+                    list.addView(head);
+                } else if (t.startsWith("- ") || t.startsWith("* ")) {
+                    TextView v = new TextView(host);
+                    v.setText("• " + t.substring(2).trim());
+                    v.setTextColor(ThemeManager.color(host, R.color.text));
+                    v.setTextSize(12);
+                    v.setLineSpacing(dp(3), 1.12f);
+                    v.setPadding(dp(6), 0, 0, dp(2));
+                    list.addView(v);
+                } else {
+                    TextView v = new TextView(host);
+                    v.setText(t);
+                    v.setTextColor(ThemeManager.color(host, R.color.text));
+                    v.setTextSize(12);
+                    v.setLineSpacing(dp(3), 1.12f);
+                    v.setPadding(0, dp(2), 0, dp(2));
+                    list.addView(v);
+                }
+            }
+            br.close();
+        } catch (Exception e) {
+            TextView v = new TextView(host);
+            v.setText("读不到更新日志：" + e.getMessage());
+            v.setTextColor(ThemeManager.color(host, R.color.muted));
+            v.setTextSize(12);
+            list.addView(v);
+        }
+        sv.addView(list);
+        box.addView(sv, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(430)));
+        TextView more = new TextView(host);
+        more.setText(I18n.t(host, "在浏览器查看完整更新日志"));
+        more.setTextColor(ThemeManager.accent(host));
+        more.setTextSize(12);
+        more.setPadding(0, dp(10), 0, 0);
+        more.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                openUrl("https://github.com/guoweitong87-ship-it/netproxy/blob/main/CHANGELOG.md");
+            }
+        });
+        box.addView(more);
         FeiyuDialog.infoWithBody(host, "更新日志", box);
     }
 

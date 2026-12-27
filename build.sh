@@ -31,6 +31,7 @@ VERSION=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' AndroidManifest.xm
 rm -rf build
 mkdir -p build/classes build/dex build/gen build/apk
 
+cp CHANGELOG.md assets/changelog.md
 "$AAPT" package -f -S res -M AndroidManifest.xml -A assets -I "$PLATFORM23_JAR" -J build/gen -F build/base.apk
 javac -source 8 -target 8 -classpath "$ANDROID_JAR" -d build/classes \
   $(find build/gen -name '*.java') src/com/feiyu/netproxy/*.java

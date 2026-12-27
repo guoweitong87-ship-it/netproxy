@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.2 — 更新日志跟随仓库
+- 应用内「更新日志」改为读取随包打包的 CHANGELOG.md（构建时从仓库根目录复制），不再手写旧数组；打开即见最新版本条目，可滚动的分版本列表，另有「在浏览器查看完整更新日志」链接。
+- 构建脚本自动同步 CHANGELOG.md → assets/changelog.md。
+
 ## 4.0.1 — 修检查更新 HTTP 403
 - GitHub 匿名 API 有每小时限额：403/429 时改用 releases.atom 订阅源取最新 tag 与更新说明，再退回上次成功的缓存；请求带 ETag，304 不耗额度。
 - 无 API 附件列表时，按 tag 直接拼出两个 APK 的下载链接（FeiyuNetProxy-<版本>.apk / -oldkey.apk）。

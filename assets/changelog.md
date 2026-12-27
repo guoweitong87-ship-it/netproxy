@@ -1,0 +1,417 @@
+# Changelog
+
+## 4.0.2 — 更新日志跟随仓库
+- 应用内「更新日志」改为读取随包打包的 CHANGELOG.md（构建时从仓库根目录复制），不再手写旧数组；打开即见最新版本条目，可滚动的分版本列表，另有「在浏览器查看完整更新日志」链接。
+- 构建脚本自动同步 CHANGELOG.md → assets/changelog.md。
+
+## 4.0.1 — 修检查更新 HTTP 403
+- GitHub 匿名 API 有每小时限额：403/429 时改用 releases.atom 订阅源取最新 tag 与更新说明，再退回上次成功的缓存；请求带 ETag，304 不耗额度。
+- 无 API 附件列表时，按 tag 直接拼出两个 APK 的下载链接（FeiyuNetProxy-<版本>.apk / -oldkey.apk）。
+- 成功结果缓存到本机，限流时仍能显示上次查到的版本。
+
+## 4.0.0 — 正式版：更新体验重做与细节打磨
+- 应用内更新：检查更新显示当前版本 → 发现新版弹窗展示版本对比、可滚动更新说明、APK 附件与大小；点附件用系统下载管理器下载到 Download/FeiyuNetProxy/；「打开发布页」；每 24 小时最多静默检查一次并发通知。
+- 新增「关于」：版本、GitHub 仓库 / Releases / 问题反馈 / 更新日志链接、开源许可与免责声明摘要。
+- 新增长按桌面图标快捷方式：大肥鱼、日志、检查更新。
+- 新增每日自动备份：设置导出到 Download/FeiyuNetProxy/auto-backup/，保留最近 7 份。
+- 节点面板：延迟按快 / 中 / 慢 分色，当前节点与其延迟一眼可见。
+- README 增加徽章，补全 Issue 模板与 CONTRIBUTING。
+
+## 3.2.5 — 应用内更新体验重做
+- 「检查更新」：先显示当前版本，检查后若发现新版，弹窗展示版本对比、Release 更新说明（可滚动）、各 APK 附件与大小，点附件直接用系统下载管理器下载到 Download/FeiyuNetProxy/，另有「打开发布页」。
+- 自动检查：每 24 小时最多一次静默查询 GitHub Releases，发现新版本发通知（同一版本只提醒一次）。
+- README 增加 Release / License / Stars / Android / 最近提交 徽章。
+
+## 3.2.4 — 软件内加下载与源码链接
+- 更多功能 → 系统新增「下载与源码」行，点击用浏览器打开 GitHub Releases 最新版本；「检查更新」弹窗里也加了「在浏览器打开 Releases」链接。
+- 更新仓库默认填 guoweitong87-ship-it/netproxy，不必手填也能检查更新。
+
+## 3.2.3 — 英文回执与输入提示
+- 管家执行结果（已执行：…）过整句翻译；status 动作回执按当前语言拼（Service= / Exit= / Game= / Paused=）。
+- 聊天输入框提示「对大肥鱼说…」补英文（Ask Dafeiyu…）。
+
+## 3.2.2 — 英文补漏
+- 补首页副标题、署名行、底部版权行、管家配置状态与执行结果等英文；内核版本号去掉 tail 的 true，超新内核串归一提取。
+
+## 3.2.1 — 首页恢复版本信息
+- 首页底部新增版本行：软件 vX · 后台组件 vY · 内核 Z；状态刷新、脚本版本更新、内核检查完成后自动更新。
+- 更多功能「AI 记忆」弹窗恢复显示 App 版本与后台脚本版本。
+
+## 3.2.0 — 去掉界面版本号 + 更新日志
+- 首页底部不再显示版本号；「脚本版本 / AI 记忆」改名为「AI 记忆」，只展示 AI 记住的偏好（脚本更新提醒仍在首页横幅与提示里出现）。
+- 更多功能 → 系统新增「更新日志」，内置 2.0.0 到 3.1.7 的中文摘要（动画、图标、全面屏、角色卡、修复、主题、滑动分页、内核提醒等）。
+
+## 3.1.7 — 动画优化
+- 页面首次进入时淡入并上移 16dp（280ms decelerate），首页状态 pill 与台词延迟淡入。
+- 弹窗出现加缩放（0.94→1）+ 淡入 220ms。
+- PagerLayout 的页面监听改为多监听列表，导航高亮与页面入场动画可并存。
+
+## 3.1.6 — 大肥鱼专属图标
+- 重做应用图标（mipmap 各密度）：深海渐变圆角底 + 霓虹圆环（网路节点与高光弧）+ 波光弧线 + Q 版大肥鱼（取自鲸鱼娘图集三视图正面，去除白底），与界面头像区分开，属于本应用自己的徽章构图。
+
+## 3.1.5 — 全面屏与多屏适配
+- PagerLayout 宽屏（≥600dp）时每页内容收窄到 600dp 并居中，平板/折叠屏不再整屏拉满。
+- 窗口背景改用 bg_page，系统栏区域与页面背景连续；刘海屏设 SHORT_EDGES 安全区适配（API 28+）。
+- 按日夜模式切换状态栏/导航栏图标深浅（白天深图标、夜间浅图标，API 23/26+）。
+
+## 3.1.4 — 角色卡与背景融合
+- 白天立绘改回透明原图（去掉图内圆角底板），不再出现一块矩形相框；由卡片背景负责衬托。
+- bg_hero 重做为「渐变底 + 角色后的径向柔光」两层（heroGlow token）；白天 hero 渐变加深为 #B7DAF3→#D2E9FA→#EAF5FD，夜间加青色柔光，角色与背景融合。
+- 白天 hero 左侧文字遮罩改为更柔和的 #F2ECF5F9→透明，左侧读字清楚、右侧立绘无接缝。
+
+## 3.1.3 — 修白天模式游戏列表行黑底
+- bg_row_pressed 之前写死深色（夜间值），白天模式游戏列表行仍是深底配深字看不见；改为引用 @color token（listPressed / rowSolid / rowStroke）。
+- 更多列表箭头颜色改引用 @color/muted，不再写死灰色。
+
+## 3.1.2 — 去掉卡片顶部蓝条、放大管家头像
+- bg_card 移除顶部 2dp 青色装饰线，只留渐变底与描边。
+- 管家页头部头像 40→56dp，助手气泡旁头像 26→34dp。
+
+## 3.1.1 — 修白天模式鲸鱼娘被遮罩盖住
+- 白天色板 fadeStart/fadeCenter/fadeEnd 误写成 6 位色（不透明），整张 hero 被亮青渐变盖住看不到立绘；改为 #AARRGGBB 半透明（#E6F4FAFF / #99F4FAFF / #00F4FAFF），立绘透出来。
+- 首页状态格 01–05 编号补上（之前替换字符串没命中）。
+
+## 3.1.0 — 二次元化界面元素
+- 删掉「大肥鱼图包」菜单项，把 Q 版大肥鱼图做成界面元素：管家页头部头像、每条助手气泡左侧小头像、底部导航「大肥鱼」圆形头像。
+- 白天/黑夜两套立绘：res/drawable/whale_girl.png 为浅色底版（柔光圆角背景 + 人物），res/drawable-night/whale_girl.png 为透明原图，白天模式也能看清。
+- 首页 Hero 重排：标题 28sp、立绘 132dp、文字区右留白 146dp、副标题缩短为「大肥鱼（鲸鱼娘）· 自动选路」、署名行改「溟月 · 点击看署名」、去掉压暗的阴影；底部加 LIVE / AUTO ROUTE 小标签。
+- 状态四格加编号 01–05；标题上方的信息与标签统一等宽字体。
+
+## 3.0.0 — 大肥鱼图包
+- 更多功能新增「大肥鱼图包」：内置 Q 版大肥鱼三视图、Q 版蓝女仆、三张 dsh-whale-girl-wallpaper 壁纸、大肥鱼扫除、站立大肥鱼共 7 张图，附作者署名与 CC BY-NC-SA 4.0 说明。
+- 文案更正：大肥鱼就是鲸鱼娘，不再并列写成两个角色（「大肥鱼（鲸鱼娘）」）。
+
+## 2.9.0 — 主题系统、日夜模式、大肥鱼
+- 新增 ThemeManager：模式自动/白天/夜间（attachBaseContext 切换 uiMode，资源 values / values-night 两套色板），强调色四选（青/紫/粉/绿，自定义 attr accentColor + ThemeAccent_* overlay）。
+- colors 全部 token 化（page/card/row/input/button/dialog/header/chip/hero 等），drawable 全改引用 token；Java 硬编码色值改走资源/主题色。
+- 「更多功能 → 外观与主题」：显示模式与主题色选择，切后即时 recreate；提示行显示当前模式与色。
+- 大肥鱼元素：首页 hero「DAFEIYU · NETPROXY」「大肥鱼 × 鲸鱼娘」、署名、管家页标题与欢迎语、AI 提示词、底部导航「大肥鱼」。
+
+## 2.8.0 — 管家页滑不动修复 + Abyss Neon 主题
+- 修 PagerLayout.hasHScroll：之前只要页面里有 HorizontalScrollView 就吞掉整页横滑（所以管家页滑不动），改为只有触点真正落在横向滚动区内才放行。
+- 视觉换到 Abyss Neon：近黑底 #05070A、霓虹青 #00E5FF、紫蓝 #7B7CFF；圆角收紧（卡片 12dp / 行 8dp / 按钮 8dp / 弹窗 16dp），卡片顶部加 2dp 青色渐隐线，overlines 与 RowLabel 改等宽字体、字距加大。
+
+## 2.7.0 — 去掉重复返回键，适配系统栏
+- 管家 / 日志 / 更多功能三页顶部的「‹」返回键与监听删除，切页统一走底部导航与滑动；头部左边距调整为 16dp。
+- activity_pager 根布局加 fitsSystemWindows，系统状态栏/导航栏不再压内容，底部导航条避开手势区。
+
+## 2.6.1 — 修复横向滚动控件被 pager 抢手势
+- PagerLayout 在 DOWN 时检查触点是否落在 HorizontalScrollView（管家快捷指令条等）里，若是则 MOVE 时不拦截，交给子控件横向滚动。
+
+## 2.6.0 — 真正的滑动切页（单 Activity + PagerLayout）
+- 四页合并进 MainActivity：新增 PagerLayout 手写 ViewPager（跟手拖动、松手吸附、速度惯性、边界阻尼），四页为同一 Activity 内的子视图，切页不再重建 Activity、不再闪。
+- MoreActivity / ChatActivity / LogActivity 转为 MorePage / ChatPage / LogPage 页面类，共享 MainActivity；跨页跳转（日志转发给管家）走 openChatWithLog 直接切页；返回键与各页返回按钮回首页。
+- NavBar 改为 bindPager：点导航平滑滚到对应页，滑动时高亮同步。
+- 底部导航只保留一份（宿主布局），四页布局去掉各自的 include。
+
+## 2.5.3 — 滑动切页与去重
+- 四页之间支持左右滑动切换（fling 手势），切页用左右平移+淡入动画（slide_in_right/left、slide_out_left/right），不再硬跳。
+- 首页删掉与底部导航重复的入口：AI 管家按钮、更多功能卡、打开运行日志按钮，导航只走底部导航栏。
+
+## 2.5.2 — 列表式设置项
+- 新增 RowItem 样式与 bg_list_item（透明底 + 底部 1dp 分隔线 + 按下高亮），更多功能页 22 个分组行改为列表项，不再每行一张圆角卡，分组内更像设置列表。
+
+## 2.5.1 — 底部导航栏
+- 新增四页共用底部导航条（首页 / 更多 / 管家 / 日志），矢量图标 + 文字，当前页高亮，点击切换 Activity 并结束旧页。
+- 首页、更多功能、管家、日志四页接入导航条；补齐 4 个矢量导航图标与英文标签。
+
+## 2.5.0 — 全 UI 重构（abyss 3.0）
+- 设计 token 更新：更深的 #040A12 底、#0A1522 面板、#1A2E43 描边、#EFF6FC 文字、#6FE8FF / #7C7BFF 双强调色；新增 tile 色。
+- 重写全部 drawable：卡片 20dp 圆角渐变、行/输入 14dp、按钮 14dp、弹窗 22dp、顶部渐变分栏条、胶囊 chip、圆形返回键、首页 Hero 渐变；新增 bg_tile 状态格。
+- styles 增加 Overline / Card / Tile 样式；按钮统一 48dp 高与内边距；卡片标题 16sp。
+- 首页 Hero 高度 284dp、立绘 150dp，状态四格换 tile 样式；四页卡片统一 16dp 内边距 / 12dp 间距；聊天页输入栏加渐变底，页面换渐变背景；弹窗配色同步新 token。
+
+## 2.4.0 — 首页节点选择
+- 新增 NodePanel 公共类，首页与更多功能共用节点面板：列出 Auto 节点与延迟，点节点选设为 Speed 或 Proxy，右上角刷新。
+- 首页游戏模式卡把「一键最优配置」和「节点选择」并排成一行。
+
+## 2.3.1 — 版本比较修正与后台组件更新提醒
+- 版本比较改 semver 式：先比主版本，再比预发布后缀（beta/rc 小于正式版），当前内核 1.15.0-beta 不再被误报为比 v1.14.11 旧；内核版本号从输出中归一提取。
+- 后台组件（脚本）同理：读 App 内脚本 SCRIPT_VERSION 与已装版本比较，有新版时首页横幅提示、更多功能版本行显示、首次发现发通知。
+
+## 2.3.0 — 内核版本更新提醒
+- 新增内核版本读取（API / clash /version / root 探测 sing-box）与更新检查：GitHub 拉最新 release 对比，有新版在首页显示横幅并在首次发现时发通知。
+- 更多功能新增「内核版本」行：显示当前与最新版本，可重新检查。
+- 启动时每 12 小时自动检查一次；使用提示加第 13 条。
+
+## 2.2.1 — 禁止商用文案
+- 署名弹窗末句改为「本应用禁止商用；一切要钱卖软件的都是骗子。」，英文同步；README 同步。
+
+## 2.2.0 — 彻底脱离 DSH-Go 目录
+- 导出的设置与游戏列表改写到 /sdcard/Download/FeiyuNetProxy/（netproxy-settings.json、game-list.txt）；导入优先读新目录，缺文件时兼容旧 DSH-Go 目录。
+- 代理暂停标志改写到 /sdcard/Download/FeiyuNetProxy/proxy-paused；读取与清理兼容旧路径后移除。
+- 后台脚本与安装脚本默认目录同步改为 /sdcard/Download/FeiyuNetProxy；使用提示与更多功能文案同步更新。
+
+## 2.1.1 — 使用提示更新与折叠
+- 使用提示重写为 12 条，覆盖首次权限检查、非系统应用多选与搜索、节点面板、导出导入设置、三级 AI 权限开关、状态缓存等 2.1.0 功能。
+- 提示默认折叠为前 2 条，底部「展开全部（N 条）/ 收起提示」点击切换。提示与按钮补齐英文。
+
+## 2.1.0 — AI 深嵌与分级权限
+- AI 管家动作扩到全功能：新增 list_nodes、set_speed:节点、set_proxy:节点、add_game:包名、remove_game:包名、export_settings、import_settings、dev_on、dev_off，配合原有开关/自修复/规则/定时/记忆动作。
+- 新增三级 AI 权限开关（设置 → 模型设置）：网络开关（代理、游戏模式、切节点，默认开）、规则与列表（自动开关、条件规则、游戏列表、定时，默认关）、高级操作（规则全文、直连应用、导入导出、开发者模式，默认关）；动作越权会被拒绝并提示去开启。
+
+## 2.0.4 — 权限管理弹窗重排
+- 权限管理弹窗底栏只留「关闭」；未授权的请求项（请求通知权限 / 请求 root 授权）改为正文下方可点行，已授权的显示灰色状态文字不再重复显示按钮。
+- FeiyuDialog 新增 infoWithBody(title, body)。
+
+## 2.0.3 — 确认添加按钮移到底栏
+- 选择游戏 / 应用的「确认添加（N）」从列表底部移到弹窗底栏，与「取消」并排；不滚动也能点到。
+- FeiyuDialog 支持 ok 按钮 tag 与 keepOpen()（空选时提示并保持弹窗不关）。
+
+## 2.0.2 — comprehensive English pass
+- 补齐结果、状态、权限、错误提示的英文词条（服务/出口/游戏模式/暂停/自修复、配置修复、全面优化、节点切换回执、导出导入等）与 tr() 前缀规则。
+- 主界面 setText 的中文提示统一经 I18n.t；权限状态文本经 I18n.tr 逐行翻译；操作输出经 I18n.tr。
+
+## 2.0.1 — 节点面板扩展
+- 节点面板支持「刷新」重新读延迟；点节点可选「设为 Speed 节点」或「设为 Proxy 节点」，标题显示当前 Speed 与 Proxy 选择。
+- 补英文：设为 Speed/Proxy 节点、切换 Speed/Proxy、刷新。
+
+## 2.0.0 — 节点面板与设置备份
+- 更多功能新增「节点面板」：列出 Auto 组节点与实测延迟，点选即切 Speed 节点。
+- 新增「导出设置 / 导入设置」：规则、定时、AI 记忆、开发者模式、更新仓库与各开关导出到 Download/DSH-Go/netproxy-settings.json 并可读回。
+- NetProxyCore 新增 autoNodes、setSpeedNode、setProxyNode、currentSelection。
+
+## 1.0.6 — 更多功能行箭头
+- 更多功能页所有可点行右侧加统一箭头（ic_chevron），标题撑满行宽，一眼能看出可点。
+
+## 1.0.5 — 应用列表多选确认
+- 选择游戏 / 应用改为勾选多选：点行切换 ☐ / ☑，不立即加入；底部「确认添加（N）」统一写入，空选会提示先勾选。
+- 行文本、确认数量与提示补齐英文。
+
+## 1.0.4 — 仅非系统应用与选择卡顿
+- 应用选择只列非系统应用（排除 FLAG_SYSTEM / FLAG_UPDATED_SYSTEM_APP），应用名在后台线程读取并排序。
+- 点列表项先关弹窗，再后台写包名并刷新，避免点击卡顿。
+
+## 1.0.3 — 应用搜索与权限管理
+- 「选择游戏 / 应用」弹窗新增搜索框，按应用名或包名实时过滤。
+- 新增 Perms 权限管理：首次启动弹权限检查（通知、root、应用列表），一键请求通知权限与 root；「更多功能 → 权限管理」可随时查看状态并重新申请。
+
+## 1.0.2 — 选择应用与输入框
+- 游戏列表「选择」改为可选「全部应用 / 仅游戏」，列出已安装应用（游戏带 🎮 标记），点选即加入列表。
+- 包名输入框加高到 46dp、文字 14sp，添加/选择按钮同高。
+
+## 1.0.1 — 修提示错位与英文
+- 游戏模式卡里误挂了 txtGameHint，导致英文/中文都显示成游戏列表那句提示；改成静态说明，txtGameHint 挪回游戏列表卡。
+- 补新首页缺的英文：关闭后只认下方游戏列表、关闭后 Speed 节点在 NetProxy 里手选、待检测、更多功能副标题（含开发者）。
+
+## 1.0.0 — 正式版，界面重构
+- 版本号改为 1.0.0（versionCode 100），作为正式版。
+- 首页重排：顶部胶囊进状态行；主视觉缩为 300dp、立绘 158dp、文字区右侧留白；运行状态改为四宫格（代理服务、出口节点、游戏守护、暂停状态）加一行当前前台；游戏模式卡片把两个自动开关收进同一张卡，代理开关与一键最优归位；游戏列表、后台组件、更多功能、最近输出、使用提示依次成卡。
+- 更多功能页加 ABYSS / SETTINGS 顶标，标题 26sp；聊天页与日志页标题栏加 ABYSS / BUTLER、ABYSS / LOGS 顶标。
+
+## 7.9.1 — UI consistency pass
+- 日志页与管家页头部换成渐变分栏条（bg_header），返回键改圆形按钮（bg_circle），标题统一 17sp。
+- 更多功能页返回键改圆形按钮；聊天快捷指令改胶囊条（bg_chip），输入框高度 48dp。
+
+## 7.9 — remaining dialogs & hero polish
+- 语言选择、选择应用/选择游戏、日志页一键自修复确认改用 FeiyuDialog 深海卡片样式，不再出现系统灰色弹窗。
+- 首页主视觉：立绘缩到 170dp、文字区右侧留白，英文标题不再压到人物；标题 30sp 允许两行。
+
+## 7.8 — model picker
+- 管家设置里新增「选择模型」：按当前接口地址与 API Key 从 /models 拉取模型列表（按名排序）点选即可填入，失败时给常用模型兜底；上方手动输入框保留。
+- AiManager 增加 fetchModels(baseUrl, apiKey)。
+
+## 7.7 — developer mode
+- 更多功能页新增「开发者」分区：开发者模式开关（默认关，开启需确认），开启后可编辑 netproxy.json、sing-box 配置、条件规则，清空定时与延迟历史。
+- 编辑配置先备份 .bak，校验 JSON，写回后重启 NetProxy；内容非法直接拒绝。
+- 开发者模式下 AI 管家可用 rules_set:、direct_add:、direct_remove:、clear_schedules、clear_delays；未开启时一律拒绝。
+- 补齐英文文案。
+
+## 7.6 — AI butler upgrade
+- More actions: auto_detect_on/off, auto_node_on/off, rollback, status, logs, delays, rules_on/off, export_games, import_games, check_update.
+- System prompt carries Auto node, auto-detect / auto-node switches, script version and schedules.
+- Two new quick chips (Optimize, Logs), Clear chat in settings, one network retry in AiManager.
+
+## 7.5.2 — multi-line message translation
+- I18n.tr now splits multi-line messages and translates each line, so script version / AI memory dialogs and other multi-line results are fully localized.
+
+## 7.5.1 — English coverage for 7.x screens
+- Add English entries for the More features page, dialogs, cache/version/update hints and Extras result texts.
+- Translate dynamic prefixes (current direct, recorded at, script version, repo, last state, failed/added/removed/exported/imported and similar).
+- MoreActivity re-applies localisation after async results and hint refreshes.
+
+## 7.5 — tip font size fix
+- 使用提示的 Spannable 字号误把 dp 值传给 AbsoluteSizeSpan(…, true)（该参数本身按 sp/dip 解释），导致文字被二次放大；改回 13sp 编号 / 12sp 正文。
+
+## 7.4 — text clipping fixes
+- 使用提示改成每条一个独立 TextView 卡片（编号加粗青色 + 正文），不再用横向权重布局，折行后不再被裁掉半个字。
+- 弹窗正文区域加最高 55% 屏高滚动，长确认文案、日志摘要在小屏/大字号下也不会被切掉。
+
+## 7.3 — tips & dialog UI
+- 使用提示改为带编号圆角徽章的列表（10 条，深浅底 + 青色数字），不再是纯文字堆叠；英文同改。
+- 新增 FeiyuDialog：统一深海底色圆角卡片弹窗（标题圆点、正文、主/次按钮），替换 MainActivity、MoreActivity、LogActivity、ChatActivity 的默认 AlertDialog 提示、确认与输入框。
+- 确认框按钮：危险/普通操作统一走同一套样式；英文按钮与标题补齐。
+
+## 7.2 — tips updated for 7.x features
+- 使用提示新增第 8–10 条：更多功能里的条件切换/分应用直连/延迟历史/导入导出/回滚对比/更新检查，守护通知与状态缓存，AI 记忆与定时、回滚流程。
+- 英文文案同步补齐。
+
+## 7.1 — redesigned more-features UI
+- 主页新增「更多功能」卡片入口，进入独立的 MoreActivity 页面（深海底色 + 分组卡片：自动化 / 配置与备份 / 系统），不再用系统默认 Button 和列表弹窗。
+- 自动切换规则、分应用直连、检查更新改为带样式输入框的对话框；页面底部有结果区显示执行输出。
+- 补充更多功能页的英文文案。
+
+## 7.0 — stability, conditions, AI memory
+- Guard alerts: notification when the guard daemon is stopped; auto-restart guard and game-auto when root is available (temporary root).
+- State cache: last good service/proxy/daemon summary with timestamp, shown when the API is unreadable.
+- Script/App version check: daemons report `script=7.0`, App compares with its own version.
+- Condition rules (`auto-rules.sh`): Wi-Fi/cellular, night window, low battery → proxy_on/proxy_off/game_on/game_off, edited in the App ("更多功能" → 条件自动切换规则), persisted in `/data/adb/netproxy-auto-rules.conf`.
+- Delay history: records Auto group latency per refresh to App prefs and `/data/adb/netproxy-delay-hist`; nodes that got 1.5x slower than their previous reading are cooled (avoided) when picking the fastest node.
+- Game list export/import via `/sdcard/Download/DSH-Go/game-list.txt`.
+- One-tap rollback: restore `netproxy.json.bak` and sing-box `config.json.bak`, restart NetProxy.
+- Config diff against `.bak` for netproxy.json and sing-box config.json.
+- Update check from GitHub releases (repo owner/name configurable).
+- Per-app direct rules: add/remove package names in a direct rule (written with `.bak` backup, restarts NetProxy).
+- AI butler: preference memory (`remember:`), natural-language schedules (`schedule:HH:MM action`), action results now include elapsed ms.
+- App action log now includes duration for config repair, self-repair and one-tap optimal.
+
+## 6.1 — tips and app action log
+- Add two usage tips explaining One-tap optimal setup and Config repair, backup and non-reset behavior.
+- Log one-tap optimal, config repair and self-repair actions to `/data/adb/netproxy-app.log`.
+- Add「应用记录」source to the log viewer; forwarding to AI includes this source too.
+
+## 6.0 — unified full optimisation
+- 「一键最优配置」now runs the safe configuration repair first (with backup), then applies runtime optimal routing.
+- AI action `optimize` now performs the full safe repair + routing pass; `config_repair` remains config-only.
+- One tap reports config changes, DNS/IPv6 checks and runtime policy result; DNS, IPv6 and routing rules are never reset.
+
+## 5.6 — richer config repair
+- Config repair now also fills missing Auto interval/tolerance/idle_timeout/url fields.
+- Ensures Google Play/Google service packages exist in the Play package rule (if a Proxy package rule is present), and reports IPv6 route-rule state.
+- Missing IPv6 route/rule or Play rule remains a reported targeted issue; DNS/IPv6/routing rules are not reset.
+
+## 5.5 — one-tap optimal setup & safe config repair
+- Add「一键最优配置」in the proxy card and AI action `optimize`: clear pause, ensure service, Proxy=Auto, fastest measured Speed node, clear game lock and start guard.
+- Add「配置修复」button beside Self-repair and AI action `config_repair`: repair `auto_start=false`, remove `block` from Auto, fill Auto fake-node `exclude` if empty; report DNS DoH/strategy/IPv6 group; do not reset DNS, IPv6 or routing rules.
+- Configuration writes back up the old file to `<file>.bak` first; neither action rewrites unrelated NetProxy settings; both restart NetProxy and start the guard after config changes.
+
+## 5.4.1 — documentation
+- Add a section on prior NetProxy configuration repair work and clarify that one-click self-repair only performs safe runtime actions; config-layer fixes remain targeted.
+
+## 5.4 — persistent AI chat
+- Save the last 80 user/assistant messages to app-private `files/ai_chat.json`; restore them when the butler screen opens.
+- Only the most recent 12 messages are sent to the model as context; each message is clipped to 8000 characters.
+
+## 5.3 — English layout fixes
+- Correct singular/plural for game-list counts (`1 item`, not `1 items`).
+- Move Self-repair to its own row so Start guard / Refresh status no longer wrap in English.
+
+## 5.2 — multilingual
+- Add EN / 中文 language button; persisted in app settings; default follows system language.
+- Runtime localisation of main UI, log viewer, butler UI, tiles and widget; AI gets an English reply instruction when English is active.
+- Log contents and raw root output remain in their original language.
+
+## 5.1 — performance pass
+- Status refresh no longer calls proxy-switch.sh or the heavy game-auto status; uses native API state + new `game-auto.sh lite` (no Clash API request).
+- AI log excerpt reduced to last 30 lines each / 3500 chars to cut tokens and context size.
+- Everything from 5.0 retained.
+
+## 5.0 — AI log forwarding & self-repair
+- Add「转发给 AI 管家」and「一键自修复」in the log viewer.
+- AI butler optionally receives recent log excerpts; add actions `restart_service`, `clear_pause`, `self_repair`.
+- Add AI self-repair and log-sharing switches to butler settings (default on).
+- Add an in-app one-key self-repair button to the backend components card.
+
+## 4.10 — persistent switches
+- Store logging / auto-detect / auto-node switches immediately in app-private SharedPreferences; mirror to root files for daemons.
+- Read UI state from preferences instead of re-reading root files on every refresh; migrate old root-file values once.
+- Root grant syncs preferences to daemons; no settings reset after closing the log page or the app.
+
+## 4.9 — log viewer manual refresh
+- Remove 3-second auto refresh; logs update only on open, tab switch, or pressing 刷新.
+- Remove text selection/focus from log view so Android cannot move the scroll position on text changes.
+
+## 4.8 — log viewer scroll
+- Stop auto-scrolling on the 3 s live refresh; scroll to the end only on first load / source tab switch.
+
+## 4.7 — log viewer
+- Add in-app log viewer with source tabs, search, error-only filter, copy/share/clear and log switch.
+- Add 256 KB / 800-line rotation to game-auto.log and netproxy-guard.log.
+- Log root reads/writes moved off the UI thread.
+
+## 4.6 — logging switch & tips
+- Add「保存运行日志」switch; background daemons honor `/data/adb/netproxy.logging` and skip writing logs when off.
+- Add「使用提示」card with first-run, manual list, auto-node, quick-entry, logging and AI hints.
+- Requires one backend component update.
+
+## 4.5 — GitHub readiness / compatibility
+- Detect KernelSU/SukiSU, APatch, Magisk and system su paths; add their busybox/PATH locations to root scripts.
+- Read the NetProxy API port from `netproxy.json` in the native core.
+- Fall back to legacy shell control scripts if native NetProxy API calls fail.
+- Broaden foreground-app detection across Android versions and OEM dumpsys formats.
+- Add README, MIT code license, changelog, build script, `.gitignore`; remove unrelated asset scripts.
+- None of this rotates or writes the user's NetProxy API key.
+
+## 4.4 — root authorization
+- Add root status row and root request button; startup check; in-app explanation dialog; retry.
+
+## 4.3 — auto switches
+- Add independent toggles for automatic game detection and automatic fastest-node selection.
+- Persist settings under `/data/adb/game-auto.auto-detect` and `/data/adb/game-auto.auto-node`.
+
+## 4.2 — visual overhaul
+- New deep-sea gradient, full-width hero, glass cards, new typography, button gradients, entrance/pulse animations. No image generation; existing illustration and local vector shapes.
+
+## 4.1 — auto network
+- Automatically pick the fastest Speed node from measured `url_test_delay`; refresh periodically and on download.
+- Game auto download/latency switching; Auto URLTest for low latency; guard self-healing.
+- Game list is optional; system game category recognition.
+
+## 4.0 — AI butler
+- Whale-girl chat screen; reads status; executes proxy and game-mode actions through native core.
+- OpenAI-compatible endpoint, model and key stored locally.
+
+## 3.1 — home widget
+- Add the「鲸鱼代理」home-screen widget with proxy and game-mode toggles.
+
+## 3.0 — system integration
+- Add Quick Settings tiles「代理开关」「游戏模式」.
+- 8-second foreground auto refresh and subtle whale-girl float animation.
+
+## 2.1 — local API cleartext fix
+- Allow local cleartext HTTP to 127.0.0.1; the native core had been blocked by `usesCleartextTraffic=false`.
+- Keep INTERNET permission and direct local API access.
+
+## 2.0 — native control
+- Add NetProxyCore: direct NetProxy `/api/v1` service status, policy groups, proxy switch and game mode.
+- Remove shell text-output round trips for status/toggles; keep root for config, pause flags, foreground and game list.
+- Requires backend component update.
+
+## 1.11 — picker and reliability
+- Installed-app picker for the game list.
+- Root command 30 s timeout; resume refresh; footer version label.
+
+## 1.10 — new icon
+- Pure geometric whale-tail logo icon built from scratch.
+
+## 1.9 — badge icon
+- Circular whale-girl badge icon (later replaced by 1.10's vector logo).
+
+## 1.8 — status detection fixes
+- Use busybox wget for local HTTP (nc request EOF caused 408); add sleep-nc fallback.
+- Show preparing/starting/stopping labels; fix「代理服务 状态未知」root cause.
+- Requires backend component update.
+
+## 1.7 — game mode state
+- Read game-mode state from `/data/adb/game-mode-status`; show proxy service as off when paused.
+
+## 1.6 — switch and status fixes
+- Game-mode switch usable when daemon is running or exit node is known.
+- Show「状态未知」instead of false「未安装 / 不可用」.
+- Unify manual and auto game-mode state; restore previous node and pause auto re-entry.
+- Show self package as「本应用」.
+
+## 1.5 — component copy fix
+- Fix install「复制失败：geoid_map」by copying an explicit asset list.
+- Fix refresh race that dropped a pending refresh.
+
+## 1.4 — transparent illustration
+- Remove the white background from the whale-girl illustration and composite on dark cards.
+- Fix white square inside the launcher icon.
+
+## 1.1–1.3 — early UI
+- Dark cards and whale-girl hero iterations; normal and oldkey signature builds; white-background portrait in 1.3.
+
+## 1.0 — initial APK
+- Standalone APK: install/update backend components, start guard, refresh status, game mode, proxy on/off, manual game list, whale-girl hero, root scripts.
+- First root operation prompts the root manager.
