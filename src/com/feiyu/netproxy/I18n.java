@@ -1042,6 +1042,7 @@ final class I18n {
         EN.put("DNS 泄漏测试：DoH 对照失败（网络不通或接口被拦）\n", "DNS leak test: DoH cross-check failed (network down or blocked)\n");
         EN.put("IPv6：不可达（未见直连泄漏）\n", "IPv6: unreachable (no direct leak seen)\n");
         EN.put("DNS：系统解析失败，DoH 正常\n", "DNS: system resolution failed, DoH normal\n");
+        EN.put("模型返回为空（可能只给了思考内容），请重试或换模型", "Model returned no content (maybe only reasoning). Retry or switch models.");
         EN.put("革新实验", "New features");
         EN.put("网络副驾", "Network copilot");
         EN.put("看样本提建议，确认后才换节点", "Suggests from samples; switches only after you confirm");

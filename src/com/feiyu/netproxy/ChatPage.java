@@ -258,8 +258,8 @@ final class ChatPage {
                     sys.put("content", systemPrompt());
                     messages.put(sys);
                     for (int i = 0; i < hist.length(); i++) messages.put(hist.get(i));
-                    // 智能体循环：模型可以连续观察—决策—行动，最多 5 轮
-                    int MAX_STEPS = 5;
+                    // 智能体循环：模型可以连续观察—决策—行动，最多 6 轮
+                    int MAX_STEPS = 6;
                     long chatSum = 0, actSum = 0;
                     int acted = 0;
                     java.util.HashSet<String> done = new java.util.HashSet<String>();
@@ -498,7 +498,7 @@ final class ChatPage {
                     ? "开发者模式已开启，额外允许：rules_set:条件规则全文；direct_add:包名；direct_remove:包名；clear_schedules；clear_delays。\n"
                     : "开发者模式未开启，规则类修改动作会被拒绝。\n")
                 + "日常闲聊不要动作；用户问网络、抱怨慢/卡/掉线时可以主动做只读诊断并按上面原则执行对症且已授权的修复动作，做完简短说清你判断的原因和下一步。越权会被拒，不要绕过权限。\n"
-                + "你是能多步行动的智能体：每轮只输出一个 JSON。action 不是 none 时系统会执行它，并在下一条消息把观察结果回给你；你可以据此继续判断并给下一个 action，最多 5 轮。不要重复同一个动作；最后不需要动作时 action=none，此时 reply 就是给用户的最终答复。先想清楚目标再动手，必要时先只读检查；证据不足就直说或问一个关键问题，不要编。\n"
+                + "你是能多步行动的智能体：每轮只输出一个 JSON。action 不是 none 时系统会执行它，并在下一条消息把观察结果回给你；你可以据此继续判断并给下一个 action，最多 6 轮。不要重复同一个动作；最后不需要动作时 action=none，此时 reply 就是给用户的最终答复。先想清楚目标再动手，必要时先只读检查；证据不足就直说或问一个关键问题，不要编。\n"
                 + "上面「当前网络状态」是刚刚实时读到的，以它为准；最近日志和守护提示可能是旧记录，不要据此断言守护失败。"
                 + (I18n.isEnglish(host) ? "\nIMPORTANT: You must answer in English only. The \"reply\" field must be written in English, even if the user writes Chinese or past examples are Chinese. Do not use Chinese in reply." : "");
         if (Prefs.aiLogs(host)) {

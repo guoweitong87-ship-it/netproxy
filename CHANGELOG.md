@@ -1,5 +1,10 @@
 # Changelog
 
+## 8.1.2 — 管家模型能力适配（面向强模型）
+- 回复上限 2048→4096 tokens，读超时 90s→120s，智能体循环最多 5→6 轮；普通模型 temperature 0.4。
+- 推理模型只给 reasoning_content、content 为空时不再把思考内容当回答，会明确报错让人重试或换模型；兼容任意 OpenAI 格式的模型名（gpt6.3a、cl5.6、df4.1f1214 之类都可直接填）。
+- 8.1.1 加的模型名缩写识别只是给角色卡自动切换用的，跟“模型能力”无关。
+
 ## 8.1.1 — 识别缩写模型名（gpt6.3a / cl5.6 / df4.1f1214 等）
 - 角色卡自动切换现在认得更多模型名写法：gpt 开头 → 白龙娘；cl 开头 / claude / sonnet / opus / haiku → 克大小姐；df、ds、deepseek、r1 → 大肥鱼；gem/gemini → 哈基米；qw/qwen/tongyi → 千问大小姐；glm/zhipu → 清言娘；kimi/moonshot → 月之暗面娘；mm/minimax/abab → 海螺少女；step → 阶跃娘；grok/xai → 小G娘。
 

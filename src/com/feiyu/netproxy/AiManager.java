@@ -54,7 +54,7 @@ public final class AiManager {
         if (base.isEmpty()) base = "https://api.deepseek.com";
         HttpURLConnection c = (HttpURLConnection) new URL(base + "/chat/completions").openConnection();
         c.setConnectTimeout(15000);
-        c.setReadTimeout(90000);
+        c.setReadTimeout(120000);
         c.setRequestMethod("POST");
         c.setRequestProperty("Authorization", "Bearer " + key);
         c.setRequestProperty("Content-Type", "application/json");
@@ -68,7 +68,7 @@ public final class AiManager {
         if (!lowerModel.contains("reasoner") && !lowerModel.contains("r1") && !lowerModel.contains("o1") && !lowerModel.contains("o3")) {
             body.put("temperature", 0.4);
         }
-        body.put("max_tokens", 2048);
+        body.put("max_tokens", 4096);
         body.put("stream", false);
         OutputStream os = c.getOutputStream();
         os.write(body.toString().getBytes(StandardCharsets.UTF_8));
@@ -97,8 +97,8 @@ public final class AiManager {
         if (content == null) content = "";
         content = content.trim();
         if (content.isEmpty()) {
-            // 部分推理模型只回 reasoning_content
-            content = msg.optString("reasoning_content", "").trim();
+            // 推理内容不是回答，不能拿来冒充回复
+            throw new Exception("模型返回为空（可能只给了思考内容），请重试或换模型");
         }
         return content;
     }

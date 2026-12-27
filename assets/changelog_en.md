@@ -7,6 +7,11 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 8.1.2 — Butler model capability handling for strong models
+- Output cap 2048→4096 tokens, read timeout 90s→120s, agent loop up to 6 rounds; normal models use temperature 0.4.
+- When a reasoning model returns only reasoning_content and empty content, the thinking text is no longer used as the answer; it errors clearly so you can retry or switch models. Any OpenAI-style model name works (gpt6.3a, cl5.6, df4.1f1214 etc.).
+- The abbreviated-name matching added in 8.1.1 only drives character-card auto-switch, not model capability.
+
 ## 8.1.1 — Recognize abbreviated model names (gpt6.3a / cl5.6 / df4.1f1214 etc.)
 - Automatic character-card matching now understands more naming styles: gpt* → White Dragon; cl*, claude, sonnet, opus, haiku → Claude-sama; df*, ds*, deepseek, r1 → Dafeiyu; gem*/gemini → Hakimi; qw*/qwen/tongyi → Qwen lady; glm*/zhipu → Qingyan; kimi/moonshot → Moonshot; mm*/minimax/abab → Conch girl; step* → Stepfun; grok/xai → Little G.
 
