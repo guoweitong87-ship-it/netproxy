@@ -1,0 +1,17 @@
+# 仓库元数据（由 GitHub Settings App 读取；没装该 App 时可在仓库 Settings 页面手动填同样的值）
+repository:
+  name: FeiyuNetProxy
+  description: "鲸鱼代理 · FeiyuNetProxy — 已 Root Android 的 NetProxy 控制中心：游戏模式、节点面板、AI 管家（大肥鱼）、日夜与主题色、内核更新提醒"
+  topics:
+    - android
+    - netproxy
+    - root
+    - proxy
+    - ai-assistant
+    - dark-mode
+    - kotlin-free
+  has_issues: true
+  has_wiki: false
+  has_projects: false
+  default_branch: master
+  private: false
