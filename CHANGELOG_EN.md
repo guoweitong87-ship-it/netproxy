@@ -2,6 +2,10 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 6.1.0 — Command deck and autopilot
+- New Command deck card on the home: a local command bar that executes one-line commands (proxy on/off, game mode, switch node, diagnose, drill, probe, score report, node profile, connections, rollback, self-repair, optimal) with no AI key needed.
+- New Autopilot switch: when on, a status refresh that finds NetProxy not ready (and not manually paused) restarts the service and re-reads state.
+
 ## 6.0.0 — Home hero redesign (Abyss Deck)
 - The hero is now a command-deck layout: 296dp card, glow orb and two rings behind, larger whale girl on the right, title 34sp on the left, overline ABYSS DECK // NETPROXY.
 - New vector drawables bg_orb / bg_ring / bg_ring_inner.

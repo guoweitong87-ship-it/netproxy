@@ -712,6 +712,15 @@ final class I18n {
         EN.put("凭据只存本机；上传/下载的是规则、定时、AI 记忆、游戏列表。", "Credentials stay on device; rules, schedules, AI memory and game list are synced.");
         EN.put("用户名（可空）", "User (optional)");
         EN.put("密码 / 应用专用密码", "Password / app password");
+        EN.put("指挥台", "Command deck");
+        EN.put("打字说一句，本地直接执行，不用 AI Key", "Type a command; runs locally without an AI key");
+        EN.put("例如：开代理 / 切到香港 / 诊断", "e.g. proxy on / switch Hong Kong / diagnose");
+        EN.put("执行", "Run");
+        EN.put("自动驾驶", "Autopilot");
+        EN.put("应用在后台时发现服务掉线会自动重启并拉起守护", "Restarts the service and guard when it is down");
+        EN.put("自动驾驶已开启", "Autopilot on");
+        EN.put("自动驾驶已关闭", "Autopilot off");
+        EN.put("执行中…", "Running…");
         EN.put("更多功能", "More");
         EN.put("自动化 · 配置与备份 · 系统", "Automation · Config & backup · System");
         EN.put("条件自动切换 · 分应用直连 · 延迟历史 · 导入导出 · 回滚与对比 · 更新检查",

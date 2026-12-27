@@ -295,6 +295,62 @@ final class Brain {
     }
 
     // ---------- 6. 配置分享码 ----------
+
+    /** 本地指令栏：不依赖 AI Key，直接用关键词执行常用动作。 */
+    static String command(Context c, String raw, NetProxyCore core) {
+        String t = raw == null ? "" : raw.trim();
+        if (t.isEmpty()) return "说点什么：开代理、关代理、游戏模式开、切到香港、诊断、体检、测速、节点画像、回滚、最优";
+        String s = t.toLowerCase(Locale.US);
+        try {
+            if (s.contains("最优") || s.contains("优化")) return core.fullOptimize();
+            if (s.contains("自修复") || s.contains("修复")) return core.selfRepair();
+            if (s.contains("回滚")) return Extras.rollback(c);
+            if (s.contains("隐私")) return Ops.privacyCheck();
+            if (s.contains("vpn") || s.contains("通道")) return Ops.vpnCheck(c);
+            if (s.contains("节点画像") || s.equals("节点")) return Ops.nodeProfile(core);
+            if (s.contains("连接") || s.contains("流量")) return Ops.connections(core);
+            if (s.contains("体检") || s.contains("演习")) return Ops.drill(core);
+            if (s.contains("诊断") || s.contains("怎么卡")) return diagnose(c, core);
+            if (s.contains("测速") || s.contains("测一次")) return probe(c, core);
+            if (s.contains("周报") || s.contains("评分")) return scoreReport(c);
+            if (s.contains("副驾") || s.contains("建议")) return copilotReport(c);
+            if (s.endsWith("日志")) return core.recentLogs().isEmpty() ? "没有日志" : core.recentLogs();
+            if (s.contains("状态")) {
+                NetProxyCore.State st = core.readState();
+                return "服务=" + (st.serviceState.isEmpty() ? "未知" : st.serviceState) + " · 出口=" + (st.proxy.isEmpty() ? "未知" : st.proxy)
+                        + " · Auto=" + (st.auto.isEmpty() ? "未知" : st.auto) + " · Speed=" + (st.speed.isEmpty() ? "未知" : st.speed)
+                        + " · 暂停=" + (st.paused ? "是" : "否") + " · 游戏=" + (st.gameModeActive ? "开" : "关");
+            }
+            // 切节点：切到 / 切 / 换到 + 名字
+            String node = "";
+            for (String pre : new String[] { "切到", "切换到", "换到", "切", "换" }) {
+                int i = t.indexOf(pre);
+                if (i >= 0) { node = t.substring(i + pre.length()).trim(); break; }
+            }
+            if (!node.isEmpty()) {
+                JSONArray nodes = core.autoNodes();
+                String match = "";
+                for (int i = 0; i < nodes.length(); i++) {
+                    JSONObject o = nodes.optJSONObject(i);
+                    if (o == null) continue;
+                    String tag = o.optString("tag", "");
+                    if (tag.equalsIgnoreCase(node) || tag.contains(node)) { match = tag; break; }
+                }
+                if (match.isEmpty()) return "没找到节点：" + node;
+                String r = core.setSpeedNode(match);
+                try { core.setProxyNode("Auto"); } catch (Exception ignored) {}
+                return r;
+            }
+            if (s.contains("关代理") || s.equals("关")) return core.setProxyEnabled(false);
+            if (s.contains("开代理") || s.equals("开")) return core.setProxyEnabled(true);
+            if (s.contains("游戏") && (s.contains("关") || s.contains("停"))) return core.setGameMode(false);
+            if (s.contains("游戏")) return core.setGameMode(true);
+            return "没听懂。可以试：开代理 / 关代理 / 游戏模式开 / 切到香港 / 诊断 / 测速 / 节点画像 / 回滚 / 最优";
+        } catch (Exception e) {
+            return "执行失败：" + e.getMessage();
+        }
+    }
+
     private static String sha(String s) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");

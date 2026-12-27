@@ -31,6 +31,14 @@ final class Prefs {
         p(c).edit().putBoolean("autoDetect", on).commit();
     }
 
+    static boolean autopilot(Context c) {
+        return p(c).getBoolean("autopilot", false);
+    }
+
+    static void setAutopilot(Context c, boolean on) {
+        p(c).edit().putBoolean("autopilot", on).commit();
+    }
+
     static boolean aiLogs(Context c) {
         return p(c).getBoolean("aiLogs", true);
     }

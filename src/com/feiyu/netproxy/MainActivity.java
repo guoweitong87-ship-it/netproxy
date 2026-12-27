@@ -64,7 +64,9 @@ public class MainActivity extends Activity {
             txtForeground, txtGameState, txtGameCount, txtOutput, txtMood, txtCredit, txtGameHint, txtRoot, txtLang;
     private Switch switchLog;
     private ImageView whaleGirl;
-    private Switch switchGame, switchAutoDetect, switchAutoNode;
+    private Switch switchGame, switchAutoDetect, switchAutoNode, switchAutopilot;
+    private EditText cmdInput;
+    private TextView cmdOut;
     private EditText editPkg;
     private LinearLayout listGames;
     private File packDir;
@@ -225,6 +227,39 @@ public class MainActivity extends Activity {
         switchAutoDetect.setChecked(Prefs.autoDetect(this));
         switchAutoNode.setChecked(Prefs.autoNode(this));
         switchLog.setChecked(Prefs.logging(this));
+        switchAutopilot = findViewById(R.id.switchAutopilot);
+        cmdInput = findViewById(R.id.cmdInput);
+        cmdOut = findViewById(R.id.cmdOut);
+        switchAutopilot.setThumbTintList(ColorStateList.valueOf(ThemeManager.accent(MainActivity.this)));
+        switchAutopilot.setTrackTintList(ColorStateList.valueOf(col(R.color.stroke)));
+        switchAutopilot.setChecked(Prefs.autopilot(this));
+        switchAutopilot.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(android.widget.CompoundButton buttonView, boolean isChecked) {
+                if (updatingSwitch) return;
+                Prefs.setAutopilot(MainActivity.this, isChecked);
+                txtOutput.setText(I18n.t(MainActivity.this, isChecked ? "自动驾驶已开启" : "自动驾驶已关闭"));
+            }
+        });
+        findViewById(R.id.btnCmdRun).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                final String text = cmdInput.getText().toString().trim();
+                if (text.isEmpty()) return;
+                cmdOut.setVisibility(View.VISIBLE);
+                cmdOut.setText(I18n.t(MainActivity.this, "执行中…"));
+                exec.execute(new Runnable() {
+                    @Override public void run() {
+                        final String r = Brain.command(MainActivity.this, text, core);
+                        runOnUiThread(new Runnable() {
+                            @Override public void run() {
+                                cmdOut.setText(I18n.t(MainActivity.this, r));
+                                cmdInput.setText("");
+                                refreshStatus();
+                            }
+                        });
+                    }
+                });
+            }
+        });
 
         switchGame.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
             @Override public void onCheckedChanged(android.widget.CompoundButton buttonView, boolean isChecked) {
@@ -919,14 +954,18 @@ public class MainActivity extends Activity {
         exec.execute(new Runnable() {
             @Override public void run() {
                 final String out = execRoot(STATUS_CMD);
-                final NetProxyCore.State nativeState = core.readState();
+                NetProxyCore.State nativeState = core.readState();
+                if (Prefs.autopilot(MainActivity.this) && !nativeState.paused && !"ready".equals(nativeState.serviceState)) {
+                    try { core.restartService(); nativeState = core.readState(); } catch (Exception ignored) {}
+                }
                 try { Extras.recordDelays(MainActivity.this, core.delays()); } catch (Exception ignored) {}
                 try { Brain.autoSample(MainActivity.this, core); } catch (Exception ignored) {}
                 try { Extras.runDueSchedules(MainActivity.this); } catch (Exception ignored) {}
+                final NetProxyCore.State finalState = nativeState;
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         refreshing = false;
-                        parseStatus(out, nativeState);
+                        parseStatus(out, finalState);
                         if (pendingRefresh) { pendingRefresh = false; refreshStatus(); }
                     }
                 });
