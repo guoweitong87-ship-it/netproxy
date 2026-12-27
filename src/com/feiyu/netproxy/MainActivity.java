@@ -59,7 +59,7 @@ public class MainActivity extends Activity {
     private ChatPage chatPage;
     private LogPage logPage;
     private TextView txtKernelNotice;
-    private TextView txtVersions, txtHeroSub;
+    private TextView txtVersions, txtHeroSub, txtHeroTitle;
     private TextView pillStatus, txtUpdated, txtService, txtExit, txtDaemon, txtPaused,
             txtForeground, txtGameState, txtGameCount, txtOutput, txtMood, txtCredit, txtGameHint, txtRoot, txtLang;
     private Switch switchLog;
@@ -214,6 +214,7 @@ public class MainActivity extends Activity {
         txtRoot = findViewById(R.id.txtRoot);
         txtLang = findViewById(R.id.txtLang);
         txtHeroSub = findViewById(R.id.txtHeroSub);
+        txtHeroTitle = findViewById(R.id.txtHeroTitle);
         switchLog = findViewById(R.id.switchLog);
         editPkg = findViewById(R.id.editPkg);
         listGames = findViewById(R.id.listGames);
@@ -930,7 +931,8 @@ public class MainActivity extends Activity {
         try {
             int res = Characters.resolve(this);
             if (whaleGirl != null) whaleGirl.setImageResource(res);
-            if (txtHeroSub != null) txtHeroSub.setText(Characters.display(this) + " · " + I18n.t(this, "自动选路"));
+            if (txtHeroSub != null) txtHeroSub.setText(I18n.t(this, Characters.display(this)) + " · " + I18n.t(this, "自动选路"));
+            if (txtHeroTitle != null) txtHeroTitle.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, I18n.isEnglish(this) ? 28f : 42f);
             if (chatPage != null) chatPage.refreshCharacter();
         } catch (Exception ignored) {}
     }

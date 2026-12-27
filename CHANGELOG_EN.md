@@ -7,6 +7,11 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 7.6.2 — English fixes
+- Action receipts in chat history are now stored and shown in the current language; English UI no longer mixes Chinese (full optimize / config repair output phrases translated).
+- Stronger English-only instruction for the butler in English mode.
+- Home title shrinks to 28sp in English so FeiyuNetProxy no longer wraps mid-word; character nicknames in subtitle and chat title are translated too (Claude-sama / Hakimi).
+
 ## 7.6.1 — Two nicknames renamed
 - Gemini's nickname is now "哈基米" (Hakimi) and Claude's is "克大小姐" (Claude-sama); home subtitle, chat title and nav tab follow.
 

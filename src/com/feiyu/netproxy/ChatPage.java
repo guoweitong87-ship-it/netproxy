@@ -146,7 +146,7 @@ final class ChatPage {
             android.widget.ImageView av = (android.widget.ImageView) findViewById(R.id.chatAvatar);
             if (av != null) av.setImageResource(Characters.resolveAvatar(host));
             TextView title = (TextView) findViewById(R.id.chatTitle);
-            if (title != null) title.setText(Characters.nickname(host) + " · " + I18n.t(host, "管家"));
+            if (title != null) title.setText(I18n.t(host, Characters.nickname(host)) + " · " + I18n.t(host, "管家"));
         } catch (Exception ignored) {}
     }
 
@@ -260,12 +260,13 @@ final class ChatPage {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         chatList.removeView(thinking);
+                        final String shownResult = I18n.tr(host, finalResult);
                         addBubble(finalReply, false);
-                        if (!finalResult.isEmpty()) addBubble(I18n.tr(host, "已执行：" + finalResult), false);
+                        if (!finalResult.isEmpty()) addBubble(I18n.t(host, "已执行：") + shownResult, false);
                         try {
                             JSONObject am = new JSONObject();
                             am.put("role", "assistant");
-                            am.put("content", clip(finalReply + (finalResult.isEmpty() ? "" : "（" + finalResult + "）") + (finalAction.equals("none") ? "" : "")));
+                            am.put("content", clip(finalReply + (shownResult.isEmpty() ? "" : " (" + shownResult + ")") + (finalAction.equals("none") ? "" : "")));
                             history.put(am);
                             trimHistory(MAX_HISTORY);
                             saveHistory();
@@ -395,7 +396,7 @@ final class ChatPage {
                     : "开发者模式未开启，规则类修改动作会被拒绝。\n")
                 + "只有用户明确要求时才动作，不确定就 none。"
                 + "上面「当前网络状态」是刚刚实时读到的，以它为准；最近日志和守护提示可能是旧记录，不要据此断言守护失败。"
-                + (I18n.isEnglish(host) ? "\n请用英文回答。" : "");
+                + (I18n.isEnglish(host) ? "\nIMPORTANT: You must answer in English only. The \"reply\" field must be written in English, even if the user writes Chinese or past examples are Chinese. Do not use Chinese in reply." : "");
         if (Prefs.aiLogs(host)) {
             String logs = core.recentLogs();
             if (!logs.isEmpty()) base += "\n最近日志（可能包含异常）：\n" + logs;
