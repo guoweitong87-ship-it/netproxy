@@ -9,7 +9,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/guoweitong87-ship-it/netproxy?color=00b4d8)](https://github.com/guoweitong87-ship-it/netproxy/commits/main)
 
 
-**当前版本：4.3.1（versionCode 431）** · Android 6.0+ · 已 Root 设备 · 控制台 + 自动化 + AI 管家
+**当前版本：4.3.2（versionCode 432）** · Android 6.0+ · 已 Root 设备 · 控制台 + 自动化 + AI 管家
 
 [下载最新 APK 与源码包（Releases）](https://github.com/guoweitong87-ship-it/netproxy/releases/latest)
 

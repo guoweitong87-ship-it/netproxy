@@ -1,5 +1,8 @@
 # Changelog
 
+## 4.3.2 — 修更新说明里的 HTML 转义残留
+- Atom 回退时 Release 说明先还原 `&amp;` 再还原其余实体，`-&gt;`、`&amp;` 这类不再露出来；`</li>` 转成换行。
+
 ## 4.3.1 — 修 Atom 回退取错版本号导致附件不显示
 - GitHub API 被限流走 releases.atom 时，版本号改为从 `/releases/tag/<tag>` 链接取（URL 解码），不再把 Release 标题「FeiyuNetProxy 4.3.0」当版本号；标题存到 name。修复因此拿不到附件、不显示两个 APK 下载链接、同版本判断的问题。
 - 补「最新版本」「发现新版本」及一批动态回执（开始下载/下载失败/一键最优/配置修复/自修复等）英文；应用内更新日志在英文界面改读 CHANGELOG_EN.md（构建时同步到 assets/changelog_en.md）。

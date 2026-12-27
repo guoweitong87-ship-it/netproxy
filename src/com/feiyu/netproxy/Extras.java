@@ -377,10 +377,12 @@ final class Extras {
             java.util.regex.Matcher mc = java.util.regex.Pattern.compile("<content[^>]*>(.*?)</content>", java.util.regex.Pattern.DOTALL).matcher(e);
             if (mc.find()) {
                 String body = mc.group(1);
-                body = body.replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"")
-                        .replace("&#39;", "'").replace("&amp;", "&");
+                // 双重转义：先还原 &amp;，再还原其余实体（Atom 的 content 常是 &amp;gt; 这类）
+                body = body.replace("&amp;", "&")
+                        .replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"")
+                        .replace("&#39;", "'").replace("&#x27;", "'").replace("&nbsp;", " ");
                 body = body.replaceAll("<br\\s*/?>", "\n").replaceAll("</p>", "\n")
-                        .replaceAll("<li>", "• ").replaceAll("<[^>]+>", "").trim();
+                        .replaceAll("</li>", "\n").replaceAll("<li>", "• ").replaceAll("<[^>]+>", "").trim();
                 rel.body = body;
             }
             if (rel.url.isEmpty() && !rel.tag.isEmpty()) {
