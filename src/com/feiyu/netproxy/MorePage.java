@@ -123,7 +123,7 @@ final class MorePage {
             @Override public void onClick(View v) { checkUpdateDialog(); }
         });
         findViewById(R.id.rowReleases).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { openReleases(); }
+            @Override public void onClick(View v) { checkUpdateNow(true); }
         });
         findViewById(R.id.rowAbout).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showAbout(); }
@@ -601,6 +601,14 @@ final class MorePage {
         FeiyuDialog.infoWithBody(host, "关于", box);
     }
 
+    private void copyText(String t) {
+        try {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager)
+                    host.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("FeiyuNetProxy", t));
+        } catch (Exception ignored) {}
+    }
+
     private void openUrl(String url) {
         try {
             android.content.Intent it = new android.content.Intent(
@@ -785,12 +793,14 @@ final class MorePage {
                         String repo = et.getText().toString().trim();
                         Extras.p(host).edit().putString("updateRepo", repo).commit();
                         d.dismiss();
-                        checkUpdateNow();
+                        checkUpdateNow(false);
                     }
                 }, null, null, "取消");
     }
 
-    private void checkUpdateNow() {
+    private void checkUpdateNow() { checkUpdateNow(false); }
+
+    private void checkUpdateNow(final boolean alwaysShow) {
         showResult(I18n.t(host, "正在检查更新…"));
         exec.execute(new Runnable() {
             @Override public void run() {
@@ -812,7 +822,7 @@ final class MorePage {
                             showInfo("检查更新", "检查失败：" + ferr);
                             return;
                         }
-                        if (Extras.compareVer(frel.tag, fcur) <= 0) {
+                        if (!alwaysShow && Extras.compareVer(frel.tag, fcur) <= 0) {
                             showInfo("检查更新", I18n.t(host, "已是最新版本 v") + fcur);
                             return;
                         }
@@ -848,8 +858,10 @@ final class MorePage {
         boolean anyAsset = false;
         for (int i = 0; i < rel.assetNames.size(); i++) {
             String an = rel.assetNames.get(i);
-            if (an == null || !an.toLowerCase().endsWith(".apk")) continue;
-            anyAsset = true;
+            if (an == null) continue;
+            String low = an.toLowerCase();
+            if (!low.endsWith(".apk") && !low.endsWith(".zip")) continue;
+            if (low.endsWith(".apk")) anyAsset = true;
             final String fname = an;
             final String furl = rel.assetUrls.get(i);
             long sz = i < rel.assetSizes.size() ? rel.assetSizes.get(i) : 0;
@@ -887,20 +899,24 @@ final class MorePage {
             }
         }
         TextView hint = new TextView(host);
-        hint.setText(I18n.t(host, "下载完成后在通知栏或 Download/FeiyuNetProxy 里安装；旧签名用户请选 oldkey 包。"));
+        hint.setText(I18n.t(host, "点附件直接在应用内下载（APK 与源码）；若浏览器打开发布页要求登录 GitHub，请改用应用内下载或复制链接。旧签名用户请选 oldkey 包。"));
         hint.setTextColor(ThemeManager.color(host, R.color.muted));
         hint.setTextSize(11);
         hint.setPadding(0, dp(12), 0, 0);
         box.addView(hint);
         FeiyuDialog.withBody(host, "发现新版本", null, box,
-                "打开发布页", new DialogInterface.OnClickListener() {
+                "复制链接", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        copyText(rel.url.isEmpty() ? Extras.RELEASES_URL : rel.url);
+                        d.dismiss();
+                        showInfo("下载与源码", I18n.t(host, "链接已复制，可粘贴到浏览器或发给电脑打开"));
+                    }
+                }, "打开发布页", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) {
                         d.dismiss();
-                        openReleases();
+                        openUrl(rel.url.isEmpty() ? Extras.RELEASES_URL : rel.url);
                     }
-                }, "关闭", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int w) { d.dismiss(); }
-                }, null);
+                }, "关闭");
     }
 
 }

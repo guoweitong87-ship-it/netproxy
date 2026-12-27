@@ -580,6 +580,9 @@ final class I18n {
         EN.put("检查更新", "Check for updates");
         EN.put("检查新版本", "Check for a new version");
         EN.put("在浏览器查看完整更新日志", "View full changelog in browser");
+        EN.put("复制链接", "Copy link");
+        EN.put("链接已复制，可粘贴到浏览器或发给电脑打开", "Link copied. Paste it in a browser or send it to your computer.");
+        EN.put("点附件直接在应用内下载（APK 与源码）；若浏览器打开发布页要求登录 GitHub，请改用应用内下载或复制链接。旧签名用户请选 oldkey 包。", "Tap an attachment to download in the app (APK and source). If the browser asks you to sign in to GitHub on the release page, use in-app download or copy the link instead. Old-signature users should choose the oldkey APK.");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

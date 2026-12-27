@@ -444,7 +444,9 @@ final class Extras {
                     android.net.Uri.parse(url));
             req.setTitle("FeiyuNetProxy " + assetName);
             req.setDescription("APK 更新包");
-            req.setMimeType("application/vnd.android.package-archive");
+            boolean apk = assetName != null && assetName.toLowerCase().endsWith(".apk");
+            req.setMimeType(apk ? "application/vnd.android.package-archive" : "application/octet-stream");
+            req.setDescription(apk ? "APK 更新包" : "源码 / 附件");
             req.setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             req.setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS,
                     "FeiyuNetProxy/" + assetName);
