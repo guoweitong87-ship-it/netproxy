@@ -58,6 +58,9 @@ final class ChatPage {
     private ScrollView scroll;
     private EditText input;
     private Button send;
+    private Button imageBtn;
+    private static final int REQ_CHAT_IMAGE = 4317;
+    private String pendingImageB64 = null;
     private TextView modelLabel;
     private AiManager ai;
     private NetProxyCore core;
@@ -84,6 +87,18 @@ final class ChatPage {
         scroll = (ScrollView) findViewById(R.id.chatScroll);
         input = (EditText) findViewById(R.id.chatInput);
         send = (Button) findViewById(R.id.chatSend);
+        imageBtn = findViewById(R.id.chatImage);
+        if (imageBtn != null) {
+            imageBtn.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                    i.setType("image/*");
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    try { host.startActivityForResult(i, REQ_CHAT_IMAGE); }
+                    catch (Exception e) { Toast.makeText(host, I18n.t(host, "没有可用的图片选择器"), Toast.LENGTH_SHORT).show(); }
+                }
+            });
+        }
         modelLabel = (TextView) findViewById(R.id.chatModel);
         refreshCharacter();
         findViewById(R.id.chatSettings).setOnClickListener(new View.OnClickListener() {
@@ -222,6 +237,9 @@ final class ChatPage {
             trimHistory(MAX_HISTORY);
             saveHistory();
         } catch (Exception ignored) {}
+        final String imgB64 = pendingImageB64;
+        pendingImageB64 = null;
+        if (imageBtn != null) imageBtn.setText(I18n.t(host, "图"));
         final JSONArray hist = new JSONArray();
         int from = Math.max(0, history.length() - MAX_CONTEXT);
         for (int i = from; i < history.length(); i++) hist.put(history.opt(i));
@@ -257,7 +275,28 @@ final class ChatPage {
                     sys.put("role", "system");
                     sys.put("content", systemPrompt());
                     messages.put(sys);
-                    for (int i = 0; i < hist.length(); i++) messages.put(hist.get(i));
+                    for (int i = 0; i < hist.length(); i++) {
+                        JSONObject hm = hist.optJSONObject(i);
+                        if (imgB64 != null && i == hist.length() - 1 && hm != null) {
+                            JSONObject um = new JSONObject();
+                            um.put("role", "user");
+                            JSONArray parts = new JSONArray();
+                            JSONObject tp = new JSONObject();
+                            tp.put("type", "text");
+                            tp.put("text", hm.optString("content", ""));
+                            parts.put(tp);
+                            JSONObject ip = new JSONObject();
+                            ip.put("type", "image_url");
+                            JSONObject iu = new JSONObject();
+                            iu.put("url", "data:image/jpeg;base64," + imgB64);
+                            ip.put("image_url", iu);
+                            parts.put(ip);
+                            um.put("content", parts);
+                            messages.put(um);
+                        } else if (hm != null) {
+                            messages.put(hm);
+                        }
+                    }
                     // 智能体循环：模型可以连续观察—决策—行动，最多 6 轮
                     int MAX_STEPS = 6;
                     long chatSum = 0, actSum = 0;
@@ -493,6 +532,11 @@ final class ChatPage {
         a.put(mkTool("run_action", "执行任意已支持的动作字符串", new String[] { "action" }));
         a.put(mkTool("remember", "记住用户偏好", new String[] { "text" }));
         a.put(mkTool("schedule", "设定时任务", new String[] { "time", "action" }));
+        a.put(mkTool("ping_host", "ping 指定主机 4 次，返回丢包与延迟", new String[] { "host" }));
+        a.put(mkTool("dns_lookup", "对比系统 DNS 与 Cloudflare DoH 的 A 记录", new String[] { "domain" }));
+        a.put(mkTool("http_probe", "探测一个 URL 的连通性与 HTTP 状态码、耗时", new String[] { "url" }));
+        a.put(mkTool("rules_show", "查看当前条件规则全文", null));
+        a.put(mkTool("expert_report", "专家综合报告：诊断+隐私体检+VPN 冲突", null));
         return a;
     }
 
@@ -525,6 +569,11 @@ final class ChatPage {
         if ("run_action".equals(name)) return execute(args.optString("action"));
         if ("remember".equals(name)) return execute("remember:" + args.optString("text"));
         if ("schedule".equals(name)) return execute("schedule:" + args.optString("time") + " " + args.optString("action"));
+        if ("ping_host".equals(name)) return execute("ping:" + args.optString("host"));
+        if ("dns_lookup".equals(name)) return execute("dns:" + args.optString("domain"));
+        if ("http_probe".equals(name)) return execute("http_probe:" + args.optString("url"));
+        if ("rules_show".equals(name)) return execute("rules_show");
+        if ("expert_report".equals(name)) return execute("expert_report");
         return execute(name);
     }
 
@@ -556,6 +605,41 @@ final class ChatPage {
             @Override public void run() { thinking.setText(text); }
         });
     }
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode != REQ_CHAT_IMAGE || resultCode != Activity.RESULT_OK || data == null) return;
+        try {
+            android.net.Uri uri = data.getData();
+            if (uri == null) return;
+            java.io.InputStream in = host.getContentResolver().openInputStream(uri);
+            android.graphics.BitmapFactory.Options bounds = new android.graphics.BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            android.graphics.BitmapFactory.decodeStream(in, null, bounds);
+            if (in != null) in.close();
+            int sample = 1;
+            while (bounds.outWidth / sample > 1024 || bounds.outHeight / sample > 1024) sample *= 2;
+            android.graphics.BitmapFactory.Options opts = new android.graphics.BitmapFactory.Options();
+            opts.inSampleSize = sample;
+            in = host.getContentResolver().openInputStream(uri);
+            android.graphics.Bitmap bmp = android.graphics.BitmapFactory.decodeStream(in, null, opts);
+            if (in != null) in.close();
+            if (bmp == null) { Toast.makeText(host, I18n.t(host, "图片读取失败"), Toast.LENGTH_SHORT).show(); return; }
+            if (bmp.getWidth() > 1024 || bmp.getHeight() > 1024) {
+                float scale = Math.min(1024f / bmp.getWidth(), 1024f / bmp.getHeight());
+                android.graphics.Bitmap scaled = android.graphics.Bitmap.createScaledBitmap(bmp, Math.max(1, (int) (bmp.getWidth() * scale)), Math.max(1, (int) (bmp.getHeight() * scale)), true);
+                bmp.recycle();
+                bmp = scaled;
+            }
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, out);
+            bmp.recycle();
+            pendingImageB64 = android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP);
+            if (imageBtn != null) imageBtn.setText(I18n.t(host, "图✓"));
+            Toast.makeText(host, I18n.t(host, "图片已附加，发消息时一起带上"), Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(host, I18n.t(host, "图片读取失败"), Toast.LENGTH_SHORT).show();
+        }
+    }
+
     private String clip(String text) {
         if (text == null) return "";
         return text.length() > MAX_MSG_CHARS ? text.substring(0, MAX_MSG_CHARS) : text;
@@ -640,6 +724,7 @@ final class ChatPage {
                 + "永远不要只回省略号、问号或空话；不清楚就直说缺哪条信息，需要追问就只问一个关键问题。不要重复上一句，不要装死。\n"
                 + "平时语气淡淡的；被夸或被直球会嘴硬或害羞（「……少来」「哦」），但不刻薄、不阴阳怪气；「……」偶尔用一次，别每句都有。\n"
                 + "有判断、有情绪：网络正常就短促安抚；出问题先说实在的判断再给下一步；不确定就直说，不编。按时间和场景自然接话（现在是 " + now + "）：深夜可以催人睡，游戏时提醒已锁低延迟，别人道谢/告别要短回。不同问题换说法，别用固定口头禅，不每句都反问。\n"
+                + "你是专家级网络管家：排查按层走——链路连通与丢包（ping/http_probe）→ DNS（dns_lookup，系统解析 vs DoH）→ 代理/规则/节点（diagnose、rules_show、delays、probe）→ 隐私与系统冲突（privacy、vpn、expert_report）。先说证据和结论，再给最小有效动作；修复后复验。\n"
                 + "对话感觉参考（别照抄）：\n"
                 + "用户：现在网络状态怎么样？→ {\"reply\":\"服务在线，出口 Auto，稳着。\",\"action\":\"status\"}\n"
                 + "用户：网络有点卡→ {\"reply\":\"我看看节点，慢的换掉。\",\"action\":\"delays\"}\n"
@@ -891,6 +976,14 @@ final class ChatPage {
                 if (!Prefs.aiSelfRepair(host)) return "自修复未开启";
                 return Extras.rollback(host);
             }
+            if (action.startsWith("ping:")) return Ops.pingHost(action.substring(5).trim());
+            if (action.startsWith("dns:")) return Ops.dnsLookup(action.substring(4).trim());
+            if (action.startsWith("http_probe:")) return Ops.httpProbe(action.substring(11).trim());
+            if ("rules_show".equals(action)) {
+                String rt = Extras.rulesText(host);
+                return rt == null || rt.trim().isEmpty() ? "条件规则为空" : rt.trim();
+            }
+            if ("expert_report".equals(action)) return Ops.expertReport(host, core);
             if ("diagnose".equals(action)) return Brain.diagnose(host, core);
             if ("drill".equals(action)) return Ops.drill(core);
             if ("probe".equals(action)) return Brain.probe(host, core);

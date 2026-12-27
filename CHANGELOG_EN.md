@@ -7,6 +7,12 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 8.4.0 — Expert network butler and multimodal images
+- New expert tools: ping_host (loss/latency), dns_lookup (system resolution vs Cloudflare DoH), http_probe (URL status & timing), rules_show (conditional rules), expert_report (diagnosis + privacy check + VPN conflict).
+- System prompt adds a layered troubleshooting method: link/loss → DNS → proxy/rules/nodes → privacy & system conflicts; evidence and conclusion first, minimal effective action, re-verify after fixing.
+- Chat input row gets an "Img" button: pick from gallery, downscale to ≤1024px JPEG 85%, send with the message as image_url to a multimodal model; failures show a toast; English strings included.
+- Tool/action chains also accept ping:host, dns:domain, http_probe:url, rules_show, expert_report.
+
 ## 8.3.0 — Streaming butler output
 - Native tool-calling rounds now use SSE streaming (stream=true); generated text appears live in the progress card on a "writing: …" line, refreshed every 250 ms.
 - Streams aggregate content and tool_calls (id/name/arguments by index) while keeping the 6-round agent loop; endpoints rejecting tools or streaming still fall back to the JSON protocol.

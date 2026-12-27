@@ -466,6 +466,11 @@ public class MainActivity extends Activity {
         if (pager != null) pager.setCurrentPage(2, true);
     }
 
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (chatPage != null) chatPage.onActivityResult(requestCode, resultCode, data);
+    }
+
     @Override protected void onResume() {
         super.onResume();
         if (logPage != null) logPage.pageResume();

@@ -287,6 +287,77 @@ final class Ops {
         return sb.toString().trim();
     }
 
+
+    // ---------- 9. 专家级网络工具 ----------
+    static String pingHost(String host) {
+        if (host == null || !host.matches("[A-Za-z0-9._:\\-\\[\\]]+")) return "主机名不合法";
+        String r = Extras.root("ping -c 4 -W 2 " + host + " 2>&1");
+        if (r == null) r = "";
+        r = r.trim();
+        if (r.isEmpty()) return "ping 无输出（可能被限制或没有 ping 命令）";
+        if (r.length() > 1500) r = r.substring(r.length() - 1500);
+        return r;
+    }
+
+    static String dnsLookup(String domain) {
+        if (domain == null || !domain.matches("[A-Za-z0-9._\\-]+")) return "域名不合法";
+        StringBuilder sb = new StringBuilder("DNS 对照 · " + domain + "\n");
+        try {
+            InetAddress[] addrs = InetAddress.getAllByName(domain);
+            StringBuilder sys = new StringBuilder();
+            for (InetAddress a : addrs) {
+                if (sys.length() > 0) sys.append(", ");
+                sys.append(a.getHostAddress());
+            }
+            sb.append("系统解析：").append(sys.length() == 0 ? "无结果" : sys).append("\n");
+        } catch (Exception e) {
+            sb.append("系统解析：失败（").append(e.getClass().getSimpleName()).append("）\n");
+        }
+        String doh = httpGet("https://cloudflare-dns.com/dns-query?name=" + domain + "&type=A", "application/dns-json");
+        List<String> ips = dohIps(doh);
+        if (ips.isEmpty()) sb.append("DoH：失败或无 A 记录\n");
+        else {
+            StringBuilder ds = new StringBuilder();
+            for (String ip : ips) { if (ds.length() > 0) ds.append(", "); ds.append(ip); }
+            sb.append("DoH：").append(ds).append("\n");
+        }
+        return sb.toString().trim();
+    }
+
+    static String httpProbe(String url) {
+        if (url == null) url = "";
+        url = url.trim();
+        if (url.isEmpty()) return "URL 为空";
+        if (!url.startsWith("http://") && !url.startsWith("https://")) url = "https://" + url;
+        long t0 = System.currentTimeMillis();
+        int code = -1;
+        String err = "";
+        try {
+            HttpURLConnection hc = (HttpURLConnection) new URL(url).openConnection();
+            hc.setConnectTimeout(8000);
+            hc.setReadTimeout(10000);
+            hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
+            hc.setInstanceFollowRedirects(false);
+            code = hc.getResponseCode();
+            hc.disconnect();
+        } catch (Exception e) {
+            err = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+        }
+        long ms = System.currentTimeMillis() - t0;
+        if (code < 0) return "HTTP 探测失败：" + err + "（" + ms + "ms）";
+        return "HTTP " + code + " · " + ms + "ms";
+    }
+
+    static String expertReport(Context c, NetProxyCore core) {
+        StringBuilder sb = new StringBuilder("专家网络诊断\n");
+        sb.append(Brain.diagnose(c, core)).append("\n\n");
+        sb.append(privacyCheck(c)).append("\n\n");
+        sb.append(vpnCheck(c));
+        String out = sb.toString().trim();
+        if (out.length() > 6000) out = out.substring(0, 6000) + "…";
+        return out;
+    }
+
     private static String jstr(String json, String key) {
         if (json == null) return "";
         int i = json.indexOf("\"" + key + "\"");

@@ -218,6 +218,18 @@ final class I18n {
         {"英国", "UK"},
         {"荷兰", "Netherlands"},
         {"澳大利亚", "Australia"},
+        {"主机名不合法", "Invalid hostname"},
+        {"域名不合法", "Invalid domain"},
+        {"DNS 对照 · ", "DNS compare · "},
+        {"系统解析：", "System resolution: "},
+        {"系统解析：失败（", "System resolution: failed ("},
+        {"DoH：失败或无 A 记录", "DoH: failed or no A record"},
+        {"DoH：", "DoH: "},
+        {"URL 为空", "URL is empty"},
+        {"HTTP 探测失败：", "HTTP probe failed: "},
+        {"专家网络诊断", "Expert network diagnosis"},
+        {"条件规则为空", "Conditional rules are empty"},
+        {"无结果", "no result"},
     };
 
     static {
@@ -1043,6 +1055,24 @@ final class I18n {
         EN.put("IPv6：不可达（未见直连泄漏）\n", "IPv6: unreachable (no direct leak seen)\n");
         EN.put("DNS：系统解析失败，DoH 正常\n", "DNS: system resolution failed, DoH normal\n");
         EN.put("模型返回为空（可能只给了思考内容），请重试或换模型", "Model returned no content (maybe only reasoning). Retry or switch models.");
+        EN.put("图", "Img");
+        EN.put("图✓", "Img✓");
+        EN.put("没有可用的图片选择器", "No image picker available");
+        EN.put("图片读取失败", "Failed to read image");
+        EN.put("图片已附加，发消息时一起带上", "Image attached; it will be sent with your message");
+        EN.put("主机名不合法", "Invalid hostname");
+        EN.put("ping 无输出（可能被限制或没有 ping 命令）", "ping returned nothing (restricted or no ping binary)");
+        EN.put("域名不合法", "Invalid domain");
+        EN.put("DNS 对照 · ", "DNS compare · ");
+        EN.put("系统解析：", "System resolution: ");
+        EN.put("无结果", "no result");
+        EN.put("系统解析：失败（", "System resolution: failed (");
+        EN.put("DoH：失败或无 A 记录", "DoH: failed or no A record");
+        EN.put("DoH：", "DoH: ");
+        EN.put("URL 为空", "URL is empty");
+        EN.put("HTTP 探测失败：", "HTTP probe failed: ");
+        EN.put("专家网络诊断", "Expert network diagnosis");
+        EN.put("条件规则为空", "Conditional rules are empty");
         EN.put("革新实验", "New features");
         EN.put("网络副驾", "Network copilot");
         EN.put("看样本提建议，确认后才换节点", "Suggests from samples; switches only after you confirm");

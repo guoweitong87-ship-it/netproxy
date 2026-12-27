@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.4.0 — 专家级网络管家与多模态截图
+- 新增专家网络工具：ping_host（丢包/延迟）、dns_lookup（系统解析 vs Cloudflare DoH）、http_probe（URL 状态码与耗时）、rules_show（条件规则）、expert_report（诊断+隐私体检+VPN 冲突综合报告）。
+- 系统提示加入专家排查法：链路/丢包 → DNS → 代理/规则/节点 → 隐私与系统冲突，先给证据与结论，再做最小有效动作，修完复验。
+- 聊天输入行加「图」按钮：从相册选图，压到 1024px 内 JPEG 85% 随消息以 image_url 发送给多模态模型；失败原因会提示；英文界面同步（Img / Img✓ 等）。
+- 智能体动作链与原生 tools 同步加入 ping:host、dns:domain、http_probe:url、rules_show、expert_report。
+
 ## 8.3.0 — 管家流式输出
 - 原生工具调用轮次改用 SSE 流式（stream=true），边生成边把输出显示在进度卡「· 写：…」一行，每 250ms 刷新一次。
 - 流式聚合 content 与 tool_calls（按 index 拼 id/name/arguments），保持 6 轮智能体循环；接口若拒绝 tools 或流式失败仍回退旧 JSON 协议。
