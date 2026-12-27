@@ -1,6 +1,6 @@
 # 鲸鱼代理 · FeiyuNetProxy
 
-**当前版本：3.2.3（versionCode 323）** · Android 6.0+ · 已 Root 设备 · 控制台 + 自动化 + AI 管家
+**当前版本：3.2.4（versionCode 324）** · Android 6.0+ · 已 Root 设备 · 控制台 + 自动化 + AI 管家
 
 [下载最新 APK 与源码包（Releases）](https://github.com/guoweitong87-ship-it/netproxy/releases/latest)
 

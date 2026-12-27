@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.4 — 软件内加下载与源码链接
+- 更多功能 → 系统新增「下载与源码」行，点击用浏览器打开 GitHub Releases 最新版本；「检查更新」弹窗里也加了「在浏览器打开 Releases」链接。
+- 更新仓库默认填 guoweitong87-ship-it/netproxy，不必手填也能检查更新。
+
 ## 3.2.3 — 英文回执与输入提示
 - 管家执行结果（已执行：…）过整句翻译；status 动作回执按当前语言拼（Service= / Exit= / Game= / Paused=）。
 - 聊天输入框提示「对大肥鱼说…」补英文（Ask Dafeiyu…）。

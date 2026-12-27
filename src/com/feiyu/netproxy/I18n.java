@@ -549,6 +549,10 @@ final class I18n {
         EN.put("关", "off");
         EN.put("是", "yes");
         EN.put("否", "no");
+        EN.put("下载与源码", "Download & source");
+        EN.put("GitHub Releases：APK 与源码压缩包", "GitHub Releases: APK and source zip");
+        EN.put("在浏览器打开 Releases", "Open Releases in browser");
+        EN.put("打开失败（没有浏览器？）", "Could not open (no browser?)");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");

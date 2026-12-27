@@ -121,6 +121,9 @@ final class MorePage {
         findViewById(R.id.rowUpdate).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { checkUpdateDialog(); }
         });
+        findViewById(R.id.rowReleases).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { openReleases(); }
+        });
         findViewById(R.id.rowKernel).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showKernelDialog(); }
         });
@@ -200,7 +203,7 @@ final class MorePage {
         int[] ids = new int[] {
             R.id.rowRules, R.id.rowDirect, R.id.rowDelays, R.id.rowRollback,
             R.id.rowDiffNet, R.id.rowDiffSing, R.id.rowExport, R.id.rowImport,
-            R.id.rowCache, R.id.rowVersion, R.id.rowUpdate, R.id.rowPerms, R.id.rowKernel, R.id.rowTheme, R.id.rowChangelog,
+            R.id.rowCache, R.id.rowVersion, R.id.rowUpdate, R.id.rowPerms, R.id.rowKernel, R.id.rowTheme, R.id.rowChangelog, R.id.rowReleases,
             R.id.rowDevMode, R.id.rowEditNet, R.id.rowEditSing, R.id.rowDevRules,
             R.id.rowDevSchedules, R.id.rowDevDelays
         };
@@ -507,11 +510,20 @@ final class MorePage {
                         : I18n.tr(host, kn));
                 kh.setTextColor(ThemeManager.color(host, kn.isEmpty() ? R.color.muted : R.color.warn));
             }
-            String repo = Extras.p(host).getString("updateRepo", "");
-            updateHint.setText(repo.isEmpty()
-                    ? (en ? "Check the latest version on GitHub Releases (tap to set repo)" : "从 GitHub Releases 取最新版本号（点击填仓库）")
-                    : (en ? "Repo " + repo : "仓库 " + repo));
+            String repo = Extras.updateRepo(host);
+            updateHint.setText(en ? "Repo " + repo : "仓库 " + repo);
         } catch (Exception ignored) {}
+    }
+
+    private void openReleases() {
+        try {
+            android.content.Intent it = new android.content.Intent(
+                    android.content.Intent.ACTION_VIEW, android.net.Uri.parse(Extras.RELEASES_URL));
+            it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            host.startActivity(it);
+        } catch (Exception e) {
+            showInfo("下载与源码", "打不开浏览器：" + e.getMessage());
+        }
     }
 
     private void showInfo(final String title, final String msg) {
@@ -648,11 +660,20 @@ final class MorePage {
         hint.setTextColor(ThemeManager.color(host, R.color.muted));
         hint.setTextSize(12);
         box.addView(hint);
-        final EditText et = styledInput(Extras.p(host).getString("updateRepo", ""), "owner/repo");
+        final EditText et = styledInput(Extras.updateRepo(host), "owner/repo");
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(10);
         box.addView(et, lp);
+        TextView link = new TextView(host);
+        link.setText(I18n.t(host, "在浏览器打开 Releases"));
+        link.setTextColor(ThemeManager.accent(host));
+        link.setTextSize(12);
+        link.setPadding(0, dp(10), 0, 0);
+        link.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { openReleases(); }
+        });
+        box.addView(link);
         FeiyuDialog.withBody(host, "检查更新", null, box,
                 "保存并检查", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) {

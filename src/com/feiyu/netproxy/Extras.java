@@ -296,10 +296,17 @@ final class Extras {
     }
 
     // ---------- 9. 自动更新检查 ----------
+    static final String DEFAULT_REPO = "guoweitong87-ship-it/netproxy";
+    static final String RELEASES_URL = "https://github.com/guoweitong87-ship-it/netproxy/releases/latest";
+
+    static String updateRepo(Context c) {
+        String r = p(c).getString("updateRepo", "").trim();
+        return r.isEmpty() ? DEFAULT_REPO : r;
+    }
+
     static String checkUpdate(Context c) {
         try {
-            String repo = p(c).getString("updateRepo", "").trim();
-            if (repo.isEmpty()) return "还没填更新仓库（设置里填 owner/repo）";
+            String repo = updateRepo(c);
             HttpURLConnection hc = (HttpURLConnection) new URL("https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
             hc.setConnectTimeout(8000);
             hc.setReadTimeout(12000);
