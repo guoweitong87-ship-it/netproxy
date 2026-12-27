@@ -26,7 +26,7 @@
     <item name="android:paddingLeft">14dp</item>
     <item name="android:paddingRight">14dp</item>
     <item name="android:stateListAnimator">@null</item>
-    <item name="android:letterSpacing">0.08</item>
+    <item name="android:letterSpacing">0.01</item>
     <item name="android:fontFamily">sans-serif-medium</item>
     <item name="android:foreground">?android:attr/selectableItemBackground</item>
   </style>
@@ -46,7 +46,7 @@
   <style name="CardTitle" parent="">
     <item name="android:textColor">@color/text</item>
     <item name="android:textSize">17sp</item>
-    <item name="android:letterSpacing">0.02</item>
+    <item name="android:letterSpacing">0.01</item>
     <item name="android:fontFamily">sans-serif-medium</item>
   </style>
   <style name="RowLabel" parent="">

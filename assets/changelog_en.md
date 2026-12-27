@@ -2,6 +2,12 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 6.3.0 — Material 3 tonal material
+- Replaced the dark stroked glass look with tonal surfaces: cards, dock, dialogs and inputs have no strokes or gradients, only flat tone layers.
+- Light theme: neutral light background + white cards + blue primary; dark theme: deep gray background + dark cards + bright blue primary (no more cyan/violet neon).
+- Solid pill buttons (no gradient); larger radii (cards 28dp, tiles 20dp, rows/inputs 18dp, chips 20–26dp).
+- Home hero dropped the orb and three rings for a flat tonal card.
+
 ## 6.2.0 — All screens rebuilt
 - Home: command-deck hero, command deck, 2x2 status tiles, separate cards for game mode, proxy control, game list, backend components, recent output.
 - More: ABYSS / SETTINGS header, grouped cards (Automation / Config & backup / System / New features / Developer).
