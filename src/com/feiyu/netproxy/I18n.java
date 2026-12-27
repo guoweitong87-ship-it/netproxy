@@ -593,6 +593,19 @@ final class I18n {
         EN.put("鲸鱼管家在岗。有事说。", "Whale butler on duty. What is it?");
         EN.put("……又在刷手机？有话就说。", "...on your phone again? Just say it.");
         EN.put("嗯。我在。", "Mm. I'm here.");
+        EN.put("最新版本", "Latest version");
+        EN.put("发现新版本", "New version found");
+        EN.put("软件 v — · 后台组件 — · 内核 —", "Software v — · Backend — · Kernel —");
+        EN.put("APK 更新包", "APK update");
+        EN.put("源码 / 附件", "Source / attachment");
+        EN.put("下载地址为空", "Empty download URL");
+        EN.put("当前版本 v", "Current version v");
+        EN.put("最新 ", "latest ");
+        EN.put("会清掉节点降温记录，继续吗？", "This clears node cooldown history. Continue?");
+        EN.put("会移除所有已设定的定时动作，继续吗？", "This removes all scheduled actions. Continue?");
+        EN.put("改动会先备份 .bak 再重启 NetProxy", "Changes are backed up to .bak before restarting NetProxy");
+        EN.put("本应用禁止商用；一切要钱卖软件的都是骗子。", "No commercial use; anyone charging money for this software is a scammer.");
+        EN.put("剩余流量|距离下次重置|套餐到期|官网", "Remaining data|next reset|plan expiry|official site");
         EN.put("‹ 返回", "‹ Back");
         EN.put("会用 .bak 覆盖当前的 netproxy.json 和 sing-box 配置并重启 NetProxy。确认吗？",
                 "This replaces the current netproxy.json and sing-box config with .bak and restarts NetProxy. Continue?");
@@ -770,6 +783,14 @@ final class I18n {
         }
         if (s.startsWith("显示 ") && s.endsWith(" 条")) return "Showing " + s.substring(3, s.length() - 2);
         if (s.startsWith("已执行：")) return "Done: " + tr(c, s.substring(4));
+        if (s.startsWith("开始下载：")) return "Starting download: " + s.substring(5);
+        if (s.startsWith("下载失败：")) return "Download failed: " + s.substring(5);
+        if (s.startsWith("已应用最优配置：")) return "Applied optimal setup: " + s.substring(8);
+        if (s.startsWith("一键最优配置：")) return "One-tap setup: " + s.substring(7);
+        if (s.startsWith("一键自修复：")) return "Self-repair: " + s.substring(6);
+        if (s.startsWith("配置修复：")) return "Config repair: " + s.substring(5);
+        if (s.startsWith("全面优化：")) return "Full optimize: " + s.substring(5);
+        if (s.startsWith("已切 Proxy=Auto；")) return "Switched Proxy=Auto; " + s.substring(11);
         if (s.startsWith("自修复失败：")) return "Repair failed: " + tr(c, s.substring(6));
         if (s.startsWith("操作失败：")) return "Failed: " + tr(c, s.substring(5));
         if (s.startsWith("出了点问题：")) return "Problem: " + tr(c, s.substring(6));

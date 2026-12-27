@@ -335,7 +335,7 @@ final class MorePage {
         int pad = dp(18);
         list.setPadding(0, 0, 0, dp(4));
         try {
-            java.io.InputStream in = getAssets().open("changelog.md");
+            java.io.InputStream in = getAssets().open(I18n.isEnglish(host) ? "changelog_en.md" : "changelog.md");
             java.io.BufferedReader br = new java.io.BufferedReader(
                     new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
             String line;

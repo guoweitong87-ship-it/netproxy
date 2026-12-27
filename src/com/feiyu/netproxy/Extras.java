@@ -360,9 +360,20 @@ final class Extras {
             String e = ee > es ? xml.substring(es, ee) : xml.substring(es);
             ReleaseInfo rel = new ReleaseInfo();
             java.util.regex.Matcher mt = java.util.regex.Pattern.compile("<title>([^<]*)</title>").matcher(e);
-            if (mt.find()) rel.tag = mt.group(1).trim();
+            if (mt.find()) rel.name = mt.group(1).trim();
             java.util.regex.Matcher ml = java.util.regex.Pattern.compile("href=\"([^\"]*/releases/tag/[^\"]*)\"").matcher(e);
-            if (ml.find()) rel.url = ml.group(1);
+            if (ml.find()) {
+                rel.url = ml.group(1);
+                int slash = rel.url.lastIndexOf('/');
+                if (slash >= 0 && slash + 1 < rel.url.length()) {
+                    try { rel.tag = java.net.URLDecoder.decode(rel.url.substring(slash + 1), "UTF-8"); }
+                    catch (Exception ex) { rel.tag = rel.url.substring(slash + 1); }
+                }
+            }
+            if (rel.tag.isEmpty() && !rel.name.isEmpty()) {
+                java.util.regex.Matcher mv = java.util.regex.Pattern.compile("(v?\\d+(?:\\.\\d+)*)").matcher(rel.name);
+                if (mv.find()) rel.tag = mv.group(1);
+            }
             java.util.regex.Matcher mc = java.util.regex.Pattern.compile("<content[^>]*>(.*?)</content>", java.util.regex.Pattern.DOTALL).matcher(e);
             if (mc.find()) {
                 String body = mc.group(1);

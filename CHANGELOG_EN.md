@@ -2,6 +2,11 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 4.3.1 — Atom fallback tag & English dialog title
+- When GitHub API is rate-limited and the app falls back to releases.atom, take the version from the `/releases/tag/<tag>` link (URL-decoded) instead of the release title; fixes missing APK attachment rows and wrong up-to-date comparison.
+- Add English strings for "Latest version" / "New version found".
+- In-app changelog now switches to the English changelog when the UI language is English.
+
 ## 4.3.0 — English & layout fixes
 - English: permission status lines, update-dialog titles/headings, better "up to date" wording, shorter log action labels.
 - Logs page buttons moved to a 2×2 grid (Refresh/Copy, Share/Clear) so English labels no longer clip or wrap.
