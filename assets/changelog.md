@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.7.0 — 管家会先查证再下药
+- 提示词重写：先取证据（status/diagnose/logs/delays/profile/probe/score/connections/privacy/vpn/drill 只读检查），再按病因选 1–2 个对症动作；不再一律 optimize/self_repair；闲聊不乱动。
+- 单次回复可串联多个动作（action 用 | 分隔，最多 4 个，如 diagnose|restart_service、logs|delays|set_speed:节点名），按顺序执行并回显。
+- 每次对话把实时快检（Brain.diagnose）摘要送入模型；新增动作 drill、probe、score、copilot。
+
 ## 7.6.2 — 英文适配补漏
 - 聊天历史里的执行回执改为按当前语言保存与显示，英文界面不再夹中文（全面优化、配置修复等输出补了英文短语）。
 - 英文模式下要求管家只用英文回答（提示词加强）。

@@ -7,6 +7,11 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 7.7.0 — Butler checks before it treats
+- Rewritten prompt: gather evidence first (status/diagnose/logs/delays/profile/probe/score/connections/privacy/vpn/drill read-only checks), then pick 1–2 targeted actions based on the cause; no default optimize/self_repair; no action during small talk.
+- One reply can chain multiple actions with | (up to 4), e.g. diagnose|restart_service or logs|delays|set_speed:node, executed in order with results shown.
+- Live quick-diagnosis summary (Brain.diagnose) is fed to the model each turn; new actions drill, probe, score, copilot.
+
 ## 7.6.2 — English fixes
 - Action receipts in chat history are now stored and shown in the current language; English UI no longer mixes Chinese (full optimize / config repair output phrases translated).
 - Stronger English-only instruction for the butler in English mode.

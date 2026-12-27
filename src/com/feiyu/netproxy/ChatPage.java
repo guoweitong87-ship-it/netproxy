@@ -375,6 +375,7 @@ final class ChatPage {
                 + "；自动游戏=" + (s.gameAuto ? "开" : "关")
                 + "；自动识别=" + (s.autoDetect ? "开" : "关")
                 + "；自动选节点=" + (s.autoNode ? "开" : "关") + "。\n"
+                + "实时快检：" + clip(Brain.diagnose(host, core)).replace("\n", " ") + "\n"
                 + "自修复=" + (Prefs.aiSelfRepair(host) ? "开" : "关")
                 + "；网络开关=" + (Prefs.aiNetwork(host) ? "开" : "关")
                 + "；规则与列表=" + (Prefs.aiRules(host) ? "开" : "关")
@@ -384,7 +385,10 @@ final class ChatPage {
                 + "已设定时：" + Extras.schedules(host) + "\n"
                 + "全部动作：none|proxy_on|proxy_off|game_on|game_off|set_speed:节点名|set_proxy:节点名|list_nodes|restart_service|clear_pause|self_repair|optimize|config_repair"
                 + "|auto_detect_on|auto_detect_off|auto_node_on|auto_node_off|rollback|status|logs|delays|rules_on|rules_off"
-                + "|export_games|import_games|add_game:包名|remove_game:包名|export_settings|import_settings|dev_on|dev_off|check_update|diagnose|privacy|vpn|profile|connections|remember:文本|schedule:HH:MM 动作\n"
+                + "|export_games|import_games|add_game:包名|remove_game:包名|export_settings|import_settings|dev_on|dev_off|check_update|diagnose|drill|probe|score|copilot|privacy|vpn|profile|connections|remember:文本|schedule:HH:MM 动作\n"
+                + "action 可以写多个动作，用 | 连接按顺序执行（最多 4 个），例如 diagnose|restart_service 或 logs|delays|set_speed:节点名；也可以只写一个。\n"
+                + "排查原则：先取证据再下结论。status 看概况，diagnose 给快诊与一步建议，logs 看最近日志，delays/profile/probe/score 看节点质量，connections 看流量，privacy/vpn 看出口与隧道冲突，drill 做只读体检。\n"
+                + "按病因选动作，不要一律 optimize 或 self_repair：服务没 ready→restart_service 或 self_repair；暂停中→clear_pause；节点慢或不稳→delays/profile 后 set_speed:更快的节点；配置异常/缺少规则→config_repair；连不上/解析失败→diagnose、privacy、vpn 后再定；用户说卡→diagnose|delays；日志报错→logs|diagnose；不确定先给只读检查与判断，再说明下一步。用户明确要「最优/全面优化」才用 optimize。\n"
                 + "若用户明确要求或日志异常，只输出一个 JSON 对象，不要解释、不要代码块："
                 + "{\"reply\":\"要对用户说的话\",\"action\":\"上面之一\"}。\n"
                 + "用户说「记住……」用 remember:文本；说「几点做什么」用 schedule:HH:MM proxy_on|proxy_off|game_on|game_off；"
@@ -394,7 +398,7 @@ final class ChatPage {
                 + (Extras.devMode(host)
                     ? "开发者模式已开启，额外允许：rules_set:条件规则全文；direct_add:包名；direct_remove:包名；clear_schedules；clear_delays。\n"
                     : "开发者模式未开启，规则类修改动作会被拒绝。\n")
-                + "只有用户明确要求时才动作，不确定就 none。"
+                + "日常闲聊不要动作；用户问网络、抱怨慢/卡/掉线时可以主动做只读诊断并按上面原则执行一两个对症且已授权的修复动作，做完简短说清你判断的原因和下一步。越权会被拒，不要绕过权限。"
                 + "上面「当前网络状态」是刚刚实时读到的，以它为准；最近日志和守护提示可能是旧记录，不要据此断言守护失败。"
                 + (I18n.isEnglish(host) ? "\nIMPORTANT: You must answer in English only. The \"reply\" field must be written in English, even if the user writes Chinese or past examples are Chinese. Do not use Chinese in reply." : "");
         if (Prefs.aiLogs(host)) {
@@ -422,6 +426,23 @@ final class ChatPage {
     }
 
     private String execute(String action) {
+        if (action == null || action.trim().isEmpty() || "none".equals(action.trim())) return "";
+        String[] parts = action.split("[|｜]");
+        StringBuilder sb = new StringBuilder();
+        int n = 0;
+        for (int i = 0; i < parts.length && n < 4; i++) {
+            String a = parts[i].trim();
+            if (a.isEmpty() || "none".equals(a)) continue;
+            String r = executeOne(a);
+            if (r == null || r.isEmpty()) continue;
+            if (sb.length() > 0) sb.append("\n");
+            sb.append(r);
+            n++;
+        }
+        return sb.toString();
+    }
+
+    private String executeOne(String action) {
         try {
             if (action != null && action.startsWith("rules_set:")) {
                 if (!Extras.devMode(host)) return "开发者模式未开启";
@@ -560,6 +581,10 @@ final class ChatPage {
                 return Extras.rollback(host);
             }
             if ("diagnose".equals(action)) return Brain.diagnose(host, core);
+            if ("drill".equals(action)) return Ops.drill(core);
+            if ("probe".equals(action)) return Brain.probe(host, core);
+            if ("score".equals(action)) return Brain.scoreReport(host);
+            if ("copilot".equals(action)) return Brain.copilotReport(host);
             if ("privacy".equals(action)) return Ops.privacyCheck();
             if ("vpn".equals(action)) return Ops.vpnCheck(host);
             if ("profile".equals(action)) return Ops.nodeProfile(core);
