@@ -232,6 +232,19 @@ final class ChatPage {
         chatList.addView(thinking);
         Anim.fadeUp(thinking, 0);
         scroll.post(new Runnable() { @Override public void run() { scroll.fullScroll(View.FOCUS_DOWN); } });
+        final long turnStart = System.currentTimeMillis();
+        final StringBuilder progress = new StringBuilder();
+        final long[] eta = new long[] { 0 };
+        final boolean[] turnActive = new boolean[] { true };
+        final android.os.Handler progHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+        final Runnable ticker = new Runnable() {
+            @Override public void run() {
+                if (!turnActive[0]) return;
+                renderProgress(thinking, progress, turnStart, eta[0]);
+                progHandler.postDelayed(this, 500);
+            }
+        };
+        progHandler.post(ticker);
 
         new Thread(new Runnable() {
             @Override public void run() {
@@ -247,22 +260,39 @@ final class ChatPage {
                     for (int i = 0; i < hist.length(); i++) messages.put(hist.get(i));
                     // 智能体循环：模型可以连续观察—决策—行动，最多 5 轮
                     int MAX_STEPS = 5;
+                    long chatSum = 0, actSum = 0;
+                    int acted = 0;
                     java.util.HashSet<String> done = new java.util.HashSet<String>();
                     for (int step = 0; step < MAX_STEPS; step++) {
+                        long c0 = System.currentTimeMillis();
                         final Reply parsed = parse(ai.chat(messages));
+                        long chatMs = System.currentTimeMillis() - c0;
+                        chatSum += chatMs;
                         replyText = parsed.text;
                         action = parsed.action == null ? "none" : parsed.action.trim();
+                        synchronized (progress) {
+                            if (replyText != null && !replyText.trim().isEmpty()) {
+                                progress.append("· 想：").append(shortLine(replyText, 36)).append("\n");
+                            }
+                            eta[0] = estimate(chatSum, actSum, acted);
+                        }
+                        renderProgress(thinking, progress, turnStart, eta[0]);
                         if (action.isEmpty() || "none".equals(action)) break;
                         if (done.contains(action)) break;
                         done.add(action);
-                        final String stepNote = "（" + (step + 1) + "/" + MAX_STEPS + "）" + action;
-                        runOnUiThread(new Runnable() {
-                            @Override public void run() { thinking.setText("… " + stepNote); }
-                        });
+                        synchronized (progress) { progress.append("· 做：").append(action).append("\n"); }
+                        renderProgress(thinking, progress, turnStart, eta[0]);
                         long t0 = System.currentTimeMillis();
                         String obs = execute(action);
+                        long actMs = System.currentTimeMillis() - t0;
+                        actSum += actMs; acted++;
                         String timed = obs == null ? "" : obs;
-                        if (!timed.isEmpty()) timed = timed + " (" + (System.currentTimeMillis() - t0) + "ms)";
+                        if (!timed.isEmpty()) timed = timed + " (" + actMs + "ms)";
+                        synchronized (progress) {
+                            progress.append("  ✓ ").append(shortLine(timed.isEmpty() ? "完成" : timed, 44)).append("\n");
+                            eta[0] = estimate(chatSum, actSum, acted);
+                        }
+                        renderProgress(thinking, progress, turnStart, eta[0]);
                         if (timed.isEmpty()) continue;
                         if (resultBuilder.length() > 0) resultBuilder.append("\n");
                         resultBuilder.append(timed);
@@ -279,6 +309,8 @@ final class ChatPage {
                 } catch (Exception e) {
                     replyText = friendlyError(e);
                 }
+                turnActive[0] = false;
+                progHandler.removeCallbacksAndMessages(null);
                 String result = resultBuilder.toString();
                 final String finalReply = replyText;
                 final String finalResult = result;
@@ -305,6 +337,35 @@ final class ChatPage {
         }).start();
     }
 
+
+    private String shortLine(String s, int max) {
+        if (s == null) return "";
+        String one = s.replace("\n", " ").trim();
+        return one.length() > max ? one.substring(0, max) + "…" : one;
+    }
+
+    private long estimate(long chatSum, long actSum, int acted) {
+        long avgChat = Math.max(1200, chatSum);
+        long avgAct = acted > 0 ? actSum / acted : 1500;
+        long e = avgChat + avgAct;
+        if (e < 1500) e = 1500;
+        if (e > 20000) e = 20000;
+        return e;
+    }
+
+    private void renderProgress(final TextView thinking, final StringBuilder progress, final long start, final long etaMs) {
+        final String text;
+        long sec = (System.currentTimeMillis() - start) / 1000;
+        StringBuilder sb = new StringBuilder();
+        sb.append("处理中 ").append(sec).append("s");
+        if (etaMs > 0) sb.append(" · 预计还要 ~").append(Math.max(1, (etaMs + 500) / 1000)).append("s");
+        sb.append("\n");
+        synchronized (progress) { sb.append(progress); }
+        text = sb.toString().trim();
+        runOnUiThread(new Runnable() {
+            @Override public void run() { thinking.setText(text); }
+        });
+    }
     private String clip(String text) {
         if (text == null) return "";
         return text.length() > MAX_MSG_CHARS ? text.substring(0, MAX_MSG_CHARS) : text;

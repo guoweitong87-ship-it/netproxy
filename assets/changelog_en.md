@@ -7,6 +7,10 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 7.9.0 — Visible butler progress: thoughts, actions and ETA
+- The waiting bubble becomes a live progress card: "working N s · ~N s left", with lines "Think: …", "Do: action" and "✓ result summary", refreshed every second.
+- ETA is computed from this turn's model latency and average completed action time, capped at 20 s; the card is removed when done, leaving the final reply and receipts.
+
 ## 7.8.0 — Butler upgraded to a perceive-decide-act agent
 - Each question now runs an agent loop of up to 5 rounds: model proposes an action, the app executes it, the observation is fed back to the model, and it decides the next step until action=none; duplicate actions are blocked, and the thinking bubble shows (1/5) progress.
 - New agent rules in the system prompt: clarify the goal, gather evidence before acting, say so or ask when evidence is thin, never make things up; one action per round, then a final answer stating the diagnosis, what was done and next step.
