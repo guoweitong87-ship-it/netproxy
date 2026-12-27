@@ -46,6 +46,20 @@ BOOTRULES
   fi
   (/system/bin/sh /data/adb/netproxy-auto-rules.sh daemon >/dev/null 2>&1 &)
 fi
+if [ -f "$DIR/netproxy-autopilot.sh" ]; then
+  cp "$DIR/netproxy-autopilot.sh" /data/adb/netproxy-autopilot.sh || exit 1
+  chmod 755 /data/adb/netproxy-autopilot.sh
+  cat > /data/adb/service.d/netproxy-autopilot.sh <<'BOOTAP'
+#!/system/bin/sh
+(sleep 40; /system/bin/sh /data/adb/netproxy-autopilot.sh daemon >/dev/null 2>&1) &
+BOOTAP
+  chmod 755 /data/adb/service.d/netproxy-autopilot.sh
+  if [ -f /data/adb/netproxy-autopilot.on ]; then
+    if [ -f /data/adb/netproxy-autopilot.pid ]; then kill "$(cat /data/adb/netproxy-autopilot.pid 2>/dev/null)" 2>/dev/null; fi
+    rm -f /data/adb/netproxy-autopilot.pid
+    (/system/bin/sh /data/adb/netproxy-autopilot.sh daemon >/dev/null 2>&1 &)
+  fi
+fi
 if [ -f /data/adb/game-auto.pid ]; then
   oldpid=$(cat /data/adb/game-auto.pid 2>/dev/null)
   if [ -n "$oldpid" ]; then

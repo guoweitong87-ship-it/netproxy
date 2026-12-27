@@ -133,6 +133,7 @@ final class Extras {
     }
 
     static void saveRules(Context c, String text) {
+        Ops.txSnapshot("rules");
         p(c).edit().putString("rulesText", text).commit();
         writeFile(CONF, text);
         // 确保守护在跑
@@ -808,6 +809,7 @@ final class Extras {
                 if (!add && has) { arr.remove(idx); changed++; }
             }
             if (changed == 0) return "没有变化";
+            Ops.txSnapshot("direct-apps");
             root("cp -p " + SING + " " + SING + ".bak 2>/dev/null");
             if (!writeFile(SING, sj.toString())) return "写入失败";
             NetProxyCore core = new NetProxyCore();
@@ -847,6 +849,7 @@ final class Extras {
             } else if (content.trim().startsWith("[")) {
                 new JSONArray(content);
             }
+            Ops.txSnapshot("edit-config");
             root("cp -p " + path + " " + path + ".bak 2>/dev/null");
             if (!writeFile(path, content)) return "写入失败";
             NetProxyCore core = new NetProxyCore();

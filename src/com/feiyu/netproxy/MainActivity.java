@@ -233,10 +233,12 @@ public class MainActivity extends Activity {
         switchAutopilot.setThumbTintList(ColorStateList.valueOf(ThemeManager.accent(MainActivity.this)));
         switchAutopilot.setTrackTintList(ColorStateList.valueOf(col(R.color.stroke)));
         switchAutopilot.setChecked(Prefs.autopilot(this));
+        if (Prefs.autopilot(this)) setAutopilotScript(true);
         switchAutopilot.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
             @Override public void onCheckedChanged(android.widget.CompoundButton buttonView, boolean isChecked) {
                 if (updatingSwitch) return;
                 Prefs.setAutopilot(MainActivity.this, isChecked);
+                setAutopilotScript(isChecked);
                 txtOutput.setText(I18n.t(MainActivity.this, isChecked ? "自动驾驶已开启" : "自动驾驶已关闭"));
             }
         });
@@ -911,6 +913,14 @@ public class MainActivity extends Activity {
         view.setText(text);
     }
 
+    private void setAutopilotScript(final boolean on) {
+        exec.execute(new Runnable() {
+            @Override public void run() {
+                try { execRoot("sh /data/adb/netproxy-autopilot.sh " + (on ? "on" : "off")); } catch (Exception ignored) {}
+            }
+        });
+    }
+
     private void confirm(String title, String message, final Runnable onOk) {
         FeiyuDialog.confirm(this, title, message, "确认", onOk);
     }
@@ -1463,7 +1473,7 @@ public class MainActivity extends Activity {
         String[] names = new String[] {
             "adbtool.jar", "toast.sh", "game-mode.sh", "game-auto.sh",
             "install-game-auto.sh", "proxy-switch.sh",
-            "netproxy-guard.sh", "install-netproxy-guard.sh", "auto-rules.sh",
+            "netproxy-guard.sh", "install-netproxy-guard.sh", "auto-rules.sh", "netproxy-autopilot.sh",
             "WHALE_GIRL_ATTRIBUTION.md", "WHALE_GIRL_LICENSE.md"
         };
         for (String name : names) {

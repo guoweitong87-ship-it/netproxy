@@ -2,6 +2,10 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 6.5.0 — Autopilot is a real daemon; every config write snapshots first
+- Autopilot no longer depends on UI refreshes: new netproxy-autopilot.sh daemon (checks /api/v1/service every 30 s, restarts when not ready and not manually paused, logs) started/stopped by the app switch; flag /data/adb/netproxy-autopilot.on, booted via service.d, installed with components.
+- Config snapshots completed: rule edits, direct-app edits and manual netproxy.json / sing-box edits snapshot first too.
+
 ## 6.4.0 — Editorial layout: new skeleton, not just a recolor
 - Navigation moved from bottom to top: four text tabs switch pages; bottom dock removed.
 - Home hero is now a poster: 42sp title, numbered overline, character on the right, hairline rule.
