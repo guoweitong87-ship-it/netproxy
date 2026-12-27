@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.2.1 — 适配 Android 17
+- targetSdk 35 → 36（Android 16 行为基线），运行覆盖 Android 6–17；application 显式 resizeableActivity。
+- 返回键改用 OnBackInvokedDispatcher（API 33+）回调，适配 Android 16/17 默认启用的预测性返回；非首页仍回首页，首页退出。
+
 ## 4.2.0 — 适配 Android 6 到最新版本
 - targetSdk 30 → 35（Android 15），运行覆盖 Android 6–16；MainActivity 补 android:exported，满足 Android 12+ 安装要求。
 - 全面屏改为统一 Insets：API 30+ 用 Window.setDecorFitsSystemWindows(false) + WindowInsetsController，API 23–29 用 layout flags；顶/底/刘海安全区由根布局按系统栏与刘海 insets 统一留白，不再依赖 fitsSystemWindows。

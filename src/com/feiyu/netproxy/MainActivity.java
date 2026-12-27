@@ -353,6 +353,7 @@ public class MainActivity extends Activity {
             @Override public void run() { Extras.autoBackup(MainActivity.this); }
         });
         registerShortcuts();
+        setupPredictiveBack();
         handleShortcut(getIntent());
 
         I18n.localize(this);
@@ -397,12 +398,27 @@ public class MainActivity extends Activity {
         if (pager != null) pager.setCurrentPage(0, true);
     }
 
-    @Override public void onBackPressed() {
+    private void setupPredictiveBack() {
+        if (Build.VERSION.SDK_INT < 33) return;
+        try {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                    new android.window.OnBackInvokedCallback() {
+                        @Override public void onBackInvoked() { handleBack(); }
+                    });
+        } catch (Exception ignored) {}
+    }
+
+    private void handleBack() {
         if (pager != null && pager.getCurrentPage() != 0) {
             pager.setCurrentPage(0, true);
             return;
         }
-        super.onBackPressed();
+        finish();
+    }
+
+    @Override public void onBackPressed() {
+        handleBack();
     }
 
     public void openChatWithLog(String text, String source) {
