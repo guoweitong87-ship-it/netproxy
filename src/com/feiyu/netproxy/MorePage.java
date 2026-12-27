@@ -651,19 +651,42 @@ final class MorePage {
         accentLabel.setTextColor(ThemeManager.color(host, R.color.muted));
         accentLabel.setPadding(0, dp(12), 0, 0);
         box.addView(accentLabel);
-        String[] accKeys = new String[] { "cyan", "purple", "pink", "green" };
-        String[] accNames = new String[] { "青", "紫", "粉", "绿" };
+        String[] accKeys = new String[] { "cyan", "purple", "pink", "green", "amber" };
+        String[] accNames = new String[] { "青", "紫", "粉", "绿", "橙" };
         String curAcc = ThemeManager.accentKey(host);
         for (int i = 0; i < accKeys.length; i++) {
             final String key = accKeys[i];
-            TextView row = themeRow((curAcc.equals(key) ? "● " : "○ ") + I18n.t(host, accNames[i]), curAcc.equals(key));
-            row.setOnClickListener(new View.OnClickListener() {
+            final boolean sel = curAcc.equals(key);
+            LinearLayout rowBox = new LinearLayout(host);
+            rowBox.setOrientation(LinearLayout.HORIZONTAL);
+            rowBox.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            rowBox.setBackgroundResource(R.drawable.bg_row);
+            int pad = dp(12);
+            rowBox.setPadding(pad, dp(11), pad, dp(11));
+            TextView dot = new TextView(host);
+            dot.setText("●");
+            dot.setTextSize(18);
+            dot.setTextColor(ThemeManager.accentPreset(host, key));
+            rowBox.addView(dot);
+            TextView tv = new TextView(host);
+            tv.setText(I18n.t(host, accNames[i]) + (sel ? "  ✓" : ""));
+            tv.setTextSize(14);
+            tv.setTextColor(sel ? ThemeManager.accentPreset(host, key) : ThemeManager.color(host, R.color.text));
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            tlp.leftMargin = dp(10);
+            rowBox.addView(tv, tlp);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = dp(6);
+            rowBox.setLayoutParams(lp);
+            rowBox.setClickable(true);
+            rowBox.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     ThemeManager.setAccent(host, key);
                     host.recreate();
                 }
             });
-            box.addView(row);
+            box.addView(rowBox);
         }
         FeiyuDialog.infoWithBody(host, "外观与主题", box);
     }
@@ -697,7 +720,7 @@ final class MorePage {
         final boolean notifOk = Perms.notifGranted(host);
         TextView row1 = new TextView(host);
         row1.setText(notifOk ? I18n.t(host, "通知权限已授权") : I18n.t(host, "请求通知权限"));
-        row1.setTextColor(ThemeManager.color(host, notifOk ? R.color.muted : R.color.accent));
+        row1.setTextColor(notifOk ? ThemeManager.color(host, R.color.muted) : ThemeManager.accent(host));
         row1.setTextSize(13);
         row1.setBackgroundResource(R.drawable.bg_row);
         row1.setPadding(dp(12), dp(11), dp(12), dp(11));
@@ -714,7 +737,7 @@ final class MorePage {
         final boolean rootOk = Perms.rootGranted();
         TextView row2 = new TextView(host);
         row2.setText(rootOk ? I18n.t(host, "root 已授权") : I18n.t(host, "请求 root 授权"));
-        row2.setTextColor(ThemeManager.color(host, rootOk ? R.color.muted : R.color.accent));
+        row2.setTextColor(rootOk ? ThemeManager.color(host, R.color.muted) : ThemeManager.accent(host));
         row2.setTextSize(13);
         row2.setBackgroundResource(R.drawable.bg_row);
         row2.setPadding(dp(12), dp(11), dp(12), dp(11));

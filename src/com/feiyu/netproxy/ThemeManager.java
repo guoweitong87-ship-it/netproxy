@@ -35,7 +35,17 @@ final class ThemeManager {
         if ("purple".equals(k)) return "purple";
         if ("pink".equals(k)) return "pink";
         if ("green".equals(k)) return "green";
+        if ("amber".equals(k)) return "amber";
         return "cyan";
+    }
+
+    /** 预设强调色的实际色值（给主题选择器的小圆点用）。 */
+    static int accentPreset(Context c, String key) {
+        if ("purple".equals(key)) return c.getResources().getColor(R.color.accentPurple, c.getTheme());
+        if ("pink".equals(key)) return c.getResources().getColor(R.color.accentPink, c.getTheme());
+        if ("green".equals(key)) return c.getResources().getColor(R.color.accentGreen, c.getTheme());
+        if ("amber".equals(key)) return c.getResources().getColor(R.color.accentAmber, c.getTheme());
+        return c.getResources().getColor(R.color.accentCyan, c.getTheme());
     }
 
     static Context wrap(Context base) {

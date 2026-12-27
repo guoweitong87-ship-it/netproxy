@@ -2,17 +2,17 @@
 <resources>
   <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
     <item name="android:windowBackground">@drawable/bg_page</item>
-    <item name="android:colorAccent">@color/accent</item>
+    <item name="android:colorAccent">?attr/accentColor</item>
     <item name="android:statusBarColor">@color/bg</item>
     <item name="android:navigationBarColor">@color/surface</item>
     <item name="android:windowLightStatusBar">false</item>
     <item name="android:windowActionModeOverlay">true</item>
     <item name="android:alertDialogTheme">@android:style/Theme.Material.Dialog</item>
-    <item name="accentColor">@color/accent</item>
+    <item name="accentColor">@color/accentCyan</item>
   </style>
 
   <style name="Overline" parent="">
-    <item name="android:textColor">@color/accent</item>
+    <item name="android:textColor">?attr/accentColor</item>
     <item name="android:textSize">10sp</item>
     <item name="android:letterSpacing">0.28</item>
     <item name="android:fontFamily">monospace</item>
@@ -115,6 +115,7 @@
     <item name="android:padding">12dp</item>
   </style>
   <style name="ThemeAccent_Cyan" parent=""><item name="accentColor">@color/accentCyan</item></style>
+  <style name="ThemeAccent_Amber" parent=""><item name="accentColor">@color/accentAmber</item></style>
   <style name="ThemeAccent_Purple" parent=""><item name="accentColor">@color/accentPurple</item></style>
   <style name="ThemeAccent_Pink" parent=""><item name="accentColor">@color/accentPink</item></style>
   <style name="ThemeAccent_Green" parent=""><item name="accentColor">@color/accentGreen</item></style>

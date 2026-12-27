@@ -35,7 +35,7 @@
             android:gravity="center"
             android:padding="8dp"
             android:text="代理 开/关"
-            android:textColor="@color/accent"
+            android:textColor="@color/accentCyan"
             android:textSize="12sp" />
         <TextView
             android:id="@+id/widgetGame"
@@ -47,7 +47,7 @@
             android:gravity="center"
             android:padding="8dp"
             android:text="游戏模式 开/关"
-            android:textColor="@color/accent"
+            android:textColor="@color/accentCyan"
             android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

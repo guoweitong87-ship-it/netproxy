@@ -730,8 +730,8 @@ public class MainActivity extends Activity {
             tab.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     onlyGames[0] = idx == 1;
-                    tabs[0].setTextColor(col(idx == 0 ? R.color.accent : R.color.muted));
-                    tabs[1].setTextColor(col(idx == 1 ? R.color.accent : R.color.muted));
+                    tabs[0].setTextColor(idx == 0 ? ThemeManager.accent(MainActivity.this) : col(R.color.muted));
+                    tabs[1].setTextColor(idx == 1 ? ThemeManager.accent(MainActivity.this) : col(R.color.muted));
                     render.run();
                 }
             });
@@ -941,7 +941,7 @@ public class MainActivity extends Activity {
             TextView row = new TextView(this);
             boolean sel = (i == 1) == en;
             row.setText((sel ? "●  " : "○  ") + names[i]);
-            row.setTextColor(col(sel ? R.color.accent : R.color.text));
+            row.setTextColor(sel ? ThemeManager.accent(MainActivity.this) : col(R.color.text));
             row.setTextSize(15);
             row.setBackgroundResource(R.drawable.bg_row);
             row.setPadding(dp(14), dp(12), dp(14), dp(12));

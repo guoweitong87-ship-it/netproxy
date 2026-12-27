@@ -12,7 +12,7 @@ final class NavBar {
     static void bindPager(final Activity a, final PagerLayout pager) {
         int[] items = new int[] { R.id.navHome, R.id.navMore, R.id.navChat, R.id.navLog };
         int[] texts = new int[] { R.id.navHomeText, R.id.navMoreText, R.id.navChatText, R.id.navLogText };
-        final int accent = a.getResources().getColor(R.color.accent, a.getTheme());
+        final int accent = ThemeManager.accent(a);
         final int muted = a.getResources().getColor(R.color.muted, a.getTheme());
         final ImageView[] ic = new ImageView[items.length];
         final TextView[] tx = new TextView[items.length];

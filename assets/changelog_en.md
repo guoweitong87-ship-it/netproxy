@@ -7,6 +7,12 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 7.0.0 — Theme system overhaul
+- Fixed "cyan" showing orange: default cyan is now real cyan (#0891B2 day, #22D3EE night); orange is a separate preset.
+- All screens, buttons, selected states, tab underline, chat bubbles, dialogs, switches and node panel now use the accentColor theme attribute, so switching accents updates everything.
+- Rebuilt the theme dialog: display mode (auto / day / night) plus five accents (cyan / purple / pink / green / amber) with color dots and a check mark on the current one.
+- New ThemeAccent_Amber style and accentAmber color; no more hard-coded orange.
+
 ## 6.8.0 — Expandable and closable result bar, more English
 - More-page bottom result bar: tap the text or Expand to open a scrollable full-text dialog with a close button; the × on the right hides the bar.
 - More English: input hints (search logs, chat input, command example), copilot hint line, event automation key list, share-code export/import text, diagnosis findings/next step, paused/game values, full-width brackets and the "条" counter.

@@ -10,9 +10,9 @@
   <color name="bubbleUserStroke">#00000000</color>
   <color name="text">#F2F2F0</color>
   <color name="muted">#9A9892</color>
-  <color name="accent">#FF6A3D</color>
-  <color name="accent2">#E5E5E5</color>
-  <color name="accentDark">#3A1E14</color>
+  <color name="accent">#22D3EE</color>
+  <color name="accent2">#0EA5C4</color>
+  <color name="accentDark">#0E3A44</color>
   <color name="buttonText">#FFFFFF</color>
   <color name="danger">#FF6B6B</color>
   <color name="dangerText">#FFD5D5</color>
@@ -22,7 +22,8 @@
   <color name="tile">#1C1C1F</color>
   <color name="tileStroke">#1C1C1F</color>
 
-  <color name="accentCyan">#FF6A3D</color>
+  <color name="accentAmber">#FF6A3D</color>
+  <color name="accentCyan">#22D3EE</color>
   <color name="accentPurple">#A78BFA</color>
   <color name="accentPink">#F472B6</color>
   <color name="accentGreen">#4ADE80</color>
