@@ -728,6 +728,25 @@ public class MainActivity extends Activity {
         });
     }
 
+    private String foregroundLabels(java.util.List<String> fg) {
+        StringBuilder sb = new StringBuilder();
+        int shown = 0;
+        for (int i = 0; i < fg.size() && shown < 2; i++) {
+            String pkg = fg.get(i);
+            String name = pkg;
+            try {
+                android.content.pm.ApplicationInfo ai = getPackageManager().getApplicationInfo(pkg, 0);
+                CharSequence cs = getPackageManager().getApplicationLabel(ai);
+                if (cs != null && cs.length() > 0) name = cs.toString();
+            } catch (Exception ignored) {}
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append(name);
+            shown++;
+        }
+        if (fg.size() > shown) sb.append(" +").append(fg.size() - shown);
+        return sb.toString();
+    }
+
     private void updateVersions() {
         if (txtVersions == null) return;
         String app = "";
@@ -952,7 +971,7 @@ public class MainActivity extends Activity {
 
         if (fg.isEmpty()) txtForeground.setText("—");
         else if (fg.size() == 1 && "com.feiyu.netproxy".equals(fg.get(0))) txtForeground.setText(I18n.t(MainActivity.this, "本应用"));
-        else txtForeground.setText(join(fg, " · "));
+        else txtForeground.setText(foregroundLabels(fg));
 
         txtGameState.setText(active ? "已开启 · 节点已固定" : (isPaused ? "代理已手动暂停" : "已关闭 · 跟随 Auto"));
         txtGameState.setTextColor(active ? ThemeManager.accent(MainActivity.this) : col(R.color.muted));

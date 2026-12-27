@@ -226,8 +226,8 @@
             </LinearLayout>
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp" android:background="@drawable/bg_row" android:padding="12dp" android:gravity="center_vertical">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="05 当前前台" style="@style/RowLabel" />
-                <TextView android:id="@+id/txtForeground" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/text" android:textSize="13sp" android:fontFamily="sans-serif-medium" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="12dp" android:text="05 当前前台" style="@style/RowLabel" />
+                <TextView android:id="@+id/txtForeground" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:maxLines="2" android:ellipsize="end" android:text="—" android:textColor="@color/text" android:textSize="13sp" android:fontFamily="sans-serif-medium" />
             </LinearLayout>
         </LinearLayout>
 
