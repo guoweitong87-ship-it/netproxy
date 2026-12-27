@@ -17,6 +17,149 @@ final class I18n {
     private static final String KEY = "lang";
     private static final Map<String, String> EN = new HashMap<>();
 
+    /** 动态输出里的中文短语替换（长句优先）。 */
+    private static final String[][] PHRASES = {
+        {"网络消防演习（体检式，不做破坏性注入）", "Network fire drill (health check, non-destructive)"},
+        {"网络消防演习（真实故障注入）", "Network fire drill (live fault injection)"},
+        {"先让服务就绪再做真实演练（当前：", "Get the service ready before a live drill (current: "},
+        {"读不到核心 pid，放弃注入（不做盲杀）", "No core pid; aborting injection (no blind kill)"},
+        {" 秒后回到 ready ✓", " s to ready ✓"},
+        {" 秒内未恢复 ✗，手动重启补救", " s without recovery ✗, restarting manually"},
+        {"已手动重启，请刷新状态确认", "Manually restarted; refresh to confirm"},
+        {"手动重启也失败：", "Manual restart also failed: "},
+        {"③ 探测：204 通 ✓", "3) Probe: 204 OK ✓"},
+        {"③ 探测：204 仍失败 ✗", "3) Probe: 204 still failing ✗"},
+        {"守护能在核心被杀后自愈，链路可用。", "The guard self-heals after the core is killed; the link is usable."},
+        {"自愈链路有问题，建议看 netproxy-guard.log 并适当调大守护频率。", "The recovery path has a problem; check netproxy-guard.log and consider a faster guard interval."},
+        {"① 注入：kill -9 ", "1) Inject: kill -9 "},
+        {"② 自愈：", "2) Recovery: "},
+        {"结论：", "Conclusion: "},
+        {"204 探测：", "204 probe: "},
+        {"守护进程：", "Guard daemon: "},
+        {"条件守护：", "Rules daemon: "},
+        {"未在跑（没开规则可忽略）", "not running (ignore if rules are off)"},
+        {"脚本文件：", "Script files: "},
+        {"配置：", "Config: "},
+        {"结果：通过 ", "Result: passed "},
+        {" 项，异常 ", " checks, failed "},
+        {"。建议：", " . Suggestion: "},
+        {"先看守护与日志", "check the guard and logs first"},
+        {"检查 NetProxy 是否在运行、是否被其他 VPN 占用", "check whether NetProxy is running and whether another VPN holds the slot"},
+        {"出口 IP：", "Exit IP: "},
+        {"取不到（网络不通或接口被拦）", "unavailable (no network or request blocked)"},
+        {"DNS 解析（DoH 对照）：", "DNS (DoH cross-check): "},
+        {"出口国家：", "Exit country: "},
+        {"未知（ipinfo 不通）", "unknown (ipinfo unreachable)"},
+        {"WebRTC：Android App 无浏览器 WebRTC，不适用", "WebRTC: browser-only; not applicable to an Android app"},
+        {"建议：IPv6 可达时在 NetProxy 里确认 IPv6 组与路由接管生效；DNS 失败先查分流规则。", "Hint: if IPv6 is reachable, make sure the IPv6 group and routing are active in NetProxy; for DNS failures check split rules first."},
+        {"VPN 通道检查", "VPN channel check"},
+        {"系统网络：VPN ", "System networks: VPN "},
+        {" 个，物理网络 ", " , physical "},
+        {"tun 网卡数量：", "tun interfaces: "},
+        {"发现多个 tun：可能有其他 VPN/加速器同时占用通道，NetProxy 会被挤掉。建议先停掉另一个 VPN 再开鲸鱼代理。", "Multiple tun interfaces: another VPN or accelerator may be taking the VPN slot. Stop the other VPN before starting FeiyuNetProxy."},
+        {"只有一个 tun：当前正常。", "Only one tun: normal."},
+        {"VPN 通道被占用而 NetProxy 未就绪：多半是别的 VPN 在抢，关掉它再看状态。", "VPN slot held while NetProxy is not ready: likely another VPN; turn it off and check again."},
+        {"读网络状态失败：", "Failed to read network state: "},
+        {"说明：Android 同时只允许一个 VPN，游戏加速器与其他代理会互相踢。", "Note: Android allows one VPN at a time; accelerators and other proxies will kick each other."},
+        {"读不到 Auto 组节点（服务未就绪或配置不可读）", "Cannot read Auto nodes (service not ready or config unreadable)"},
+        {" 个（到期/流量/官网，建议停用）", " (expired/traffic/official; disable them)"},
+        {"有效节点 ", "valid nodes "},
+        {"伪节点 ", "fake nodes "},
+        {"：最快 ", ": fastest "},
+        {"延迟前 5：", "Top 5 latency: "},
+        {"未测速", "untested"},
+        {"还没填 WebDAV 地址", "WebDAV URL is empty"},
+        {"已上传到 WebDAV（HTTP ", "Uploaded to WebDAV (HTTP "},
+        {"上传失败：HTTP ", "Upload failed: HTTP "},
+        {"下载失败：HTTP ", "Download failed: HTTP "},
+        {"已从 WebDAV 拉取并导入", "Fetched from WebDAV and imported"},
+        {"读不到连接列表（Clash API 不可用或服务未就绪）", "Cannot read connections (Clash API unavailable or service not ready)"},
+        {"当前没有活动连接", "No active connections"},
+        {"当前连接 ", "Connections: "},
+        {"近 7 天节点体验分", "Node experience score (7 days)"},
+        {"（近 7 天还没有样本）", "(no samples in the last 7 days)"},
+        {" · 成功 ", " · ok "},
+        {" · 平均 ", " · avg "},
+        {"本周小结：共 ", "This week: "},
+        {" 条样本；", " samples; "},
+        {"体验最好的是 ", "best: "},
+        {"样本还不够下结论。", "not enough samples yet."},
+        {"还没有体验样本。点「测一次」或正常使用后会慢慢积累。", "No experience samples yet. Tap Probe now or just use the app; samples accumulate over time."},
+        {" 失败 ", " failed "},
+        {"，换一个节点试试", " , try another node"},
+        {"失败率偏高（", "high failure rate ("},
+        {"），让它降温", "), cool it down"},
+        {"建议：优先用 ", "Suggestion: prefer "},
+        {"（体验分 ", " (score "},
+        {"样本还不够，先点「测一次」或者正常用一阵，副驾才有话可说。", "Not enough samples yet; tap Probe now or use the app for a while."},
+        {"\n点「采纳建议」会把 Speed 切到上面推荐节点。", "\nAdopting the suggestion switches Speed to the recommended node."},
+        {"还没有推荐节点，先看一次副驾建议", "No recommended node yet; run copilot first"},
+        {"已把 Speed 切到 ", "Speed switched to "},
+        {"切换失败：", "Switch failed: "},
+        {"支持键：\n", "Supported keys:\n"},
+        {"动作为 proxy_on / proxy_off / game_on / game_off", "actions: proxy_on / proxy_off / game_on / game_off"},
+        {"服务=", "Service="},
+        {"；出口=", "; exit="},
+        {"；暂停=", "; paused="},
+        {"；游戏模式=", "; game mode="},
+        {"root 不可用或未授权", "root unavailable or not granted"},
+        {"代理处于暂停状态（先清暂停再启动）", "Proxy is paused (clear pause before starting)"},
+        {"服务不在 ready 状态（", "Service is not ready ("},
+        {"运行日志已被关闭（排查问题时可先打开）", "Runtime logging is off (turn it on while troubleshooting)"},
+        {"Auto 组未知（NetProxy 可能未加载完）", "Auto group unknown (NetProxy may still be loading)"},
+        {"后台脚本版本未知（点一次安装 / 更新后台组件）", "Script version unknown (tap Install / update components once)"},
+        {"最近日志里失败/错误行较多（", "Many failures/errors in recent logs ("},
+        {"没看到明显问题。", "No obvious problem found."},
+        {"发现：\n建议一步：", "Findings:\nNext step: "},
+        {"清暂停并重启 NetProxy（自修复）", "Clear pause and restart NetProxy (self-repair)"},
+        {"重启 NetProxy 服务", "Restart NetProxy service"},
+        {"看最近日志定位", "Check recent logs"},
+        {"说点什么：开代理、关代理、游戏模式开、切到香港、诊断、体检、测速、节点画像、回滚、最优", "Type a command: proxy on, proxy off, game mode on, switch Hong Kong, diagnose, drill, probe, node profile, rollback, optimal"},
+        {"没听懂。可以试：开代理 / 关代理 / 游戏模式开 / 切到香港 / 诊断 / 测速 / 节点画像 / 回滚 / 最优", "Did not understand. Try: proxy on / proxy off / game mode on / switch Hong Kong / diagnose / probe / node profile / rollback / optimal"},
+        {"执行失败：", "Execution failed: "},
+        {"生成失败：", "Generate failed: "},
+        {"不是鲸鱼代理分享码（应以 FY1. 开头）", "Not a FeiyuNetProxy share code (must start with FY1.)"},
+        {"分享码格式不对", "Bad share code format"},
+        {"校验失败：分享码可能被截断或改坏", "Checksum failed: the code may be truncated or corrupted"},
+        {"已导入：规则", "Imported: rules"},
+        {"、定时", "; schedules"},
+        {"、AI 记忆", "; AI memory"},
+        {"、游戏列表", "; game list"},
+        {"找不到快照：", "Snapshot not found: "},
+        {"已还原快照 ", "Restored snapshot "},
+        {"ID 不合法", "Invalid ID"},
+        {"还没有事务快照", "No snapshots yet"},
+        {"Auto 已补空闲回收；", "Auto idle timeout set; "},
+        {"auto_start 字段缺失且写入失败；", "auto_start missing and write failed; "},
+        {"auto_start 已开启；", "auto_start enabled; "},
+        {"Auto 已补伪节点排除；", "Auto fake-node exclusion added; "},
+        {"事务快照 ", "Snapshot "},
+        {"netproxy.json 解析失败；", "netproxy.json parse failed; "},
+        {"Auto 已补测速间隔；", "Auto test interval set; "},
+        {"auto_start 已补开；", "auto_start turned on; "},
+        {"netproxy.json 不可读；", "netproxy.json unreadable; "},
+        {"（耗时 ", "(took "},
+        {"auto_start 写入失败；", "auto_start write failed; "},
+        {"Auto 已补容差；", "Auto tolerance set; "},
+        {"auto_start 已开；", "auto_start on; "},
+        {" 条 · ", " entries · "},
+        {"打开 FeiyuNetProxy：更多功能 → 检查更新，查看更新说明并可下载", "Open FeiyuNetProxy: More → Check updates to read the notes and download"},
+        {"（GitHub API 限流，稍后再试或打开发布页）", "(GitHub API rate-limited; try later or open the releases page)"},
+        {"…差异过多，只列前 30 处", "…too many differences, showing first 30"},
+        {"），去点一次「安装 / 更新后台组件」", "), tap Install / update components once"},
+        {" → 新 ", " → new "},
+        {"行数：旧 ", "Lines: old "},
+        {" 行到 ", " lines to "},
+        {"确认添加", "Confirm add"},
+        {"已存在", "Exists"},
+        {"未找到", "Not found"},
+        {"已添加", "Added"},
+        {"已删除", "Removed"},
+        {"后台脚本 v", "Script v"},
+        {"记录于 ", "Recorded at "},
+        {" 个包名", " packages"}
+    };
+
     static {
         EN.put("鲸鱼代理", "FeiyuNetProxy");
         EN.put("深海巡航 · 游戏模式 · 自动选路", "Abyss cruise · Game mode · Smart route");
@@ -663,6 +806,64 @@ final class I18n {
         EN.put("条件自动切换规则", "Condition rules");
         EN.put("规则已保存并启用；守护每 30 秒检查一次", "Rules saved and enabled; the daemon checks every 30 s");
         EN.put("规则已保存并停用", "Rules saved and disabled");
+        EN.put("VPN 通道检查", "VPN channel check");
+        EN.put("改前自动留档，可按 ID 还原并重启 NetProxy", "Snapshots before edits; restore by ID and restart NetProxy");
+        EN.put("返回", "Back");
+        EN.put("局域网控制台已关闭", "LAN console stopped");
+        EN.put("会立刻 kill 掉 NetProxy 核心，网络会断几十秒，等守护自动拉起。确认吗？", "This kills the NetProxy core immediately; the network will drop for tens of seconds while the guard revives it. Continue?");
+        EN.put("粘贴 FY1. 开头的分享码", "Paste a share code starting with FY1.");
+        EN.put("体检式只读检查；真实注入会 kill 核心进程，等守护自愈（最多 55 秒），期间网络会断。", "Health check is read-only; live injection kills the core and waits for the guard (up to 55 s), during which the network drops.");
+        EN.put("导入分享码", "Import share code");
+        EN.put("只在同一局域网下能访问，关闭应用后服务会停。", "Reachable only on the same LAN; stops when the app closes.");
+        EN.put("后台脚本 v", "Script v");
+        EN.put("覆盖当前配置并重启 NetProxy，继续吗？", "Overwrite the current config and restart NetProxy. Continue?");
+        EN.put("导出：把规则、定时、AI 记忆、游戏列表打成带校验的短码，发给朋友即可导入。\\n导入：粘贴对方发来的 FY1. 开头的码。\\n", "Export: pack rules, schedules, AI memory and game list into a checksummed code to share.\\nImport: paste a code starting with FY1.\\n");
+        EN.put("鲸鱼代理 · FeiyuNetProxy", "FeiyuNetProxy");
+        EN.put("还原快照", "Restore snapshot");
+        EN.put("会用快照 ", "Uses snapshot ");
+        EN.put("真实故障注入", "Live fault injection");
+        EN.put("已开启：", "On: ");
+        EN.put("已复制到剪贴板", "Copied to clipboard");
+        EN.put("还没有", "none yet");
+        EN.put("记录于 ", "Recorded at ");
+        EN.put("确认添加", "Confirm add");
+        EN.put("中文", "Chinese");
+        EN.put("已存在", "EXISTS");
+        EN.put("未找到", "NOT FOUND");
+        EN.put("已删除", "REMOVED");
+        EN.put(" 个包名", " packages");
+        EN.put("打开 FeiyuNetProxy：更多功能 → 检查更新，查看更新说明并可下载", "Open FeiyuNetProxy: More → Check updates to read the notes and download");
+        EN.put("（GitHub API 限流，稍后再试或打开发布页）", "(GitHub API rate-limited; try later or open the releases page)");
+        EN.put("…差异过多，只列前 30 处", "…too many differences; showing first 30");
+        EN.put("），去点一次「安装 / 更新后台组件」", "), tap Install / update components once");
+        EN.put(" 条", " entries");
+        EN.put("Auto 已补空闲回收；", "Auto idle timeout set; ");
+        EN.put("auto_start 字段缺失且写入失败；", "auto_start missing and write failed; ");
+        EN.put("auto_start 已开启；", "auto_start enabled; ");
+        EN.put("Auto 已补伪节点排除；", "Auto fake-node exclusion added; ");
+        EN.put("事务快照 ", "Snapshot ");
+        EN.put("netproxy.json 解析失败；", "netproxy.json parse failed; ");
+        EN.put("Auto 已补测速间隔；", "Auto test interval set; ");
+        EN.put("auto_start 已补开；", "auto_start turned on; ");
+        EN.put("netproxy.json 不可读；", "netproxy.json unreadable; ");
+        EN.put("（耗时 ", "(took ");
+        EN.put("auto_start 写入失败；", "auto_start write failed; ");
+        EN.put("Auto 已补容差；", "Auto tolerance set; ");
+        EN.put("auto_start 已开；", "auto_start on; ");
+        EN.put("内核有新版 ", "Kernel update: ");
+        EN.put("设置已导出到 ", "Settings exported to ");
+        EN.put("已用 .bak 还原：", "Restored from .bak: ");
+        EN.put("确认添加（", "Add selected (");
+        EN.put("已加入直连：", "Added to direct: ");
+        EN.put("已移出直连：", "Removed from direct: ");
+        EN.put("没找到 ", "Not found: ");
+        EN.put("已设定时 ", "Scheduled ");
+        EN.put("当前直连：", "Current direct: ");
+        EN.put("最新版本 ", "Latest ");
+        EN.put("已导出 ", "Exported ");
+        EN.put("已导入 ", "Imported ");
+        EN.put("已导出到 ", "Exported to ");
+        EN.put("还开着", "still on");
         EN.put("革新实验", "New features");
         EN.put("网络副驾", "Network copilot");
         EN.put("看样本提建议，确认后才换节点", "Suggests from samples; switches only after you confirm");
@@ -930,7 +1131,32 @@ final class I18n {
         if (s.startsWith("确认添加（") && s.endsWith("）")) return "Add selected (" + s.substring(5, s.length() - 1) + ")";
         if (s.startsWith("已用 .bak 还原：")) return "Restored from .bak: " + s.substring(11);
         if (s.startsWith("失败：")) return "Failed: " + s.substring(3);
+        // 最后一步：按短语翻译报告类动态输出里剩下的中文
+        if (s.matches(".*[\u4e00-\u9fff].*")) s = phrases(s);
         return s;
+    }
+
+
+    private static String phrases(String s) {
+        if (s == null || s.isEmpty()) return s;
+        String out = s;
+        for (int i = 0; i < PHRASES.length; i++) {
+            String k = PHRASES[i][0];
+            if (out.contains(k)) out = out.replace(k, PHRASES[i][1]);
+        }
+        // 剩下的单字/短词
+        out = out.replace("在跑", "running").replace("未在跑", "not running")
+                .replace("配置：在", "Config: yes").replace("：在", ": yes")
+                .replace("项", " items")
+                .replace("缺失", "missing").replace("到期", "expired").replace("流量", "traffic")
+                .replace("官网", "official").replace("剩余", "remaining").replace("套餐", "plan")
+                .replace("香港", "HK").replace("日本", "JP").replace("东京", "Tokyo")
+                .replace("新加坡", "SG").replace("台湾", "TW").replace("美国", "US")
+                .replace("韩国", "KR").replace("其他", "Other")
+                .replace(" 个", " ")
+                .replace("：", ": ").replace("；", "; ")
+                .replace("，", ", ").replace("。", ". ");
+        return out;
     }
 
     static void localize(Context c, View root) {

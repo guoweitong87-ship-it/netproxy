@@ -2,6 +2,12 @@
 
 Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 
+## 6.7.0 — English coverage (new features, dynamic output, release notes)
+- English added for new-feature UI, dialogs and buttons: new experiments, snapshots, fire drill, privacy check, VPN conflict, WebDAV, share code, LAN console and more.
+- Phrase-level English for dynamic Ops / Brain / NetProxyCore / Extras output: drill reports, live injection, score weekly report, copilot advice, node profile, connections board, clipboard/install/repair messages.
+- LAN web console follows the app language (Chinese or English).
+- GitHub release notes are now bilingual (Chinese section + English section).
+
 ## 6.6.0 — Persistent result bar + global motion
 - More-page results no longer sit at the very bottom: a result bar is fixed above the bottom edge, so tapping any row shows "running…" then the result immediately, even with developer mode expanded.
 - New Anim helper: buttons, rows and tabs press-scale to 0.96 and bounce back, chat bubbles and log refreshes fade up, the result bar slides in; all 90–280ms with deceleration easing.
