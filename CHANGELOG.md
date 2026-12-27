@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.5.0 — Q 版头像换成站内官方 Q 版图
+- 从 aigengtu.com 的角色 Q 版三视图里裁出 7 位（Claude、Gemini、GLM、GPT、Grok、Kimi、Qwen）的 Q 版圆头像；DeepSeek 从万圣节 Q 版群像里裁。MiniMax、StepFun 站内没有 Q 版，暂留卡片头像。
+- 头像仍按角色卡选择逻辑切换（跟随模型 / 手动）。
+
 ## 7.4.0 — Q 版头像压缩与发布包体积
 - Q 版头像改存 WebP（约 20KB/张，原来是 130KB/张），APK 从 7.8M 降到 7.0M，减少上传超时。
 

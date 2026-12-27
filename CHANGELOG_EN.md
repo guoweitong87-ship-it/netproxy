@@ -7,6 +7,10 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 7.5.0 — Q-version avatars from the site's own Q art
+- Cropped round Q avatars for seven characters (Claude, Gemini, GLM, GPT, Grok, Kimi, Qwen) from the Q-version turnaround sheets on aigengtu.com; DeepSeek from the Halloween Q group illustration. MiniMax and StepFun have no Q art on the site, so their card-cropped avatars stay.
+- Avatar switching still follows the character-card setting (auto by model / manual).
+
 ## 7.4.0 — Chibi avatars as WebP, smaller release
 - Chibi avatars now stored as WebP (~20 KB each instead of ~130 KB), bringing the APK from 7.8 MB down to 7.0 MB to avoid upload timeouts.
 
