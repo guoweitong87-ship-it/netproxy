@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.1.0 — 管家模型适配与「……」修复
+- 修复截图里反复只回「……」：模型输出不是 JSON 时以前会被吞掉，现在把正文当回答；JSON 前后带解释、带代码围栏也能解析。
+- 默认模型改为 deepseek-reasoner（新装用户），普通模型 temperature 0.4、max_tokens 2048、超时 90s；推理模型不传 temperature，只回 reasoning_content 时也能接住。
+- 空回复或纯标点会自动重试一次，仍空则给明确追问；提示词加规则：不许只回省略号、不装死、一次只问一个关键问题。
+- 模型能力取决于你在管家设置里配置的接口与 Key；可接任意 OpenAI 兼容大模型（DeepSeek、GPT、Claude 兼容网关等）。
+
 ## 8.0.0 — 隐私泄漏体检完善
 - 出口 IP 多源回退（ipify / ipwho.is / ipinfo / ip-api / ifconfig.me），同时给出城市、ISP，ipinfo 不通也能识别出口国家。
 - 新增节点地区对照：出口国家与所选节点地区不一致时提示可能走了别的出口/分流。

@@ -26,7 +26,7 @@ public final class AiManager {
     }
 
     public String getModel() {
-        return prefs.getString("model", "deepseek-chat");
+        return prefs.getString("model", "deepseek-reasoner");
     }
 
     public String getApiKey() {
@@ -54,16 +54,21 @@ public final class AiManager {
         if (base.isEmpty()) base = "https://api.deepseek.com";
         HttpURLConnection c = (HttpURLConnection) new URL(base + "/chat/completions").openConnection();
         c.setConnectTimeout(15000);
-        c.setReadTimeout(60000);
+        c.setReadTimeout(90000);
         c.setRequestMethod("POST");
         c.setRequestProperty("Authorization", "Bearer " + key);
         c.setRequestProperty("Content-Type", "application/json");
         c.setDoOutput(true);
         JSONObject body = new JSONObject();
-        body.put("model", getModel().isEmpty() ? "deepseek-chat" : getModel());
+        String model = getModel().isEmpty() ? "deepseek-reasoner" : getModel();
+        body.put("model", model);
         body.put("messages", messages);
-        body.put("temperature", 0.75);
-        body.put("max_tokens", 700);
+        // 推理模型不支持 temperature，按模型名区分；普通模型用较低温度减少格式跑偏
+        String lowerModel = model.toLowerCase(java.util.Locale.US);
+        if (!lowerModel.contains("reasoner") && !lowerModel.contains("r1") && !lowerModel.contains("o1") && !lowerModel.contains("o3")) {
+            body.put("temperature", 0.4);
+        }
+        body.put("max_tokens", 2048);
         body.put("stream", false);
         OutputStream os = c.getOutputStream();
         os.write(body.toString().getBytes(StandardCharsets.UTF_8));
@@ -87,7 +92,15 @@ public final class AiManager {
         JSONArray choices = raw.optJSONArray("choices");
         if (choices == null || choices.length() == 0) throw new Exception("API 没有返回内容");
         JSONObject msg = choices.getJSONObject(0).optJSONObject("message");
-        return msg == null ? "" : msg.optString("content", "");
+        if (msg == null) return "";
+        String content = msg.optString("content", "");
+        if (content == null) content = "";
+        content = content.trim();
+        if (content.isEmpty()) {
+            // 部分推理模型只回 reasoning_content
+            content = msg.optString("reasoning_content", "").trim();
+        }
+        return content;
     }
 
     /** 从 /models 拉取可用模型列表（OpenAI 兼容接口）。 */

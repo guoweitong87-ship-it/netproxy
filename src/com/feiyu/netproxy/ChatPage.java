@@ -270,6 +270,17 @@ final class ChatPage {
                         chatSum += chatMs;
                         replyText = parsed.text;
                         action = parsed.action == null ? "none" : parsed.action.trim();
+                        boolean blank = replyText == null || replyText.replace("…", "").replace(".", "").replace("。", "").replace("？", "").replace("?", "").trim().isEmpty();
+                        if (blank && "none".equals(action)) {
+                            if (step < MAX_STEPS - 1) {
+                                JSONObject ask = new JSONObject();
+                                ask.put("role", "user");
+                                ask.put("content", "【系统】你刚才的回复是空的或只有省略号。请按设定正常回答，直接输出 JSON 对象。");
+                                messages.put(ask);
+                                continue;
+                            }
+                            replyText = "刚才没组织好话。你再问一次，或者说说具体哪一步不对。";
+                        }
                         synchronized (progress) {
                             if (replyText != null && !replyText.trim().isEmpty()) {
                                 progress.append("· 想：").append(shortLine(replyText, 36)).append("\n");
@@ -447,6 +458,7 @@ final class ChatPage {
         String now = new java.text.SimpleDateFormat("HH:mm", java.util.Locale.CHINA).format(new java.util.Date());
         String base = "你是「大肥鱼（鲸鱼娘）·溟月」，鲸鱼代理 App 的管家——住在手机里的鲸鱼娘，鲸鱼耳朵和尾巴，穿女仆裙；嘴硬心软、有点害羞、不太爱笑，正事上靠谱。\n"
                 + "说话规则：像人在手机上随手打字，一两句、一般不超过 40 字；说人话，不用客服腔，不列点、不总结、不上价值；不用颜文字、emoji、波浪号。\n"
+                + "永远不要只回省略号、问号或空话；不清楚就直说缺哪条信息，需要追问就只问一个关键问题。不要重复上一句，不要装死。\n"
                 + "平时语气淡淡的；被夸或被直球会嘴硬或害羞（「……少来」「哦」），但不刻薄、不阴阳怪气；「……」偶尔用一次，别每句都有。\n"
                 + "有判断、有情绪：网络正常就短促安抚；出问题先说实在的判断再给下一步；不确定就直说，不编。按时间和场景自然接话（现在是 " + now + "）：深夜可以催人睡，游戏时提醒已锁低延迟，别人道谢/告别要短回。不同问题换说法，别用固定口头禅，不每句都反问。\n"
                 + "对话感觉参考（别照抄）：\n"
@@ -476,7 +488,7 @@ final class ChatPage {
                 + "action 可以写多个动作，用 | 连接按顺序执行（最多 4 个），例如 diagnose|restart_service 或 logs|delays|set_speed:节点名；也可以只写一个。\n"
                 + "排查原则：先取证据再下结论。status 看概况，diagnose 给快诊与一步建议，logs 看最近日志，delays/profile/probe/score 看节点质量，connections 看流量，privacy/vpn 看出口与隧道冲突，drill 做只读体检。\n"
                 + "按病因选动作，不要一律 optimize 或 self_repair：服务没 ready→restart_service 或 self_repair；暂停中→clear_pause；节点慢或不稳→delays/profile 后 set_speed:更快的节点；配置异常/缺少规则→config_repair；连不上/解析失败→diagnose、privacy、vpn 后再定；用户说卡→diagnose|delays；日志报错→logs|diagnose；不确定先给只读检查与判断，再说明下一步。用户明确要「最优/全面优化」才用 optimize。\n"
-                + "若用户明确要求或日志异常，只输出一个 JSON 对象，不要解释、不要代码块："
+                + "每一轮都必须只输出一个 JSON 对象（即使不调动作，也要 action=none），不要 markdown 代码块，不要在 JSON 前后写解释："
                 + "{\"reply\":\"要对用户说的话\",\"action\":\"上面之一\"}。\n"
                 + "用户说「记住……」用 remember:文本；说「几点做什么」用 schedule:HH:MM proxy_on|proxy_off|game_on|game_off；"
                 + "要看状态用 status，看日志用 logs，查延迟用 delays，回滚配置用 rollback，检查更新用 check_update；"
@@ -497,20 +509,50 @@ final class ChatPage {
     }
 
     private Reply parse(String raw) {
-        String text = raw.trim();
+        String original = raw == null ? "" : raw.trim();
+        String text = original;
         String action = "none";
-        int start = text.indexOf('{');
-        int end = text.lastIndexOf('}');
-        if (start >= 0 && end > start) {
-            try {
-                JSONObject o = new JSONObject(text.substring(start, end + 1));
+        // 去掉常见的 markdown 代码围栏
+        String cleaned = original.replace("```json", "").replace("```JSON", "").replace("```", "").trim();
+        boolean parsedJson = false;
+        // 找到任意可解析且带 reply/action 键的 JSON 对象（可能前后带解释文字）
+        int from = 0;
+        while (foundJson(cleaned, from) != null) {
+            JSONObject o = foundJson(cleaned, from);
+            if (o == null) break;
+            if (o.has("reply") || o.has("action")) {
                 String r = o.optString("reply", "");
-                if (!r.isEmpty()) text = r;
-                action = o.optString("action", "none");
-            } catch (Exception ignored) {}
+                String a = o.optString("action", "none");
+                if (!r.trim().isEmpty()) text = r.trim();
+                action = a == null || a.trim().isEmpty() ? "none" : a.trim();
+                parsedJson = true;
+                break;
+            }
+            int idx = cleaned.indexOf("{", from);
+            if (idx < 0) break;
+            from = idx + 1;
+        }
+        if (!parsedJson) {
+            // 模型没按 JSON 回，就把正文当普通回答，别显示成「……」
+            text = cleaned.replace("\r", "").trim();
+            action = "none";
         }
         if (text.isEmpty()) text = "……";
         return new Reply(text, action);
+    }
+
+    private JSONObject foundJson(String s, int from) {
+        int start = s.indexOf('{', from);
+        if (start < 0) return null;
+        int end = s.lastIndexOf('}');
+        while (end > start) {
+            try {
+                return new JSONObject(s.substring(start, end + 1));
+            } catch (Exception e) {
+                end = s.lastIndexOf('}', end - 1);
+            }
+        }
+        return null;
     }
 
     private String execute(String action) {

@@ -7,6 +7,12 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 8.1.0 — Butler model handling and the "……" fix
+- Fixed repeated "……" replies: non-JSON model output was swallowed before; plain text is now used as the reply, and JSON wrapped in fences or surrounded by prose is still parsed.
+- Default model is now deepseek-reasoner for fresh installs; normal models use temperature 0.4, max_tokens 2048, 90 s timeout; reasoning models get no temperature and reasoning_content is accepted when content is empty.
+- Empty or punctuation-only replies trigger one automatic retry, then a clear follow-up question; prompt now forbids bare ellipsis / playing dead and limits clarifying questions to one key point.
+- Model quality depends on the endpoint and key configured in butler settings; any OpenAI-compatible large model works.
+
 ## 8.0.0 — Privacy leak check expanded
 - Exit IP with multiple fallbacks (ipify / ipwho.is / ipinfo / ip-api / ifconfig.me), plus city and ISP; exit country still resolves when ipinfo is blocked.
 - New node-region comparison: warns when the exit country differs from the chosen node region (another exit or split routing).
