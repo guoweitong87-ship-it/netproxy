@@ -7,6 +7,10 @@ Full Chinese history: [CHANGELOG.md](CHANGELOG.md)
 - The selected top tab is bold with a 2dp underline indicator.
 - The home "Recent output" text gets a tinted box for readability.
 
+## 8.5.0 — One-tap kernel update and no more false kernel alerts
+- Kernel dialog adds "One-tap kernel update": after confirmation it downloads the latest NetProxy module zip (with its sing-box kernel) to Download/FeiyuNetProxy and installs it via Magisk (magisk --install-module) or KernelSU (ksud module install), then tells you to reboot; if no manager is found it tells you to install manually.
+- reF1nd kernels are no longer compared against upstream SagerNet/sing-box tags (which wrongly reported 1.15.0-beta.6-reF1nd.1 as behind v1.15.0-beta.7); it now reads NetProxy's changelog version and kernel. Current 9.2.5 carries beta.6-reF1nd.1 and is up to date.
+
 ## 8.4.1 — Fix "null" spam in streamed replies
 - In SSE streams a JSON null `content` was turned into the literal string "null" and appended over and over; content, reasoning_content and tool_call id/name/arguments are now guarded with isNull, as is non-streamed content.
 

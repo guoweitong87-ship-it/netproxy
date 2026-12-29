@@ -536,7 +536,28 @@ final class MorePage {
         final android.app.Dialog dlg = FeiyuDialog.withBody(host, "内核版本", null, body,
                 "重新检查", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) { showKernelDialog(); }
-                }, null, null, "关闭");
+                }, "一键更新内核", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        FeiyuDialog.withBody(host, "一键更新内核",
+                                "将下载最新 NetProxy 模块（含内核）并覆盖安装，装完需要重启手机。继续？",
+                                null, "更新", new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface dd, int ww) {
+                                        body.setText(I18n.t(host, "正在下载并安装最新 NetProxy 模块…"));
+                                        exec.execute(new Runnable() {
+                                            @Override public void run() {
+                                                final String r = Extras.updateNetProxyModule(host);
+                                                runOnUiThread(new Runnable() {
+                                                    @Override public void run() {
+                                                        body.setText(I18n.tr(host, r));
+                                                        refreshHints();
+                                                    }
+                                                });
+                                            }
+                                        });
+                                    }
+                                }, null, null, "取消");
+                    }
+                }, "关闭");
         exec.execute(new Runnable() {
             @Override public void run() {
                 final String report = Extras.checkKernelUpdate(host, false);

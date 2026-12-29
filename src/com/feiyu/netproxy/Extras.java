@@ -634,12 +634,155 @@ final class Extras {
         }
     }
 
+    static final String NETPROXY_RELEASES_LATEST = "https://github.com/NetProxy-Project/NetProxy-KernelSU/releases/latest";
+
+    static String netproxyLatestTag() {
+        try {
+            HttpURLConnection hc = (HttpURLConnection) new URL(NETPROXY_RELEASES_LATEST).openConnection();
+            hc.setInstanceFollowRedirects(true);
+            hc.setConnectTimeout(10000);
+            hc.setReadTimeout(15000);
+            hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
+            hc.getResponseCode();
+            String u = hc.getURL().toString();
+            hc.disconnect();
+            int i = u.indexOf("/tag/");
+            if (i >= 0) return u.substring(i + 5).trim();
+        } catch (Exception ignored) {}
+        return "";
+    }
+
+    static String netproxyModuleZip(String tag) {
+        try {
+            HttpURLConnection hc = (HttpURLConnection) new URL(
+                    "https://github.com/NetProxy-Project/NetProxy-KernelSU/releases/expanded_assets/" + tag).openConnection();
+            hc.setConnectTimeout(10000);
+            hc.setReadTimeout(15000);
+            hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
+            hc.setRequestProperty("User-Agent", "Mozilla/5.0");
+            String html = readAll(hc.getInputStream());
+            hc.disconnect();
+            String key = "/NetProxy-Project/NetProxy-KernelSU/releases/download/";
+            int i = html.indexOf(key);
+            while (i >= 0) {
+                int e = html.indexOf('"', i);
+                if (e > i) {
+                    String path = html.substring(i, e);
+                    if (path.endsWith(".zip") && path.contains("netproxy-")) return "https://github.com" + path;
+                }
+                i = html.indexOf(key, i + 1);
+            }
+        } catch (Exception ignored) {}
+        return "";
+    }
+
+    /** 一键更新 NetProxy 模块（内含 sing-box 内核）。返回执行结果。 */
+    static String updateNetProxyModule(Context c) {
+        String tag = netproxyLatestTag();
+        if (tag.isEmpty()) return "更新失败：查不到 NetProxy 最新版本";
+        String zipUrl = netproxyModuleZip(tag);
+        if (zipUrl.isEmpty()) return "更新失败：没找到 NetProxy " + tag + " 的模块包";
+        String name = zipUrl.substring(zipUrl.lastIndexOf('/') + 1);
+        java.io.File dir = new java.io.File("/sdcard/Download/FeiyuNetProxy");
+        if (!dir.exists()) dir.mkdirs();
+        java.io.File out = new java.io.File(dir, name);
+        try {
+            HttpURLConnection hc = (HttpURLConnection) new URL(zipUrl).openConnection();
+            hc.setInstanceFollowRedirects(true);
+            hc.setConnectTimeout(15000);
+            hc.setReadTimeout(60000);
+            hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
+            int code = hc.getResponseCode();
+            if (code >= 400) return "更新失败：下载 HTTP " + code;
+            java.io.InputStream in = hc.getInputStream();
+            java.io.FileOutputStream fo = new java.io.FileOutputStream(out);
+            byte[] buf = new byte[8192];
+            int n; long total = 0;
+            while ((n = in.read(buf)) > 0) { fo.write(buf, 0, n); total += n; }
+            fo.close(); in.close();
+            String len = hc.getHeaderField("Content-Length");
+            hc.disconnect();
+            if (total < 100000) return "更新失败：模块包不完整（" + total + " 字节）";
+            String path = out.getAbsolutePath();
+            String magisk = root("command -v magisk 2>/dev/null").trim();
+            String ksud = root("command -v ksud 2>/dev/null").trim();
+            String res;
+            if (!magisk.isEmpty()) {
+                res = root("magisk --install-module '" + path + "' 2>&1");
+            } else if (!ksud.isEmpty()) {
+                res = root("ksud module install '" + path + "' 2>&1");
+            } else {
+                return "模块已下载到 " + path + "，但没找到 Magisk 或 KernelSU，请手动在管理器里安装";
+            }
+            res = res == null ? "" : res.trim();
+            p(c).edit().putString("kernelNotice", "").commit();
+            return "NetProxy " + tag + " 已安装（" + name + "）。" + (res.isEmpty() ? "" : " " + res.replace("\n", " ")) + " 重启生效后可再检查内核版本。";
+        } catch (Exception e) {
+            return "更新失败：" + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
+        }
+    }
+
+    /** NetProxy 用的是 sing-box reF1nd 分支，别拿官方 SagerNet/sing-box 的 tag 误报。 */
+    static String checkForkKernel(Context c, String cur, boolean notify) {
+        try {
+            HttpURLConnection hc = (HttpURLConnection) new URL(
+                    "https://raw.githubusercontent.com/NetProxy-Project/NetProxy/main/docs/changelog.md").openConnection();
+            hc.setConnectTimeout(8000);
+            hc.setReadTimeout(12000);
+            hc.setRequestProperty("User-Agent", "FeiyuNetProxy");
+            int code = hc.getResponseCode();
+            String body = readAll(code >= 400 ? hc.getErrorStream() : hc.getInputStream());
+            hc.disconnect();
+            if (code >= 400) return "检查失败：HTTP " + code;
+            String moduleVer = "";
+            String forkKernel = "";
+            String[] lines = body.split("\\n");
+            for (String line : lines) {
+                String t = line.trim();
+                if (moduleVer.isEmpty() && t.startsWith("## 版本 ")) {
+                    moduleVer = t.substring("## 版本 ".length()).trim();
+                }
+                int si = t.indexOf("sing-box");
+                if (forkKernel.isEmpty() && si >= 0 && t.indexOf('`') >= 0) {
+                    int a = t.indexOf('`', si);
+                    int b = t.indexOf('`', a + 1);
+                    if (a >= 0 && b > a) {
+                        String cand = cleanKernel(t.substring(a + 1, b));
+                        if (!cand.isEmpty()) forkKernel = cand;
+                    }
+                }
+                if (!moduleVer.isEmpty() && !forkKernel.isEmpty()) break;
+            }
+            if (forkKernel.isEmpty()) return "检查失败：更新日志里没找到内核版本";
+            String latest = forkKernel;
+            p(c).edit().putString("kernelLatest", latest).putString("kernelCurrent", cur).commit();
+            boolean newer = compareVer(latest, cur) > 0;
+            if (newer) {
+                String notice = "内核有新版 " + latest + "（NetProxy " + moduleVer + "）";
+                p(c).edit().putString("kernelNotice", notice).commit();
+                String notified = p(c).getString("kernelNotified", "");
+                if (notify && !latest.equals(notified)) {
+                    notifyGuard(c, "代理内核有更新", "已有 " + latest + "，当前 " + cur);
+                    p(c).edit().putString("kernelNotified", latest).commit();
+                }
+                return notice;
+            }
+            p(c).edit().putString("kernelNotice", "").commit();
+            if (compareVer(cur, latest) > 0)
+                return "当前内核比 NetProxy 最新版还新（" + cur + "），无需更新";
+            return "内核已是最新（NetProxy " + (moduleVer.isEmpty() ? "" : moduleVer + " · ") + latest + "）";
+        } catch (Exception e) {
+            return "检查失败：" + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
+        }
+    }
+
     /** 检查内核是否有新版；notify=true 且首次发现该版本时发通知。返回给界面/用户看的说明。 */
     static String checkKernelUpdate(Context c, boolean notify) {
         String cur = cleanKernel(new NetProxyCore().kernelVersion());
         p(c).edit().putString("kernelCheckedAt", String.valueOf(System.currentTimeMillis())).commit();
         if (cur.isEmpty()) return "读不到当前内核版本（NetProxy 未运行或找不到内核）";
         String low = cur.toLowerCase();
+        if (low.contains("ref1nd")) return checkForkKernel(c, cur, notify);
         String repo = (low.contains("mihomo") || low.contains("meta")) ? "MetaCubeX/mihomo" : "SagerNet/sing-box";
         try {
             String tag = "";

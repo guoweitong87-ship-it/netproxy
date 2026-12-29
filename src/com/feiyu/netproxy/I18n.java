@@ -230,6 +230,17 @@ final class I18n {
         {"专家网络诊断", "Expert network diagnosis"},
         {"条件规则为空", "Conditional rules are empty"},
         {"无结果", "no result"},
+        {"，但没找到 Magisk 或 KernelSU，请手动在管理器里安装", ", but Magisk/KernelSU was not found; install it manually in the manager"},
+        {" 重启生效后可再检查内核版本。", " Re-check the kernel version after reboot."},
+        {" 字节）", " bytes)"},
+        {"更新失败：模块包不完整（", "Update failed: incomplete module zip ("},
+        {" 的模块包", " module package"},
+        {"模块已下载到 ", "Module downloaded to "},
+        {"更新失败：下载 HTTP ", "Update failed: download HTTP "},
+        {"更新失败：没找到 NetProxy ", "Update failed: no download for NetProxy "},
+        {" 已安装（", " installed ("},
+        {"更新失败：查不到 NetProxy 最新版本", "Update failed: cannot find the latest NetProxy version"},
+        {"更新失败：", "Update failed: "},
     };
 
     static {
@@ -1073,6 +1084,29 @@ final class I18n {
         EN.put("HTTP 探测失败：", "HTTP probe failed: ");
         EN.put("专家网络诊断", "Expert network diagnosis");
         EN.put("条件规则为空", "Conditional rules are empty");
+        EN.put("，当前 ", "（current ");
+        EN.put("（GitHub API 限流，稍后再试）", " (GitHub API rate limited, try later)");
+        EN.put("代理内核有更新", "Proxy kernel update available");
+        EN.put("（当前 ", " (current ");
+        EN.put("已有 ", "Available: ");
+        EN.put("检查失败：更新日志里没找到内核版本", "Check failed: kernel version not found in changelog");
+        EN.put("当前内核比 NetProxy 最新版还新（", "Current kernel is newer than the latest NetProxy (");
+        EN.put("内核已是最新（NetProxy ", "Kernel is up to date (NetProxy ");
+        EN.put("一键更新内核", "One-tap kernel update");
+        EN.put("将下载最新 NetProxy 模块（含内核）并覆盖安装，装完需要重启手机。继续？", "Downloads the latest NetProxy module (with kernel) and installs it over the current one. A reboot is needed. Continue?");
+        EN.put("更新", "Update");
+        EN.put("正在下载并安装最新 NetProxy 模块…", "Downloading and installing the latest NetProxy module…");
+        EN.put("，但没找到 Magisk 或 KernelSU，请手动在管理器里安装", ", but Magisk/KernelSU was not found; install it manually in the manager");
+        EN.put(" 重启生效后可再检查内核版本。", " Re-check the kernel version after reboot.");
+        EN.put(" 字节）", " bytes)");
+        EN.put("更新失败：模块包不完整（", "Update failed: incomplete module zip (");
+        EN.put(" 的模块包", " module package");
+        EN.put("模块已下载到 ", "Module downloaded to ");
+        EN.put("更新失败：下载 HTTP ", "Update failed: download HTTP ");
+        EN.put("更新失败：没找到 NetProxy ", "Update failed: no download for NetProxy ");
+        EN.put(" 已安装（", " installed (");
+        EN.put("更新失败：查不到 NetProxy 最新版本", "Update failed: cannot find the latest NetProxy version");
+        EN.put("更新失败：", "Update failed: ");
         EN.put("革新实验", "New features");
         EN.put("网络副驾", "Network copilot");
         EN.put("看样本提建议，确认后才换节点", "Suggests from samples; switches only after you confirm");
