@@ -124,6 +124,9 @@ final class ChatPage {
         findViewById(R.id.chipOptimize).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { sendText(I18n.t(host, "帮我做一次一键最优配置")); }
         });
+        findViewById(R.id.chipExpert).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { sendText(I18n.t(host, "帮我做一次专家网络体检")); }
+        });
         findViewById(R.id.chipLogs).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { sendText(I18n.t(host, "看看最近的运行日志有没有异常")); }
         });
@@ -537,6 +540,8 @@ final class ChatPage {
         a.put(mkTool("http_probe", "探测一个 URL 的连通性与 HTTP 状态码、耗时", new String[] { "url" }));
         a.put(mkTool("rules_show", "查看当前条件规则全文", null));
         a.put(mkTool("expert_report", "专家综合报告：诊断+隐私体检+VPN 冲突", null));
+        a.put(mkTool("network_info", "当前链路、系统 DNS、MTU、NetProxy 状态", null));
+        a.put(mkTool("export_diag", "导出完整诊断包到 Download/FeiyuNetProxy", null));
         return a;
     }
 
@@ -574,6 +579,8 @@ final class ChatPage {
         if ("http_probe".equals(name)) return execute("http_probe:" + args.optString("url"));
         if ("rules_show".equals(name)) return execute("rules_show");
         if ("expert_report".equals(name)) return execute("expert_report");
+        if ("network_info".equals(name)) return execute("network_info");
+        if ("export_diag".equals(name)) return execute("export_diag");
         return execute(name);
     }
 
@@ -984,6 +991,8 @@ final class ChatPage {
                 return rt == null || rt.trim().isEmpty() ? "条件规则为空" : rt.trim();
             }
             if ("expert_report".equals(action)) return Ops.expertReport(host, core);
+            if ("network_info".equals(action)) return Ops.networkInfo(host);
+            if ("export_diag".equals(action)) return Ops.exportDiagnosis(host);
             if ("diagnose".equals(action)) return Brain.diagnose(host, core);
             if ("drill".equals(action)) return Ops.drill(core);
             if ("probe".equals(action)) return Brain.probe(host, core);

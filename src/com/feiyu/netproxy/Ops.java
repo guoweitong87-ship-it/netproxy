@@ -288,6 +288,70 @@ final class Ops {
     }
 
 
+
+    static String networkInfo(Context c) {
+        StringBuilder sb = new StringBuilder("网络信息\n");
+        try {
+            ConnectivityManager cm = (ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
+            Network an = cm.getActiveNetwork();
+            NetworkCapabilities cap = cm.getNetworkCapabilities(an);
+            if (cap != null) {
+                StringBuilder tr = new StringBuilder();
+                if (cap.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) tr.append("WiFi ");
+                if (cap.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) tr.append("蜂窝 ");
+                if (cap.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) tr.append("VPN ");
+                if (cap.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) tr.append("以太网 ");
+                sb.append("当前链路：").append(tr.length() == 0 ? "未知" : tr.toString().trim()).append("\n");
+            }
+            LinkProperties lp = cm.getLinkProperties(an);
+            if (lp != null) {
+                StringBuilder dns = new StringBuilder();
+                if (lp.getDnsServers() != null) for (InetAddress a : lp.getDnsServers()) {
+                    if (dns.length() > 0) dns.append(", ");
+                    dns.append(a.getHostAddress());
+                }
+                if (dns.length() > 0) sb.append("系统 DNS：").append(dns).append("\n");
+                if (lp.getDomains() != null) sb.append("网络域：").append(lp.getDomains()).append("\n");
+                int mtu = lp.getMtu();
+                if (mtu > 0) sb.append("MTU：").append(mtu).append("\n");
+            }
+        } catch (Exception e) { sb.append("读取网络信息失败\n"); }
+        NetProxyCore.State st = new NetProxyCore().readState();
+        sb.append("NetProxy：").append(st.serviceState.isEmpty() ? "未知" : st.serviceState)
+                .append(" · 暂停=").append(st.paused ? "是" : "否")
+                .append(" · 出口=").append(st.proxy.isEmpty() ? "未知" : st.proxy).append("\n");
+        return sb.toString().trim();
+    }
+
+    static String exportDiagnosis(Context c) {
+        try {
+            String version = "8.6.0";
+            try { version = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; } catch (Exception ignored) {}
+            NetProxyCore core = new NetProxyCore();
+            StringBuilder sb = new StringBuilder();
+            sb.append("FeiyuNetProxy ").append(version).append(" · 诊断包\n");
+            sb.append("时间：").append(new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.CHINA).format(new java.util.Date())).append("\n");
+            sb.append("内核：").append(core.kernelVersion()).append("\n");
+            sb.append(networkInfo(c)).append("\n\n");
+            sb.append("===== 诊断 =====\n").append(Brain.diagnose(c, core)).append("\n\n");
+            sb.append("===== 隐私 =====\n").append(privacyCheck(c)).append("\n\n");
+            sb.append("===== VPN =====\n").append(vpnCheck(c)).append("\n\n");
+            sb.append("===== 延迟 =====\n").append(Extras.delayReport(c)).append("\n\n");
+            String logs = Extras.root("tail -n 150 /data/adb/netproxy-guard.log 2>/dev/null; echo ---GAME---; tail -n 150 /data/adb/game-auto.log 2>/dev/null; echo ---APP---; tail -n 150 /data/adb/netproxy-app.log 2>/dev/null");
+            sb.append("===== 日志尾部 =====\n").append(logs == null ? "" : logs).append("\n");
+            java.io.File dir = new java.io.File("/sdcard/Download/FeiyuNetProxy");
+            if (!dir.exists()) dir.mkdirs();
+            String stamp = new java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.CHINA).format(new java.util.Date());
+            java.io.File out = new java.io.File(dir, "diagnosis-" + stamp + ".txt");
+            java.io.FileOutputStream fo = new java.io.FileOutputStream(out);
+            fo.write(sb.toString().getBytes(StandardCharsets.UTF_8));
+            fo.close();
+            return "诊断包已导出：" + out.getAbsolutePath();
+        } catch (Exception e) {
+            return "导出失败：" + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
+        }
+    }
+
     // ---------- 9. 专家级网络工具 ----------
     static String pingHost(String host) {
         if (host == null || !host.matches("[A-Za-z0-9._:\\-\\[\\]]+")) return "主机名不合法";

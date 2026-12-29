@@ -1,5 +1,10 @@
 # Changelog
 
+## 8.6.0 — 网络信息、诊断包与专家体检快捷入口
+- 新增 network_info 工具/动作：当前链路（WiFi/蜂窝/VPN/以太网）、系统 DNS、网络域、MTU、NetProxy 状态。
+- 新增 export_diag 工具/动作：把应用版本、内核版本、网络信息、诊断、隐私体检、VPN 检查、延迟历史与三份日志尾部导出到 Download/FeiyuNetProxy/diagnosis-时间.txt。
+- 聊天快捷指令加「专家体检」，一键让管家跑专家综合报告。
+
 ## 8.5.0 — 一键更新内核，修正内核更新误报
 - 内核版本对话框新增「一键更新内核」：确认后下载最新 NetProxy 模块包（含 sing-box 内核）到 Download/FeiyuNetProxy，自动调用 Magisk（magisk --install-module）或 KernelSU（ksud module install）覆盖安装，装完提示重启；找不到管理器时提示手动安装。
 - reF1nd 内核不再拿官方 SagerNet/sing-box 的 tag 对比（此前会把 1.15.0-beta.6-reF1nd.1 误报成落后 v1.15.0-beta.7）；改为读取 NetProxy 更新日志里的版本与内核，当前 9.2.5 内置 beta.6-reF1nd.1，已是最新。

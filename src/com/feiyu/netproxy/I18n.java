@@ -241,6 +241,31 @@ final class I18n {
         {" 已安装（", " installed ("},
         {"更新失败：查不到 NetProxy 最新版本", "Update failed: cannot find the latest NetProxy version"},
         {"更新失败：", "Update failed: "},
+        {"网络信息\\n", "Network info\\n"},
+        {"当前链路：", "Active link: "},
+        {"WiFi ", "WiFi "},
+        {"蜂窝 ", "cellular "},
+        {"以太网 ", "Ethernet "},
+        {"未知", "unknown"},
+        {"系统 DNS：", "System DNS: "},
+        {"网络域：", "Network domains: "},
+        {"MTU：", "MTU: "},
+        {"读取网络信息失败\\n", "Failed to read network info\\n"},
+        {" · 暂停=", " · paused="},
+        {" · 出口=", " · exit="},
+        {"FeiyuNetProxy ", "FeiyuNetProxy "},
+        {" · 诊断包\\n", " · diagnostics\\n"},
+        {"时间：", "Time: "},
+        {"内核：", "Kernel: "},
+        {"===== 诊断 =====", "===== Diagnose ====="},
+        {"===== 隐私 =====", "===== Privacy ====="},
+        {"===== VPN =====", "===== VPN ====="},
+        {"===== 延迟 =====", "===== Delays ====="},
+        {"===== 日志尾部 =====", "===== Log tail ====="},
+        {"诊断包已导出：", "Diagnostics exported: "},
+        {"导出失败：", "Export failed: "},
+        {"帮我做一次专家网络体检", "Run an expert network check"},
+        {"专家体检", "Expert check"},
     };
 
     static {
@@ -1107,6 +1132,32 @@ final class I18n {
         EN.put(" 已安装（", " installed (");
         EN.put("更新失败：查不到 NetProxy 最新版本", "Update failed: cannot find the latest NetProxy version");
         EN.put("更新失败：", "Update failed: ");
+        EN.put("网络信息\\n", "Network info\\n");
+        EN.put("当前链路：", "Active link: ");
+        EN.put("WiFi ", "WiFi ");
+        EN.put("蜂窝 ", "cellular ");
+        EN.put("以太网 ", "Ethernet ");
+        EN.put("系统 DNS：", "System DNS: ");
+        EN.put("网络域：", "Network domains: ");
+        EN.put("MTU：", "MTU: ");
+        EN.put("读取网络信息失败\\n", "Failed to read network info\\n");
+        EN.put(" · 暂停=", " · paused=");
+        EN.put(" · 出口=", " · exit=");
+        EN.put("FeiyuNetProxy ", "FeiyuNetProxy ");
+        EN.put(" · 诊断包\\n", " · diagnostics\\n");
+        EN.put("时间：", "Time: ");
+        EN.put("内核：", "Kernel: ");
+        EN.put("===== 诊断 =====", "===== Diagnose =====");
+        EN.put("===== 隐私 =====", "===== Privacy =====");
+        EN.put("===== VPN =====", "===== VPN =====");
+        EN.put("===== 延迟 =====", "===== Delays =====");
+        EN.put("===== 日志尾部 =====", "===== Log tail =====");
+        EN.put("诊断包已导出：", "Diagnostics exported: ");
+        EN.put("帮我做一次专家网络体检", "Run an expert network check");
+        EN.put("专家体检", "Expert check");
+        EN.put("读取网络信息失败\n", "Failed to read network info\n");
+        EN.put(" · 诊断包\n", " · diagnostics\n");
+        EN.put("网络信息\n", "Network info\n");
         EN.put("革新实验", "New features");
         EN.put("网络副驾", "Network copilot");
         EN.put("看样本提建议，确认后才换节点", "Suggests from samples; switches only after you confirm");
